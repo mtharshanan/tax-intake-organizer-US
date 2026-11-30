@@ -1,5 +1,16 @@
 # Tax Intake Organizer (US)
 
+> **Preview release.** This plugin is in preview while the 2026 filing season takes shape.
+> - **2026 numbers:** most limits are checked against IRS releases, and each one shows its
+>   source and status on the workbook's Limits sheet. Values marked "verify" will be
+>   confirmed as final IRS and California FTB forms and instructions are published.
+> - **States:** California support is coming soon. Other states get a placeholder sheet.
+> - **Found a problem or a missing situation?** Please
+>   [open an issue](https://github.com/mtharshanan/tax-intake-organizer-US/issues). Fixes
+>   ship as new versions.
+> - **Not tax advice.** The organizer collects information for your tax preparer. It does
+>   not calculate tax or tell you how to file.
+
 A Claude plugin that builds a personalized **tax organizer**: an Excel workbook that
 collects everything your tax preparer needs, plus a checklist of the documents to gather.
 

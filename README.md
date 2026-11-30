@@ -123,6 +123,8 @@ use a local folder (a Drive- or OneDrive-synced folder on your computer works to
 
 ## Privacy and data handling
 
+Full policy: [Privacy](PRIVACY.md).
+
 - The organizer collects personal tax information (names, income, deductions). It stays
   in the workbook file on your computer. The plugin keeps no copy and sends it nowhere.
 - It never asks for full Social Security numbers, bank account numbers, or passwords.

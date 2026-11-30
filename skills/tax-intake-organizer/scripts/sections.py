@@ -33,12 +33,13 @@ screening ids (the document is needed if any is Yes or Not sure) or "always".
 recognise the document from its file name (case, spaces, dashes and underscores are
 ignored). The longest matching keyword wins, so put specific forms before generic words.
 
-FOLDERS: the Tax-<year> subfolders, in order. COMBINED_FORMS: file-name keywords for a
+FOLDERS: the Tax-<year> subfolders, in order. The organizer workbook and a short
+"how to use this folder" guide sit in the Tax-<year> root itself (START_FILES), named
+with "00 " so they sort above the numbered subfolders. COMBINED_FORMS: file-name keywords for a
 single file that covers several checklist documents (a consolidated brokerage 1099).
 """
 
 FOLDERS = [
-    {"id": "organizer", "name": "00 Organizer", "holds": "This workbook and any notes for your preparer"},
     {"id": "personal", "name": "01 Personal & Prior Year", "holds": "ID, last year's return, IRS letters, estimated payment confirmations"},
     {"id": "income", "name": "02 Income", "holds": "W-2s, 1099-INT / DIV / R / G, SSA-1099, K-1s, other income forms"},
     {"id": "investments", "name": "03 Investments", "holds": "Brokerage 1099-B, crypto 1099-DA, stock plan statements"},
@@ -49,6 +50,11 @@ FOLDERS = [
     {"id": "gifts", "name": "08 Gifts", "holds": "Form 709s, gift records, tuition or medical paid for others"},
     {"id": "unsorted", "name": "09 Unsorted", "holds": "Anything you're not sure about. Claude will suggest where it goes"},
 ]
+
+START_FILES = {
+    "guide": "00 READ ME FIRST - How to use this folder.txt",
+    "workbook": "00 START HERE - Tax Organizer {year}{household}.xlsx",
+}
 
 COMBINED_FORMS = {
     "consolidated": ["Form 1099-INT", "Form 1099-DIV", "Form 1099-B / consolidated brokerage 1099"],

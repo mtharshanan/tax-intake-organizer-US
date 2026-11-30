@@ -8,9 +8,11 @@ Three commands:
          Google Drive or OneDrive through a connector.
 
   setup  Create the folders on this computer:
-             <parent>/Tax-<year>/00 Organizer, 01 Personal & Prior Year, 02 Income, ...
-         Each subfolder gets a short "What goes here.txt". Existing folders and files
-         are left alone.
+             <parent>/Tax-<year>/01 Personal & Prior Year, 02 Income, ...
+         The Tax-<year> root gets "00 READ ME FIRST - How to use this folder.txt", and
+         with --workbook, a copy of the organizer named "00 START HERE - Tax Organizer
+         <year> (<household>).xlsx", so both sort above the subfolders. Each subfolder
+         gets a short "What goes here.txt". Existing folders and files are left alone.
 
   check  Compare the files in the Tax-<year> folder with the needed documents and
          report each one as Received or Missing. Also flags files in the wrong
@@ -29,12 +31,14 @@ Examples:
   python3 crosscheck_folder.py plan  --year 2026 --profile profile.json
   python3 crosscheck_folder.py setup --year 2026 --profile profile.json --parent ~/Documents
   python3 crosscheck_folder.py check --year 2026 --profile profile.json \\
-      --folder ~/Documents/Tax-2026 --workbook ~/Documents/Tax-2026/"00 Organizer"/organizer.xlsx
+      --folder ~/Documents/Tax-2026 \\
+      --workbook ~/Documents/Tax-2026/"00 START HERE - Tax Organizer 2026.xlsx"
   python3 crosscheck_folder.py check --year 2026 --profile profile.json --listing listing.json
 """
 import argparse
 import json
 import re
+import shutil
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -78,7 +82,7 @@ def folder_map():
 
 def plan(year, profile, all_docs=False):
     docs = needed_documents(profile, all_docs)
-    used = {d["folder"] for d in docs} | {"organizer", "unsorted"}
+    used = {d["folder"] for d in docs} | {"unsorted"}
     folders = []
     for f in sections.FOLDERS:
         if f["id"] not in used:
@@ -89,7 +93,63 @@ def plan(year, profile, all_docs=False):
             "holds": f["holds"],
             "documents": [d["doc"] for d in docs if d["folder"] == f["id"]],
         })
-    return {"root": f"Tax-{year}", "folders": folders}
+    return {
+        "root": f"Tax-{year}",
+        "start_files": {
+            "workbook": workbook_name(year, profile),
+            "guide": sections.START_FILES["guide"],
+            "guide_text": guide_text(year, profile, folders),
+        },
+        "folders": folders,
+    }
+
+
+def workbook_name(year, profile):
+    who = re.sub(r'[\\/:*?"<>|]+', "", profile.get("household_name") or "").strip()
+    return sections.START_FILES["workbook"].format(year=year, household=f" ({who})" if who else "")
+
+
+def guide_text(year, profile, folders):
+    who = profile.get("household_name")
+    wb = workbook_name(year, profile)
+    lines = [
+        f"TAX-{year}: HOW TO USE THIS FOLDER",
+        f"Prepared for {who}" if who else "",
+        "",
+        "Everything for this year's tax return goes in this folder. Four steps:",
+        "",
+        f"1. FILL IN THE ORGANIZER",
+        f"   Open \"{wb}\".",
+        "   Answer the Screening sheet, then fill in the yellow cells on each sheet it",
+        "   points you to. Leave anything that doesn't apply blank.",
+        "",
+        "2. ADD YOUR DOCUMENTS",
+        "   The organizer's Document Checklist sheet lists every document you need and",
+        "   which numbered folder it goes in. Save a PDF, photo or download of each one",
+        "   there. Each folder has a \"What goes here.txt\" list. Not sure where",
+        "   something goes? Put it in 09 Unsorted.",
+        "   Name files by form and who sent it, for example \"W-2 - Acme - You.pdf\".",
+        "",
+        "3. ASK CLAUDE TO CHECK",
+        "   Say \"check my tax folder\". Claude tells you what's received, what's still",
+        "   missing, and what's in the wrong folder, and ticks off the checklist.",
+        "   Claude goes by file names and doesn't open your documents unless you agree.",
+        "",
+        "4. SEND IT TO YOUR PREPARER",
+        "   When everything is in, share this folder or upload its files to your",
+        "   preparer through their secure portal.",
+        "",
+        "FOLDERS",
+    ]
+    lines += [f"  {f['name']}: {f['holds']}" for f in folders]
+    lines += [
+        "",
+        "PRIVACY",
+        "  Don't put full Social Security numbers, bank account numbers or passwords",
+        "  in the organizer or in file names. Give those to your preparer securely.",
+        "  The organizer collects information; it is not tax advice.",
+    ]
+    return "\n".join(l for i, l in enumerate(lines) if l or i != 1) + "\n"
 
 
 def readme_text(year, folder):
@@ -106,11 +166,21 @@ def readme_text(year, folder):
     return "\n".join(lines) + "\n"
 
 
-def setup(year, profile, parent, all_docs=False):
+def setup(year, profile, parent, all_docs=False, workbook=None):
     p = plan(year, profile, all_docs)
     root = Path(parent).expanduser() / p["root"]
     root.mkdir(parents=True, exist_ok=True)
     made = []
+    guide = root / p["start_files"]["guide"]
+    if not guide.exists():
+        guide.write_text(p["start_files"]["guide_text"])
+        made.append(guide.name)
+    if workbook:
+        dest = root / p["start_files"]["workbook"]
+        src = Path(workbook).expanduser()
+        if not dest.exists():
+            shutil.copyfile(src, dest)
+            made.append(dest.name)
     for f in p["folders"]:
         sub = root / f["name"]
         if not sub.exists():
@@ -220,6 +290,12 @@ def pdf_reader_available():
 # --------------------------------------------------------------------------------------
 # Gathering files
 # --------------------------------------------------------------------------------------
+def is_start_file(name):
+    """The organizer and the how-to guide in the Tax folder root."""
+    low = name.lower()
+    return low.startswith("00 start here") or low.startswith("00 read me first")
+
+
 def ignorable(name, workbook_name=None):
     low = name.lower()
     return (low in IGNORE_NAMES or low.startswith(".") or low.startswith("~$")
@@ -233,6 +309,10 @@ def files_from_folder(folder, workbook_name=None):
     out = []
     for p in sorted(root.rglob("*")):
         if p.is_dir() or ignorable(p.name, workbook_name):
+            continue
+        if p.parent == root and is_start_file(p.name):
+            continue
+        if p.relative_to(root).parts[0].lower() == "00 organizer":  # layout before 0.5.1
             continue
         if any(part.startswith(".") for part in p.relative_to(root).parts):
             continue
@@ -248,6 +328,10 @@ def files_from_listing(listing, workbook_name=None):
             item = {"path": item}
         path = item["path"].strip("/")
         if ignorable(Path(path).name, workbook_name):
+            continue
+        if "/" not in path and is_start_file(path):
+            continue
+        if path.lower().startswith("00 organizer/"):  # layout before 0.5.1
             continue
         out.append({"path": path, "size": item.get("size")})
     return out
@@ -282,7 +366,7 @@ def crosscheck(year, profile, files, all_docs=False, peek=False):
         if doc not in needed_names:
             not_needed.append({"file": f["path"], "looks_like": doc})
         want = DOC_BY_NAME[doc]["folder"]
-        if in_fid != want and in_fid != "organizer":
+        if in_fid != want:
             misplaced.append({
                 "file": f["path"], "looks_like": doc,
                 "now_in": fmap[in_fid]["name"] if in_fid else (parts[0] if top else "(top of Tax folder)"),
@@ -396,6 +480,7 @@ def main():
         sp.add_argument("--state", help="Two-letter home state code (default: the profile's state); the profile's other_states are added too")
         if name == "setup":
             sp.add_argument("--parent", required=True, help="Folder to create Tax-<year> in")
+            sp.add_argument("--workbook", help="Organizer .xlsx to copy into the Tax folder root as the START HERE file")
         if name == "check":
             g = sp.add_mutually_exclusive_group(required=True)
             g.add_argument("--folder", help="Local Tax-<year> folder")
@@ -414,7 +499,7 @@ def main():
     if a.cmd == "plan":
         print(json.dumps(plan(a.year, profile, a.all_docs), indent=2))
     elif a.cmd == "setup":
-        root, made, p = setup(a.year, profile, a.parent, a.all_docs)
+        root, made, p = setup(a.year, profile, a.parent, a.all_docs, a.workbook)
         print(f"Tax folder: {root}")
         print("Created: " + (", ".join(made) if made else "nothing new (folders already existed)"))
         for f in p["folders"]:

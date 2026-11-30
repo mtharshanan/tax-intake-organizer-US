@@ -1,7 +1,8 @@
 # Tax Folder Setup and Document Crosscheck
 
 An optional step after the workbook is built. Claude creates a `Tax-<year>` folder with
-one subfolder per document category, saves the organizer in it, asks the person to drop
+one subfolder per document category, puts the organizer and a short "how to use this
+folder" guide at the top of it, asks the person to drop
 their documents into the right subfolders, and then checks the folder against the
 Document Checklist.
 
@@ -15,7 +16,8 @@ file listing instead of a local path.
 
 ```
 Tax-2026/
-  00 Organizer/                 the workbook
+  00 READ ME FIRST - How to use this folder.txt   four numbered steps, folder list
+  00 START HERE - Tax Organizer 2026 (Name).xlsx  the workbook
   01 Personal & Prior Year/     ID, last year's return, IRS letters, estimated payments
   02 Income/                    W-2, 1099-INT / DIV / R / G, SSA-1099, K-1
   03 Investments/               1099-B, 1099-DA, stock plan statements
@@ -27,8 +29,17 @@ Tax-2026/
   09 Unsorted/                  anything the person isn't sure about
 ```
 
-Only the subfolders this household needs are created (plus Organizer and Unsorted). Run
-`crosscheck_folder.py plan` to get the exact list and the documents for each.
+The workbook and the guide sit in the `Tax-<year>` root, not in a subfolder, so they're
+the first thing the person sees when they open the folder. Their "00 " prefix sorts them
+above the numbered subfolders in a name-sorted list. (Google Drive and OneDrive show
+folders before files, so there they appear just below the subfolders; point the person
+to them when you share the folder link.)
+
+Only the subfolders this household needs are created (plus Unsorted). Run
+`crosscheck_folder.py plan` to get the exact list, the documents for each, and the start
+file names and guide text (`start_files`). Folders made by version 0.2-0.5.0 may have a
+`00 Organizer` subfolder; the crosscheck ignores it, and Claude can offer to move the
+workbook up to the root.
 
 ## Privacy rules (always)
 
@@ -74,11 +85,13 @@ If Python isn't available, use `FOLDERS` and the `folder` field on each document
 **Local folder**
 
 ```
-python3 scripts/crosscheck_folder.py setup --year <year> --profile profile.json --parent "<parent folder>"
+python3 scripts/crosscheck_folder.py setup --year <year> --profile profile.json \
+  --parent "<parent folder>" --workbook "<organizer>.xlsx"
 ```
 
-Then save (or copy) the organizer into `Tax-<year>/00 Organizer/`. Existing folders and
-files are left alone. Each subfolder gets a "What goes here.txt" listing its documents.
+This writes the guide and a copy of the organizer (renamed to the START HERE name) into
+the `Tax-<year>` root. Existing folders and files are left alone. Each subfolder gets a
+"What goes here.txt" listing its documents.
 
 **Google Drive** (Google Drive connector)
 
@@ -88,12 +101,16 @@ files are left alone. Each subfolder gets a "What goes here.txt" listing its doc
 2. Check whether `Tax-<year>` already exists under that parent; reuse it if so.
 3. Create `Tax-<year>` and each subfolder with mime type
    `application/vnd.google-apps.folder` and the right parent id. Skip ones that exist.
-4. Upload the organizer `.xlsx` into `00 Organizer` (content mime type
+4. Upload the organizer `.xlsx` into the `Tax-<year>` folder itself, named
+   `start_files.workbook` from `plan` (content mime type
    `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`). Keep it as
    Excel by default (`disableConversionToGoogleType: true`). If the person prefers a
    Google Sheet, upload with conversion on and tell them that conditional colors and
    some data validation may look different.
-5. Optionally upload each folder's "What goes here" text as a small text file.
+5. Upload the guide into the `Tax-<year>` folder as `start_files.guide` with
+   `start_files.guide_text` as text content (`text/plain`,
+   `disableConversionToGoogleType: true`, so it stays a .txt file).
+6. Optionally upload each folder's "What goes here" text as a small text file.
 
 **OneDrive** (Microsoft 365 connector)
 
@@ -101,10 +118,13 @@ files are left alone. Each subfolder gets a "What goes here.txt" listing its doc
    drive id and item id.
 2. Create `Tax-<year>`, then each subfolder, one level per call, with conflict behavior
    `fail`; if one already exists, look it up and reuse it.
-3. Upload the organizer `.xlsx` into `00 Organizer` as base64 (it is well under the
-   1 MB upload limit). Never use `replace` on an existing file without asking.
+3. Upload the organizer `.xlsx` into the `Tax-<year>` folder itself, named
+   `start_files.workbook`, as base64 (it is well under the 1 MB upload limit), and the
+   guide as `start_files.guide` with the guide text as content. Never use `replace` on
+   an existing file without asking.
 
-Give the person a link to the new folder.
+Give the person a link to the new folder and tell them to open the READ ME FIRST guide
+and the START HERE workbook at the top of it.
 
 ## Step C: Ask them to add documents
 
@@ -124,7 +144,7 @@ Tell the person, briefly:
 
 ```
 python3 scripts/crosscheck_folder.py check --year <year> --profile profile.json \
-  --folder "<parent>/Tax-<year>" --workbook "<parent>/Tax-<year>/00 Organizer/<organizer>.xlsx"
+  --folder "<parent>/Tax-<year>" --workbook "<parent>/Tax-<year>/00 START HERE - Tax Organizer <year> (<Name>).xlsx"
 ```
 
 `--workbook` marks received documents "Yes" in the Have it? column (it never changes a

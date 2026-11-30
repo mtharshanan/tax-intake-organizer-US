@@ -95,8 +95,11 @@ Requires Python 3 with `openpyxl`.
 
 > "Set up a Tax-2026 folder in my Google Drive and tell me which documents I'm still missing."
 
-Claude asks where (Google Drive, OneDrive, or a local folder), creates the folders,
-saves the organizer, and checks the folder whenever you ask. Google Drive needs the
+Claude asks where (Google Drive, OneDrive, or a local folder), creates the folders, and
+puts two files at the top of `Tax-2026`: **00 READ ME FIRST - How to use this folder**
+(four steps: fill in the organizer, add documents to the numbered folders, ask Claude to
+check, send to your preparer) and **00 START HERE - Tax Organizer 2026**, the workbook.
+It checks the folder whenever you ask. Google Drive needs the
 Google Drive connector and OneDrive needs the Microsoft 365 connector; without them,
 use a local folder (a Drive- or OneDrive-synced folder on your computer works too).
 
@@ -104,7 +107,7 @@ For a local folder you can also run it directly:
 
 ```
 python3 skills/tax-intake-organizer/scripts/crosscheck_folder.py setup --year 2026 \
-  --profile profile.json --parent ~/Documents
+  --profile profile.json --parent ~/Documents --workbook organizer.xlsx
 python3 skills/tax-intake-organizer/scripts/crosscheck_folder.py check --year 2026 \
   --profile profile.json --folder ~/Documents/Tax-2026
 ```
@@ -116,8 +119,9 @@ python3 skills/tax-intake-organizer/scripts/crosscheck_folder.py check --year 20
     uses `openpyxl` and reads only the plugin's own config files and the profile JSON
     Claude writes from your answers.
   - `skills/tax-intake-organizer/scripts/crosscheck_folder.py` (only if you ask for a Tax
-    folder) creates the `Tax-<year>` folder and subfolders, plus a short
-    "What goes here.txt" in each, and compares the file **names** in that folder with
+    folder) creates the `Tax-<year>` folder and subfolders, a "How to use this folder"
+    guide and a copy of your organizer in its root, and a short "What goes here.txt" in
+    each subfolder, and compares the file **names** in that folder with
     the Document Checklist. It reads names and file sizes, not file contents. If you
     point it at your organizer, it marks received documents "Yes" on the checklist. It
     only reads inside a document with `--peek`, which Claude uses only after asking you

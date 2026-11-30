@@ -475,8 +475,10 @@ class Builder:
             "1. Answer every question on the Screening sheet (Yes / No / Not sure).",
             "2. Fill in the yellow cells on each sheet the Screening sheet points you to. Leave anything that doesn't apply blank.",
             "3. Gather the documents marked Needed on the Document Checklist, and mark them as you get them.",
+            "   Using a Tax folder? Save each document in the numbered folder shown in the checklist's last column,",
+            "   then ask Claude to \"check my tax folder\" to see what's received and what's still missing.",
             "4. Write anything you're unsure about on Questions for Preparer.",
-            "5. Send this file and your documents to your preparer through their secure portal.",
+            "5. Send this file and your documents (or the whole Tax folder) to your preparer through their secure portal.",
         ]
         for s in steps:
             r += 1

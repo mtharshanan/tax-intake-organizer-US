@@ -119,7 +119,9 @@ If yes, follow `references/document-folder.md`. In short:
    anything.
 2. Get the layout from `scripts/crosscheck_folder.py plan` and create `Tax-<year>` with
    only the subfolders this household needs (locally: `crosscheck_folder.py setup`).
-   Save the organizer in `00 Organizer`.
+   Put the organizer in the `Tax-<year>` root as "00 START HERE - Tax Organizer <year>
+   (<Name>).xlsx" next to "00 READ ME FIRST - How to use this folder.txt" (names and
+   guide text come from `plan`'s `start_files`; locally `setup --workbook` does both).
 3. Ask them to add documents to the subfolders shown in the checklist's "Save in folder"
    column, named by form and sender, unsure ones in `09 Unsorted`.
 4. When they say so, run `crosscheck_folder.py check` (it adds the state's documents

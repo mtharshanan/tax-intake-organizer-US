@@ -111,6 +111,7 @@ class Builder:
         self.screening = copy.deepcopy(sections.SCREENING)
         self.sheets = copy.deepcopy(sections.SHEETS)
         self.documents = copy.deepcopy(sections.DOCUMENTS)
+        self.folder_names = {f["id"]: f["name"] for f in sections.FOLDERS}
         if st:
             self.screening += st.get("screening", [])
             state_sheets = st.get("sheets", [])
@@ -345,8 +346,9 @@ class Builder:
     def build_checklist(self):
         ws = self.wb.create_sheet("Document Checklist")
         r = self.sheet_title(ws, "Document Checklist",
-                             "Built from your Screening answers. Mark each needed document when you have it.")
-        self.header_row(ws, r, ["Document", "What it covers", "Who sends it", "Needed?", "Have it?", "Notes"])
+                             "Built from your Screening answers. Mark each needed document when you have it. "
+                             "If you keep scans in a Tax folder, save each one in the folder shown in the last column.")
+        self.header_row(ws, r, ["Document", "What it covers", "Who sends it", "Needed?", "Have it?", "Notes", "Save in folder"])
         r += 1
         first = r
         for d in self.documents:
@@ -364,18 +366,20 @@ class Builder:
             n.fill, n.border, n.font = FILL_CALC, BOX, F_BOLD
             self.input_cell(ws.cell(r, 5), "choice")
             self.input_cell(ws.cell(r, 6), "text")
+            folder = self.folder_names.get(d.get("folder"), "")
+            ws.cell(r, 7, f"Tax-{self.fed['tax_year']}/{folder}" if folder else "").font = F_HELP
             r += 1
         last = r - 1
         v = DataValidation(type="list", formula1='"Yes,No,Requested,N/A"', allow_blank=True)
         ws.add_data_validation(v)
         v.add(f"E{first}:E{last}")
-        rng = f"A{first}:F{last}"
+        rng = f"A{first}:G{last}"
         ws.conditional_formatting.add(rng, FormulaRule(formula=[f'AND($D{first}="Needed",$E{first}<>"Yes")'], fill=FILL_RED))
         ws.conditional_formatting.add(rng, FormulaRule(formula=[f'AND($D{first}="Needed",$E{first}="Yes")'], fill=FILL_GREEN))
         ws.conditional_formatting.add(rng, FormulaRule(formula=[f'$D{first}="Not needed"'], font=Font(color="A6A6A6")))
         self.wb.defined_names["DOC_NEEDED"] = DefinedName("DOC_NEEDED", attr_text=f"'{ws.title}'!$D${first}:$D${last}")
         self.wb.defined_names["DOC_HAVE"] = DefinedName("DOC_HAVE", attr_text=f"'{ws.title}'!$E${first}:$E${last}")
-        self.widths(ws, {"A": 42, "B": 48, "C": 26, "D": 16, "E": 12, "F": 30})
+        self.widths(ws, {"A": 42, "B": 48, "C": 26, "D": 16, "E": 12, "F": 30, "G": 34})
         ws.freeze_panes = "A5"
         return ws
 

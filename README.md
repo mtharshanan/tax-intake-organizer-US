@@ -23,6 +23,11 @@ Ask Claude for a tax organizer and it will:
 2. Build a workbook with only the sheets that apply to you
 3. Generate a document checklist that updates as you change your answers
 4. Show the year's key limits (IRA, HSA, 401(k), SALT cap, and more) with sources
+5. Optionally, set up a **Tax-2026 folder** in Google Drive, OneDrive, or a folder on
+   your computer, with subfolders for each kind of document (Income, Investments,
+   Business, Home & Property, Deductions & Health, Education & Childcare, Gifts, ...),
+   save your organizer there, and **crosscheck** the documents you add: what's received,
+   what's missing, what's in the wrong folder, and what looks like a duplicate
 
 Sheets cover: taxpayer info and filing status, dependents (including college students and adult children), W-2 wages (with the new tips
 and overtime deductions), interest and dividends, investment sales and crypto, retirement
@@ -63,15 +68,45 @@ python3 skills/tax-intake-organizer/scripts/build_workbook.py --year 2026 --stat
 
 Requires Python 3 with `openpyxl`.
 
+### Tax folder and document crosscheck
+
+> "Set up a Tax-2026 folder in my Google Drive and tell me which documents I'm still missing."
+
+Claude asks where (Google Drive, OneDrive, or a local folder), creates the folders,
+saves the organizer, and checks the folder whenever you ask. Google Drive needs the
+Google Drive connector and OneDrive needs the Microsoft 365 connector; without them,
+use a local folder (a Drive- or OneDrive-synced folder on your computer works too).
+
+For a local folder you can also run it directly:
+
+```
+python3 skills/tax-intake-organizer/scripts/crosscheck_folder.py setup --year 2026 \
+  --profile profile.json --parent ~/Documents
+python3 skills/tax-intake-organizer/scripts/crosscheck_folder.py check --year 2026 \
+  --profile profile.json --folder ~/Documents/Tax-2026
+```
+
 ## What this plugin runs
 
-- **One local Python script**, `skills/tax-intake-organizer/scripts/build_workbook.py`
-  (with its data module `sections.py`). Claude runs it to write the `.xlsx` file. It uses
-  the `openpyxl` library and reads only the plugin's own config files and the profile
-  JSON Claude writes from your answers.
-- **No network access.** The script never sends, uploads, or fetches anything.
-- **No hooks, MCP servers, or background processes.** Nothing runs unless you ask Claude
-  for an organizer.
+- **Two local Python scripts**, both with the data module `sections.py`:
+  - `skills/tax-intake-organizer/scripts/build_workbook.py` writes the `.xlsx` file. It
+    uses `openpyxl` and reads only the plugin's own config files and the profile JSON
+    Claude writes from your answers.
+  - `skills/tax-intake-organizer/scripts/crosscheck_folder.py` (only if you ask for a Tax
+    folder) creates the `Tax-<year>` folder and subfolders, plus a short
+    "What goes here.txt" in each, and compares the file **names** in that folder with
+    the Document Checklist. It reads names and file sizes, not file contents. If you
+    point it at your organizer, it marks received documents "Yes" on the checklist. It
+    only reads inside a document with `--peek`, which Claude uses only after asking you
+    (see below).
+- **No network access from the scripts.** They never send, upload, or fetch anything.
+- **Your own connectors, only when you ask.** For a Tax folder in Google Drive or
+  OneDrive, Claude uses the Google Drive or Microsoft 365 connector you have already
+  connected, to find the parent folder, create folders, upload the organizer, and list
+  file names. It does not delete, share, or change permissions on files, and it asks
+  before moving any. The plugin does not include or install connectors.
+- **No hooks, bundled MCP servers, or background processes.** Nothing runs unless you
+  ask Claude for an organizer or a folder check.
 - **No installs.** The plugin does not install packages. If Python or `openpyxl` isn't
   available, Claude builds the same workbook with its built-in spreadsheet skill instead.
 - **No compiled or binary files.** Everything in the plugin is readable text.
@@ -82,6 +117,16 @@ Requires Python 3 with `openpyxl`.
   in the workbook file on your computer. The plugin keeps no copy and sends it nowhere.
 - It never asks for full Social Security numbers, bank account numbers, or passwords.
   Give those to your preparer through their secure portal.
+- **Tax folder documents are matched by file and folder name only.** Claude does not
+  open, download, or read your uploaded documents. If a file can't be recognised from
+  its name, Claude may offer to look at its first page for the form number, and does
+  so only if you say yes. For a local folder, the script then reports only which
+  checklist item the file looks like; no text from the document is returned. For a
+  cloud folder, the file content would pass through Claude, so renaming the file is
+  suggested first. Claude never copies amounts, names, SSNs, or account numbers out of
+  a document.
+- Documents you upload stay in your own Google Drive, OneDrive, or local folder, under
+  that service's own privacy terms. The plugin keeps no copy.
 - It is not intended for people under 18.
 - It collects information for your preparer; it does not calculate tax or give tax
   advice.

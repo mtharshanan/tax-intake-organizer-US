@@ -26,9 +26,34 @@ SHEETS: list of sheet dicts:
         col = {name, kind, options?, width?}; currency columns get a total row and
         the defined name T_<tableid>_<n> for the n-th column (1-based) total.
 
-DOCUMENTS: list of {doc, what, from, needs}. `needs` is a list of screening ids
-(the document is needed if any is Yes or Not sure) or "always".
+DOCUMENTS: list of {doc, what, from, needs, folder, match}. `needs` is a list of
+screening ids (the document is needed if any is Yes or Not sure) or "always".
+`folder` is a FOLDERS id: the Tax-<year> subfolder the document is saved in.
+`match` is a list of file-name keywords used by scripts/crosscheck_folder.py to
+recognise the document from its file name (case, spaces, dashes and underscores are
+ignored). The longest matching keyword wins, so put specific forms before generic words.
+
+FOLDERS: the Tax-<year> subfolders, in order. COMBINED_FORMS: file-name keywords for a
+single file that covers several checklist documents (a consolidated brokerage 1099).
 """
+
+FOLDERS = [
+    {"id": "organizer", "name": "00 Organizer", "holds": "This workbook and any notes for your preparer"},
+    {"id": "personal", "name": "01 Personal & Prior Year", "holds": "ID, last year's return, IRS letters, estimated payment confirmations"},
+    {"id": "income", "name": "02 Income", "holds": "W-2s, 1099-INT / DIV / R / G, SSA-1099, K-1s, other income forms"},
+    {"id": "investments", "name": "03 Investments", "holds": "Brokerage 1099-B, crypto 1099-DA, stock plan statements"},
+    {"id": "business", "name": "04 Business", "holds": "1099-NEC / K / MISC, business records, entity returns and fees"},
+    {"id": "property", "name": "05 Home & Property", "holds": "Mortgage 1098s, property tax, rentals, home sale, vehicles"},
+    {"id": "deductions", "name": "06 Deductions & Health", "holds": "Charity, medical, 1095-A, IRA and HSA forms"},
+    {"id": "education", "name": "07 Education & Childcare", "holds": "1098-T, 1098-E, 529, college bills, childcare"},
+    {"id": "gifts", "name": "08 Gifts", "holds": "Form 709s, gift records, tuition or medical paid for others"},
+    {"id": "unsorted", "name": "09 Unsorted", "holds": "Anything you're not sure about. Claude will suggest where it goes"},
+]
+
+COMBINED_FORMS = {
+    "consolidated": ["Form 1099-INT", "Form 1099-DIV", "Form 1099-B / consolidated brokerage 1099"],
+    "composite": ["Form 1099-INT", "Form 1099-DIV", "Form 1099-B / consolidated brokerage 1099"],
+}
 
 WHO = ["You", "Spouse", "Joint"]
 YESNO = ["Yes", "No"]
@@ -736,60 +761,60 @@ SHEETS = [
 # Document checklist
 # --------------------------------------------------------------------------------------
 DOCUMENTS = [
-    {"doc": "Photo ID (you and spouse)", "what": "Driver's license or state ID", "from": "You", "needs": "always"},
-    {"doc": "Last year's tax return", "what": "Federal and state, all schedules", "from": "You / prior preparer", "needs": "always"},
-    {"doc": "IRS Identity Protection PIN letter (CP01A)", "what": "Only if you have an IP PIN", "from": "IRS", "needs": "always"},
-    {"doc": "Social Security cards / ITIN letters", "what": "For anyone new on the return", "from": "SSA / IRS", "needs": ["dependents", "life_events"]},
-    {"doc": "Divorce decree or separation agreement", "what": "If marital status changed", "from": "Court", "needs": ["life_events"]},
-    {"doc": "Dependent care and custody papers (Form 8332)", "what": "Only if a parent outside the household is involved", "from": "Other parent", "needs": ["dependents"]},
-    {"doc": "Form W-2", "what": "Wages from each employer", "from": "Employers", "needs": ["w2"]},
-    {"doc": "Tip / overtime records", "what": "Pay stubs or employer statement of qualified tips and overtime", "from": "Employer", "needs": ["tips_overtime"]},
-    {"doc": "Form 1099-INT", "what": "Bank and Treasury interest", "from": "Banks, brokerages", "needs": ["interest_div"]},
-    {"doc": "Form 1099-DIV", "what": "Dividends", "from": "Brokerages, funds", "needs": ["interest_div"]},
-    {"doc": "Form 1099-B / consolidated brokerage 1099", "what": "Investment sales (full PDF)", "from": "Brokerages", "needs": ["sold_investments"]},
-    {"doc": "Form 1099-DA and exchange reports", "what": "Digital asset sales", "from": "Crypto exchanges", "needs": ["crypto"]},
-    {"doc": "RSU / ESPP / stock option statements", "what": "Supplemental cost basis, Forms 3921 / 3922", "from": "Employer stock plan", "needs": ["stock_comp"]},
-    {"doc": "Form 1099-R", "what": "Retirement plan, IRA, pension, annuity distributions", "from": "Plan custodians", "needs": ["retirement_dist"]},
-    {"doc": "Form SSA-1099", "what": "Social Security benefits", "from": "Social Security Administration", "needs": ["social_security"]},
-    {"doc": "Form 1099-NEC / 1099-K / 1099-MISC", "what": "Freelance, gig, platform income", "from": "Clients, platforms", "needs": ["self_employed", "other_income"]},
-    {"doc": "Business income and expense records", "what": "Profit & loss, bank and card statements, mileage log, home office details", "from": "You / bookkeeper", "needs": ["self_employed", "business_entity"]},
-    {"doc": "Entity tax returns and K-1s", "what": "Form 1065 / 1120-S and each owner's K-1", "from": "Entity / its preparer", "needs": ["business_entity"]},
-    {"doc": "New entity paperwork", "what": "EIN letter, formation filing, operating agreement (new or changed entities only)", "from": "You / state", "needs": ["business_entity"]},
-    {"doc": "State LLC fee / franchise tax receipts", "what": "For example California Form 3522 annual tax and Form 3536 fee", "from": "State tax agency", "needs": ["business_entity"]},
-    {"doc": "Rental income and expense records", "what": "Rent ledger, receipts, property manager year-end statement", "from": "You / property manager", "needs": ["rental"]},
-    {"doc": "Form 1098 for each rental / investment property", "what": "Mortgage interest and balance", "from": "Lender", "needs": ["rental"]},
-    {"doc": "Property tax bills for rental / investment property", "what": "Amounts and dates paid", "from": "County", "needs": ["rental"]},
-    {"doc": "HOA statements for rental / investment property", "what": "Annual dues and special assessments", "from": "HOA", "needs": ["rental"]},
-    {"doc": "Prior-year depreciation schedule (Form 4562)", "what": "So depreciation continues correctly", "from": "Last year's return", "needs": ["rental"]},
-    {"doc": "Schedule K-1", "what": "Partnership, S corp, trust, estate", "from": "Entity", "needs": ["k1"]},
-    {"doc": "Form 1099-G", "what": "Unemployment, state refund", "from": "State agency", "needs": ["unemployment"]},
-    {"doc": "Form W-2G and gambling records", "what": "Gambling winnings and losses", "from": "Casinos, apps", "needs": ["other_income"]},
-    {"doc": "Form 1099-C", "what": "Cancelled debt", "from": "Lender", "needs": ["other_income"]},
-    {"doc": "Foreign account statements", "what": "Highest balance per account", "from": "Foreign banks", "needs": ["foreign"]},
-    {"doc": "Household employee payroll records", "what": "Wages paid, W-2 issued", "from": "You / payroll service", "needs": ["household_employee"]},
-    {"doc": "Form 1098 Mortgage interest", "what": "Each mortgage", "from": "Lender", "needs": ["home"]},
-    {"doc": "Property tax bills / receipts", "what": "Amounts and dates paid", "from": "County", "needs": ["home"]},
-    {"doc": "Closing statements and Form 1099-S", "what": "Home purchase, sale, or refinance", "from": "Escrow / title company", "needs": ["home_sale"]},
-    {"doc": "Car loan interest statement", "what": "Interest paid; purchase contract with VIN", "from": "Auto lender", "needs": ["car_loan"]},
-    {"doc": "Vehicle registration renewal", "what": "Renewal notice or receipt showing the fee breakdown, each vehicle", "from": "DMV", "needs": ["vehicle_reg"]},
-    {"doc": "Charity receipts", "what": "Written acknowledgement for gifts of $250+", "from": "Charities", "needs": ["charity"]},
-    {"doc": "Prior gift tax returns (Form 709)", "what": "Every 709 ever filed, to track the lifetime exemption", "from": "You / prior preparer", "needs": ["gifts"]},
-    {"doc": "Gift records", "what": "Checks or transfer confirmations; statements valuing stock on the gift date; appraisals for real estate or business interests; original cost basis", "from": "You / broker / appraiser", "needs": ["gifts"]},
-    {"doc": "Tuition or medical bills paid for someone else", "what": "Shows payment went directly to the school or provider", "from": "School / provider", "needs": ["gifts"]},
-    {"doc": "Form 8283 support / appraisals", "what": "Non-cash gifts over $500 (appraisal over $5,000)", "from": "You / appraiser", "needs": ["charity"]},
-    {"doc": "Form 1095-A", "what": "Health Insurance Marketplace coverage", "from": "Marketplace", "needs": ["marketplace"]},
-    {"doc": "Medical and dental receipts", "what": "Out-of-pocket costs", "from": "Providers, pharmacy", "needs": ["medical"]},
-    {"doc": "Form 5498 / IRA contribution receipts", "what": "IRA contributions and conversions", "from": "IRA custodian", "needs": ["ira_contrib"]},
-    {"doc": "Forms 5498-SA and 1099-SA", "what": "HSA contributions and distributions", "from": "HSA custodian", "needs": ["hsa"]},
-    {"doc": "Trump account / Form 4547 records", "what": "Pilot election and contributions", "from": "You / custodian", "needs": ["trump_account"]},
-    {"doc": "Childcare provider statements", "what": "Provider name, address, tax ID, amount", "from": "Daycare / camp", "needs": ["childcare"]},
-    {"doc": "Form 1098-T", "what": "College tuition, each student", "from": "School", "needs": ["education", "college_student"]},
-    {"doc": "College bills and receipts", "what": "Tuition, room and board, books, computer", "from": "School / you", "needs": ["college_student", "plan_529"]},
-    {"doc": "Student's own W-2s and scholarship letters", "what": "For the dependency and credit checks", "from": "Student", "needs": ["college_student"]},
-    {"doc": "Form 1098-E", "what": "Student loan interest", "from": "Loan servicer", "needs": ["education"]},
-    {"doc": "Form 1099-Q", "what": "529 / Coverdell withdrawals", "from": "Plan administrator", "needs": ["plan_529"]},
-    {"doc": "529 plan year-end statements", "what": "Contributions and withdrawals by account", "from": "Plan administrator", "needs": ["plan_529"]},
-    {"doc": "Classroom supply receipts", "what": "K-12 educator expenses", "from": "You", "needs": ["educator"]},
-    {"doc": "Estimated payment confirmations", "what": "Federal and state, with dates", "from": "IRS / state / bank", "needs": ["estimated"]},
-    {"doc": "IRS / state notices", "what": "Copies of any letters", "from": "IRS / state", "needs": ["irs_letters"]},
+    {"doc": "Photo ID (you and spouse)", "what": "Driver's license or state ID", "from": "You", "needs": "always", "folder": "personal", "match": ["photo id", "drivers license", "driver license", "state id", "passport"]},
+    {"doc": "Last year's tax return", "what": "Federal and state, all schedules", "from": "You / prior preparer", "needs": "always", "folder": "personal", "match": ["prior year return", "last year return", "tax return", "form 1040", "1040"]},
+    {"doc": "IRS Identity Protection PIN letter (CP01A)", "what": "Only if you have an IP PIN", "from": "IRS", "needs": "always", "folder": "personal", "match": ["ip pin", "cp01a", "identity protection"]},
+    {"doc": "Social Security cards / ITIN letters", "what": "For anyone new on the return", "from": "SSA / IRS", "needs": ["dependents", "life_events"], "folder": "personal", "match": ["social security card", "ss card", "itin"]},
+    {"doc": "Divorce decree or separation agreement", "what": "If marital status changed", "from": "Court", "needs": ["life_events"], "folder": "personal", "match": ["divorce", "separation agreement"]},
+    {"doc": "Dependent care and custody papers (Form 8332)", "what": "Only if a parent outside the household is involved", "from": "Other parent", "needs": ["dependents"], "folder": "personal", "match": ["8332", "custody"]},
+    {"doc": "Form W-2", "what": "Wages from each employer", "from": "Employers", "needs": ["w2"], "folder": "income", "match": ["w-2", "w2"]},
+    {"doc": "Tip / overtime records", "what": "Pay stubs or employer statement of qualified tips and overtime", "from": "Employer", "needs": ["tips_overtime"], "folder": "income", "match": ["overtime", "tips", "tip record"]},
+    {"doc": "Form 1099-INT", "what": "Bank and Treasury interest", "from": "Banks, brokerages", "needs": ["interest_div"], "folder": "income", "match": ["1099-int", "1099int", "interest"]},
+    {"doc": "Form 1099-DIV", "what": "Dividends", "from": "Brokerages, funds", "needs": ["interest_div"], "folder": "income", "match": ["1099-div", "1099div", "dividend"]},
+    {"doc": "Form 1099-B / consolidated brokerage 1099", "what": "Investment sales (full PDF)", "from": "Brokerages", "needs": ["sold_investments"], "folder": "investments", "match": ["1099-b", "1099b", "consolidated", "brokerage 1099", "composite 1099"]},
+    {"doc": "Form 1099-DA and exchange reports", "what": "Digital asset sales", "from": "Crypto exchanges", "needs": ["crypto"], "folder": "investments", "match": ["1099-da", "1099da", "crypto", "coinbase", "digital asset"]},
+    {"doc": "RSU / ESPP / stock option statements", "what": "Supplemental cost basis, Forms 3921 / 3922", "from": "Employer stock plan", "needs": ["stock_comp"], "folder": "investments", "match": ["rsu", "espp", "3921", "3922", "stock option", "supplemental"]},
+    {"doc": "Form 1099-R", "what": "Retirement plan, IRA, pension, annuity distributions", "from": "Plan custodians", "needs": ["retirement_dist"], "folder": "income", "match": ["1099-r", "1099r"]},
+    {"doc": "Form SSA-1099", "what": "Social Security benefits", "from": "Social Security Administration", "needs": ["social_security"], "folder": "income", "match": ["ssa-1099", "ssa1099", "social security benefit"]},
+    {"doc": "Form 1099-NEC / 1099-K / 1099-MISC", "what": "Freelance, gig, platform income", "from": "Clients, platforms", "needs": ["self_employed", "other_income"], "folder": "business", "match": ["1099-nec", "1099nec", "1099-k", "1099k", "1099-misc", "1099misc"]},
+    {"doc": "Business income and expense records", "what": "Profit & loss, bank and card statements, mileage log, home office details", "from": "You / bookkeeper", "needs": ["self_employed", "business_entity"], "folder": "business", "match": ["profit and loss", "p&l", "pnl", "mileage log", "business expense", "bookkeeping", "home office"]},
+    {"doc": "Entity tax returns and K-1s", "what": "Form 1065 / 1120-S and each owner's K-1", "from": "Entity / its preparer", "needs": ["business_entity"], "folder": "business", "match": ["1065", "1120-s", "1120s", "entity return"]},
+    {"doc": "New entity paperwork", "what": "EIN letter, formation filing, operating agreement (new or changed entities only)", "from": "You / state", "needs": ["business_entity"], "folder": "business", "match": ["ein letter", "cp575", "operating agreement", "articles of organization", "formation"]},
+    {"doc": "State LLC fee / franchise tax receipts", "what": "For example California Form 3522 annual tax and Form 3536 fee", "from": "State tax agency", "needs": ["business_entity"], "folder": "business", "match": ["3522", "3536", "franchise tax", "llc fee"]},
+    {"doc": "Rental income and expense records", "what": "Rent ledger, receipts, property manager year-end statement", "from": "You / property manager", "needs": ["rental"], "folder": "property", "match": ["rent ledger", "rental income", "rental expense", "property manager", "rent roll"]},
+    {"doc": "Form 1098 for each rental / investment property", "what": "Mortgage interest and balance", "from": "Lender", "needs": ["rental"], "folder": "property", "match": ["rental 1098", "1098 rental", "investment property 1098"]},
+    {"doc": "Property tax bills for rental / investment property", "what": "Amounts and dates paid", "from": "County", "needs": ["rental"], "folder": "property", "match": ["rental property tax", "property tax rental"]},
+    {"doc": "HOA statements for rental / investment property", "what": "Annual dues and special assessments", "from": "HOA", "needs": ["rental"], "folder": "property", "match": ["hoa"]},
+    {"doc": "Prior-year depreciation schedule (Form 4562)", "what": "So depreciation continues correctly", "from": "Last year's return", "needs": ["rental"], "folder": "property", "match": ["4562", "depreciation"]},
+    {"doc": "Schedule K-1", "what": "Partnership, S corp, trust, estate", "from": "Entity", "needs": ["k1"], "folder": "income", "match": ["k-1", "k1"]},
+    {"doc": "Form 1099-G", "what": "Unemployment, state refund", "from": "State agency", "needs": ["unemployment"], "folder": "income", "match": ["1099-g", "1099g", "unemployment"]},
+    {"doc": "Form W-2G and gambling records", "what": "Gambling winnings and losses", "from": "Casinos, apps", "needs": ["other_income"], "folder": "income", "match": ["w-2g", "w2g", "gambling"]},
+    {"doc": "Form 1099-C", "what": "Cancelled debt", "from": "Lender", "needs": ["other_income"], "folder": "income", "match": ["1099-c", "1099c", "cancelled debt", "canceled debt"]},
+    {"doc": "Foreign account statements", "what": "Highest balance per account", "from": "Foreign banks", "needs": ["foreign"], "folder": "income", "match": ["foreign", "fbar"]},
+    {"doc": "Household employee payroll records", "what": "Wages paid, W-2 issued", "from": "You / payroll service", "needs": ["household_employee"], "folder": "business", "match": ["household employee", "nanny", "payroll"]},
+    {"doc": "Form 1098 Mortgage interest", "what": "Each mortgage", "from": "Lender", "needs": ["home"], "folder": "property", "match": ["1098 mortgage", "mortgage interest", "form 1098", "1098"]},
+    {"doc": "Property tax bills / receipts", "what": "Amounts and dates paid", "from": "County", "needs": ["home"], "folder": "property", "match": ["property tax", "secured tax"]},
+    {"doc": "Closing statements and Form 1099-S", "what": "Home purchase, sale, or refinance", "from": "Escrow / title company", "needs": ["home_sale"], "folder": "property", "match": ["1099-s", "1099s", "closing statement", "closing disclosure", "settlement statement", "hud-1", "escrow"]},
+    {"doc": "Car loan interest statement", "what": "Interest paid; purchase contract with VIN", "from": "Auto lender", "needs": ["car_loan"], "folder": "property", "match": ["car loan", "auto loan", "vehicle loan"]},
+    {"doc": "Vehicle registration renewal", "what": "Renewal notice or receipt showing the fee breakdown, each vehicle", "from": "DMV", "needs": ["vehicle_reg"], "folder": "property", "match": ["registration", "dmv"]},
+    {"doc": "Charity receipts", "what": "Written acknowledgement for gifts of $250+", "from": "Charities", "needs": ["charity"], "folder": "deductions", "match": ["charity", "donation", "charitable", "acknowledgement", "acknowledgment"]},
+    {"doc": "Prior gift tax returns (Form 709)", "what": "Every 709 ever filed, to track the lifetime exemption", "from": "You / prior preparer", "needs": ["gifts"], "folder": "gifts", "match": ["709"]},
+    {"doc": "Gift records", "what": "Checks or transfer confirmations; statements valuing stock on the gift date; appraisals for real estate or business interests; original cost basis", "from": "You / broker / appraiser", "needs": ["gifts"], "folder": "gifts", "match": ["gift record", "gift letter", "gift transfer", "gift"]},
+    {"doc": "Tuition or medical bills paid for someone else", "what": "Shows payment went directly to the school or provider", "from": "School / provider", "needs": ["gifts"], "folder": "gifts", "match": ["paid for", "tuition paid", "medical paid"]},
+    {"doc": "Form 8283 support / appraisals", "what": "Non-cash gifts over $500 (appraisal over $5,000)", "from": "You / appraiser", "needs": ["charity"], "folder": "deductions", "match": ["8283", "appraisal"]},
+    {"doc": "Form 1095-A", "what": "Health Insurance Marketplace coverage", "from": "Marketplace", "needs": ["marketplace"], "folder": "deductions", "match": ["1095-a", "1095a", "marketplace"]},
+    {"doc": "Medical and dental receipts", "what": "Out-of-pocket costs", "from": "Providers, pharmacy", "needs": ["medical"], "folder": "deductions", "match": ["medical", "dental", "pharmacy", "hospital", "doctor"]},
+    {"doc": "Form 5498 / IRA contribution receipts", "what": "IRA contributions and conversions", "from": "IRA custodian", "needs": ["ira_contrib"], "folder": "deductions", "match": ["5498", "ira contribution", "roth contribution", "roth conversion"]},
+    {"doc": "Forms 5498-SA and 1099-SA", "what": "HSA contributions and distributions", "from": "HSA custodian", "needs": ["hsa"], "folder": "deductions", "match": ["5498-sa", "5498sa", "1099-sa", "1099sa", "hsa"]},
+    {"doc": "Trump account / Form 4547 records", "what": "Pilot election and contributions", "from": "You / custodian", "needs": ["trump_account"], "folder": "deductions", "match": ["4547", "trump account"]},
+    {"doc": "Childcare provider statements", "what": "Provider name, address, tax ID, amount", "from": "Daycare / camp", "needs": ["childcare"], "folder": "education", "match": ["childcare", "child care", "daycare", "day care", "preschool", "camp", "after school"]},
+    {"doc": "Form 1098-T", "what": "College tuition, each student", "from": "School", "needs": ["education", "college_student"], "folder": "education", "match": ["1098-t", "1098t"]},
+    {"doc": "College bills and receipts", "what": "Tuition, room and board, books, computer", "from": "School / you", "needs": ["college_student", "plan_529"], "folder": "education", "match": ["tuition", "college bill", "room and board", "bursar"]},
+    {"doc": "Student's own W-2s and scholarship letters", "what": "For the dependency and credit checks", "from": "Student", "needs": ["college_student"], "folder": "education", "match": ["scholarship", "student w-2", "student w2"]},
+    {"doc": "Form 1098-E", "what": "Student loan interest", "from": "Loan servicer", "needs": ["education"], "folder": "education", "match": ["1098-e", "1098e", "student loan"]},
+    {"doc": "Form 1099-Q", "what": "529 / Coverdell withdrawals", "from": "Plan administrator", "needs": ["plan_529"], "folder": "education", "match": ["1099-q", "1099q"]},
+    {"doc": "529 plan year-end statements", "what": "Contributions and withdrawals by account", "from": "Plan administrator", "needs": ["plan_529"], "folder": "education", "match": ["529"]},
+    {"doc": "Classroom supply receipts", "what": "K-12 educator expenses", "from": "You", "needs": ["educator"], "folder": "education", "match": ["classroom", "educator", "school supplies"]},
+    {"doc": "Estimated payment confirmations", "what": "Federal and state, with dates", "from": "IRS / state / bank", "needs": ["estimated"], "folder": "personal", "match": ["estimated", "1040-es", "1040es", "540-es", "540es", "eftps", "direct pay", "quarterly"]},
+    {"doc": "IRS / state notices", "what": "Copies of any letters", "from": "IRS / state", "needs": ["irs_letters"], "folder": "personal", "match": ["notice", "irs letter", "ftb letter", "cp2000", "letter"]},
 ]

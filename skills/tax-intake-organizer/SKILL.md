@@ -1,6 +1,6 @@
 ---
 name: tax-intake-organizer
-description: Build a personalized tax organizer (intake workbook) in Excel that collects everything a tax preparer needs from a taxpayer: filing status, dependents, W-2s, 1099s, self-employment, LLCs and partnerships, rentals, home and mortgage, charity, investments, retirement and HSA, education, childcare, estimated payments, prior-year info, plus a document checklist. Use whenever someone wants a "tax organizer," "tax intake form," "tax checklist," "what do I need for my tax preparer/CPA," or a spreadsheet to gather tax documents for federal and state returns.
+description: Build a personalized tax organizer (intake workbook) in Excel that collects everything a tax preparer needs from a taxpayer: filing status, dependents, W-2s, 1099s, self-employment, LLCs and partnerships, rentals, home and mortgage, charity, investments, retirement and HSA, education, childcare, estimated payments, prior-year info, plus a document checklist. Can also set up a Tax-<year> folder in Google Drive, OneDrive, or a local folder, save the organizer there, and crosscheck the documents the person uploads against the checklist (received, missing, misplaced, duplicates). Use whenever someone wants a "tax organizer," "tax intake form," "tax checklist," "what do I need for my tax preparer/CPA," or a spreadsheet to gather tax documents for federal and state returns.
 ---
 
 # Tax Intake Organizer
@@ -95,6 +95,32 @@ Tell the person:
 - That values marked `verify` on the Limits sheet are best guesses to confirm.
 - That the organizer is not tax advice; their preparer makes the calls.
 
+Then offer the folder setup in one line (Step 5).
+
+## Step 5 — Offer a Tax folder and crosscheck documents (optional)
+
+Offer: "Want me to set up a Tax-<year> folder in Google Drive, OneDrive, or a folder on
+your computer, save this organizer there, and check your documents as you add them?"
+If yes, follow `references/document-folder.md`. In short:
+
+1. Ask which storage and which parent folder. Use the Google Drive connector, the
+   Microsoft 365 connector, or local file access. If the needed connector or access
+   isn't there, say so, suggest connecting it, and offer another target. Never install
+   anything.
+2. Get the layout from `scripts/crosscheck_folder.py plan` and create `Tax-<year>` with
+   only the subfolders this household needs (locally: `crosscheck_folder.py setup`).
+   Save the organizer in `00 Organizer`.
+3. Ask them to add documents to the subfolders shown in the checklist's "Save in folder"
+   column, named by form and sender, unsure ones in `09 Unsorted`.
+4. When they say so, run `crosscheck_folder.py check` (local `--folder`, or `--listing`
+   built from the cloud folder's file names) and report Received / Missing, files in the
+   wrong folder, duplicates, wrong-year files, and unrecognised files.
+
+**Privacy:** match by file and folder names only. Never open, download, or read an
+uploaded document unless the person explicitly agrees after you ask, and then report
+only the form type. Never copy numbers, names, SSNs or account numbers out of a
+document. Don't delete, share, or change permissions on any file; ask before moving one.
+
 ## Updating for a new tax year
 
 See `references/annual-update.md`. In short: copy the latest
@@ -108,3 +134,5 @@ plain inflation update.
 - `references/workbook-layout.md` — what each sheet collects and how the formulas link.
 - `references/annual-update.md` — the yearly update checklist.
 - `references/state-modules.md` — how to add a state.
+- `references/document-folder.md` — Tax folder setup, storage targets, privacy rules,
+  and the document crosscheck.

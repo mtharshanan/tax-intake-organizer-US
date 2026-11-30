@@ -1,0 +1,275 @@
+{
+  "state": "IL",
+  "name": "Illinois",
+  "tax_year": 2026,
+  "values": [
+    {
+      "key": "il_rate",
+      "label": "Illinois income tax rate (flat)",
+      "value": 0.0495,
+      "fmt": "percent",
+      "status": "statutory",
+      "source": "35 ILCS 5/201"
+    },
+    {
+      "key": "il_exemption",
+      "label": "Illinois exemption per person",
+      "value": 2925,
+      "fmt": "currency",
+      "status": "verified",
+      "source": "Illinois Comptroller Payroll Bulletin 1-26 (2026)"
+    },
+    {
+      "key": "il_exemption_agi_single",
+      "label": "Exemption allowed only if AGI is at most (single)",
+      "value": 250000,
+      "fmt": "currency",
+      "status": "statutory",
+      "source": "35 ILCS 5/204"
+    },
+    {
+      "key": "il_exemption_agi_joint",
+      "label": "Exemption allowed only if AGI is at most (joint)",
+      "value": 500000,
+      "fmt": "currency",
+      "status": "statutory",
+      "source": "35 ILCS 5/204"
+    },
+    {
+      "key": "il_529_single",
+      "label": "Bright Start / Bright Directions 529 deduction: single",
+      "value": 10000,
+      "fmt": "currency",
+      "status": "statutory",
+      "source": "35 ILCS 5/203(a)(2)(Y)"
+    },
+    {
+      "key": "il_529_joint",
+      "label": "Bright Start / Bright Directions 529 deduction: joint",
+      "value": 20000,
+      "fmt": "currency",
+      "status": "statutory",
+      "source": "35 ILCS 5/203"
+    },
+    {
+      "key": "il_k12_max",
+      "label": "K-12 education expense credit maximum per family",
+      "value": 750,
+      "fmt": "currency",
+      "status": "statutory",
+      "source": "35 ILCS 5/201(m); 25% of costs over $250"
+    },
+    {
+      "key": "il_property_tax_credit",
+      "label": "Property tax credit (share of property tax on main home)",
+      "value": 0.05,
+      "fmt": "percent",
+      "status": "statutory",
+      "source": "35 ILCS 5/208"
+    },
+    {
+      "key": "il_eitc_pct",
+      "label": "Illinois EITC (share of federal EITC)",
+      "value": 0.2,
+      "fmt": "percent",
+      "status": "statutory",
+      "source": "35 ILCS 5/212"
+    },
+    {
+      "key": "il_ctc_pct",
+      "label": "Illinois Child Tax Credit (share of Illinois EITC)",
+      "value": 0.4,
+      "fmt": "percent",
+      "status": "verify",
+      "source": "35 ILCS 5/212.1; 40% for 2025"
+    }
+  ],
+  "notes": [
+    "Illinois: flat {il_rate} rate starting from federal AGI. Retirement income and Social Security aren't taxed by Illinois.",
+    "Illinois property tax credit ({il_property_tax_credit} of property tax on your main home) uses the property tax on the Home & Vehicles sheet."
+  ],
+  "screening": [
+    {
+      "id": "il_residency",
+      "q": "Were you a Illinois resident for only part of {tax_year}, or did you earn Illinois income while living in another state?",
+      "sheet": "il"
+    },
+    {
+      "id": "il_income_adjust",
+      "q": "Did you have retirement income or Social Security, U.S. government bond interest, municipal bonds from other states, or contribute to Bright Start or Bright Directions (529)?",
+      "sheet": "il",
+      "help": "Illinois subtracts or adds these."
+    },
+    {
+      "id": "il_k12",
+      "q": "Did you pay K-12 tuition, book rental, or lab fees for a child in school?",
+      "sheet": "il",
+      "help": "Illinois K-12 education expense credit, up to {il_k12_max}."
+    },
+    {
+      "id": "il_use_tax",
+      "q": "Did you buy items online or out of state without paying Illinois sales tax?",
+      "sheet": "il",
+      "help": "Illinois use tax is reported on the IL-1040."
+    }
+  ],
+  "sheets": [
+    {
+      "id": "il",
+      "tab": "Illinois",
+      "title": "Illinois State Information",
+      "intro": "Only what Illinois treats differently from federal. IL wages and withholding are already on the W-2 sheet; Illinois estimated payments go in the State columns on Payments & Prior Year.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Residency"
+        },
+        {
+          "type": "fields",
+          "both": true,
+          "rows": [
+            {
+              "label": "Illinois residency in {tax_year}",
+              "kind": "choice",
+              "options": [
+                "Full-year resident",
+                "Part-year resident",
+                "Nonresident with Illinois income"
+              ]
+            },
+            {
+              "label": "Date you became a Illinois resident (if during {tax_year})",
+              "kind": "date"
+            },
+            {
+              "label": "Date you stopped being a Illinois resident (if during {tax_year})",
+              "kind": "date"
+            },
+            {
+              "label": "Illinois-source income while not a resident (wages, rental, business)",
+              "kind": "currency"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Part-year residents and nonresidents file Form IL-1040 with Schedule NR. If another state also taxed the same income, bring that state's return; your preparer may claim a credit for tax paid to the other state."
+        },
+        {
+          "type": "heading",
+          "text": "Income Illinois treats differently"
+        },
+        {
+          "type": "fields",
+          "both": true,
+          "rows": [
+            {
+              "label": "Retirement plan distributions, pensions and IRA withdrawals",
+              "kind": "currency",
+              "help": "Not taxed by Illinois (already on Retirement Income)."
+            },
+            {
+              "label": "Interest from U.S. Treasury bonds or savings bonds",
+              "kind": "currency",
+              "help": "Not taxed by Illinois."
+            },
+            {
+              "label": "Federally tax-exempt interest from bonds of other states",
+              "kind": "currency",
+              "help": "Added back by Illinois."
+            },
+            {
+              "label": "Contributions to Bright Start / Bright Directions 529",
+              "kind": "currency",
+              "help": "Deduction up to {il_529_single} single / {il_529_joint} joint."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "K-12 education expenses (one row per child)"
+        },
+        {
+          "type": "table",
+          "id": "il_k12",
+          "rows": 3,
+          "total": true,
+          "columns": [
+            {
+              "name": "Student name",
+              "kind": "text",
+              "width": 22
+            },
+            {
+              "name": "Grade",
+              "kind": "text",
+              "width": 8
+            },
+            {
+              "name": "School (public, private or parochial in Illinois)",
+              "kind": "text",
+              "width": 30
+            },
+            {
+              "name": "Tuition, book rental and lab fees paid",
+              "kind": "currency"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "The credit is 25% of costs over $250, up to {il_k12_max} per family. Homeschool costs can count too."
+        },
+        {
+          "type": "heading",
+          "text": "Other Illinois items"
+        },
+        {
+          "type": "fields",
+          "rows": [
+            {
+              "label": "Online or out-of-state purchases with no Illinois sales tax (total price)",
+              "kind": "currency",
+              "help": "Illinois use tax."
+            },
+            {
+              "label": "Does any child qualify for the federal EITC? (Illinois EITC and Child Tax Credit)",
+              "kind": "yesno",
+              "help": "Illinois EITC is {il_eitc_pct} of the federal credit; the Child Tax Credit for children under 12 is {il_ctc_pct} of the Illinois EITC."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "doc": "Other state's tax return",
+      "what": "Return filed with any other state you lived in or earned income in",
+      "from": "You / prior preparer",
+      "needs": [
+        "il_residency"
+      ],
+      "folder": "personal",
+      "match": [
+        "other state return",
+        "nonresident return",
+        "resident return"
+      ]
+    },
+    {
+      "doc": "K-12 tuition and fee receipts",
+      "what": "Tuition, book rental and lab fees for each K-12 student",
+      "from": "School",
+      "needs": [
+        "il_k12"
+      ],
+      "folder": "education",
+      "match": [
+        "k-12",
+        "school fees",
+        "book rental"
+      ]
+    }
+  ]
+}

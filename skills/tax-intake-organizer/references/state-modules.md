@@ -1,6 +1,7 @@
 # State Modules
 
-Available for 2026: California (`CA/2026.json`) and Washington capital gains tax
+Available for 2026: California (`CA/2026.json`), Arizona, Colorado, Georgia, Illinois,
+North Carolina (`AZ`, `CO`, `GA`, `IL`, `NC`), and Washington capital gains tax
 (`WA/2026.json`). States with no income tax are listed in `no_income_tax/<year>.json`
 (code → name, plus one note); they get no sheet. The builder takes a home `state` plus
 `other_states`, and adds each one's module in that order.
@@ -33,6 +34,9 @@ It uses the same schema as `scripts/sections.py`, so adding a state needs no cod
 ```
 
 Rules:
+
+- A document with the same `doc` name as one already on the checklist (e.g. "Other state's
+  tax return") isn't repeated; its `needs` are added to the existing row.
 
 - Set `"no_income_tax": true` for a state whose module covers only a narrow tax (like
   Washington's capital gains tax); Start Here then says no income tax return is needed (or shows `start_label` if set).

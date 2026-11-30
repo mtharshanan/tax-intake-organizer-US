@@ -145,8 +145,14 @@ def load_state(year, states):
         path = CONFIG_DIR / "states" / str(state).upper() / f"{year}.json"
         if not state or not path.exists():
             continue
-        known = {d["doc"] for d in DOCUMENTS}
-        DOCUMENTS.extend(d for d in json.loads(path.read_text()).get("documents", []) if d["doc"] not in known)
+        by_name = {d["doc"]: d for d in DOCUMENTS}
+        for d in json.loads(path.read_text()).get("documents", []):
+            old = by_name.get(d["doc"])
+            if old is None:
+                DOCUMENTS.append(dict(d))
+                by_name[d["doc"]] = DOCUMENTS[-1]
+            elif old["needs"] != "always":
+                old["needs"] = "always" if d["needs"] == "always" else old["needs"] + [q for q in d["needs"] if q not in old["needs"]]
     MATCHERS = build_matchers()
     DOC_BY_NAME = {d["doc"]: d for d in DOCUMENTS}
 

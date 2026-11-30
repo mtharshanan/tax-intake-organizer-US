@@ -6,6 +6,7 @@
 >   confirmed as final IRS and California FTB forms and instructions are published.
 > - **States:** California is supported (residency, CA income differences, renter's credit and
 >   other CA credits, SDI, LLC fee / Form 568 and PTE tax, use tax, health coverage).
+>   Arizona, Colorado, Illinois, Georgia and North Carolina have short state sheets.
 >   States with no income tax (AK, FL, NV, NH, SD, TN, TX, WY) need no state sheet;
 >   Washington gets a capital gains tax sheet only when it applies. If you moved during the
 >   year, the organizer includes each state. Other states get a placeholder sheet.
@@ -45,7 +46,9 @@ It collects information. It does not calculate your tax or replace your preparer
 ## Supported years and states
 
 - Federal: tax year 2026
-- States: California; Washington (capital gains tax); no-income-tax states Alaska,
+- States: California; Arizona, Colorado, Georgia, Illinois and North Carolina (short
+  sheets: residency, income the state treats differently, state credits, use tax);
+  Washington (capital gains tax); no-income-tax states Alaska,
   Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas and Wyoming (no state
   sheet, just a note). Other states get a placeholder sheet.
 - Moved during the year, or earned income in another state? Give the home state as

@@ -138,9 +138,23 @@ class Builder:
                                                          {"name": "Details", "kind": "text", "width": 60}]}]}]
             self.sheets[idx:idx] = state_sheets
             idx += len(state_sheets)
-            self.documents += st.get("documents", [])
+            self._add_documents(st.get("documents", []))
         self.sheet_tab = {s["id"]: s["tab"] for s in self.sheets}
         self.included = {s["id"] for s in self.sheets if self._include(s)}
+
+    def _add_documents(self, docs):
+        """Add state documents; one that is already listed (e.g. "Other state's tax return")
+        gets the new screening questions added to its needs instead of a second row."""
+        by_name = {d["doc"]: d for d in self.documents}
+        for d in docs:
+            if d["doc"] in by_name:
+                old = by_name[d["doc"]]
+                if old["needs"] != "always":
+                    old["needs"] = "always" if d["needs"] == "always" else old["needs"] + [q for q in d["needs"] if q not in old["needs"]]
+            else:
+                d = copy.deepcopy(d)
+                self.documents.append(d)
+                by_name[d["doc"]] = d
 
     # A sheet is left out only when every screening question that triggers it is "No".
     def _include(self, sheet):

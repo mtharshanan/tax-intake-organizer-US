@@ -22,7 +22,9 @@ Each tax year is one JSON file. A routine update needs no code changes.
    FTB's October Tax News has the indexed amounts (standard deduction, exemption credits,
    renter's credit AGI limits); EDD announces the SDI rate in the fall; LLC fee tiers and
    the $800 annual tax are statutory. Also review `no_income_tax/<year>.json`
-   (states that add or repeal an income tax) and Washington's capital gains standard
+   (states that add or repeal an income tax), and the flat-tax states' rates: Colorado's
+   can drop when TABOR triggers, Georgia's steps down each January, North Carolina's
+   follows a statutory schedule and Washington's capital gains standard
    deduction (DOR, indexed yearly; its 9.9% income tax on income over $1M starts 2028).
 7. Build a blank organizer with `--all-sheets`, run `recalc.py`, and check
    `total_errors: 0`.

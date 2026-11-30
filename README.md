@@ -4,7 +4,9 @@
 > - **2026 numbers:** most limits are checked against IRS releases, and each one shows its
 >   source and status on the workbook's Limits sheet. Values marked "verify" will be
 >   confirmed as final IRS and California FTB forms and instructions are published.
-> - **States:** California support is coming soon. Other states get a placeholder sheet.
+> - **States:** California is supported (residency, CA income differences, renter's credit and
+>   other CA credits, SDI, LLC fee / Form 568 and PTE tax, use tax, health coverage). Other
+>   states get a placeholder sheet.
 > - **Found a problem or a missing situation?** Please
 >   [open an issue](https://github.com/mtharshanan/tax-intake-organizer-US/issues). Fixes
 >   ship as new versions.
@@ -34,14 +36,24 @@ and overtime deductions), interest and dividends, investment sales and crypto, r
 income and Social Security, self-employment, LLCs, partnerships and S corps, rental and investment property (mortgage, property tax, HOA, expenses), other income (1099-G, K-1,
 foreign accounts), home and mortgage, DMV vehicle registration, car loan interest, charitable giving, gifts to family (Form 709), health
 coverage and medical, IRA/HSA/Trump accounts, education, 529 plans and childcare, estimated payments
-and prior-year details, and questions for your preparer.
+and prior-year details, questions for your preparer, and a California section (see below).
 
 It collects information. It does not calculate your tax or replace your preparer.
 
 ## Supported years and states
 
 - Federal: tax year 2026
-- States: California (in progress). Other states get a placeholder sheet.
+- States: California. Other states get a placeholder sheet.
+
+The California module (`config/states/CA/2026.json`) adds a **California** sheet
+(part-year / nonresident status and CA-source income; income CA treats differently from
+federal such as HSA earnings, Treasury interest, other states' muni bonds, K-12 529
+withdrawals and QSBS; renter's credit; Young Child Tax Credit, CalEITC, dependent care
+and other CA credits; SDI and Forms 593 / 592-B withholding; supplemental property tax and
+home equity interest; deductions CA still allows; health coverage and use tax), a
+**CA Entities** sheet when you own an LLC, partnership or S corp ($800 annual tax,
+LLC fee, Form 568 / 565 / 100S, PTE elective tax), CA screening questions, CA documents
+on the checklist, and CA values on the Limits sheet.
 
 Each year's numbers live in one JSON file (`skills/tax-intake-organizer/config/federal/<year>.json`),
 so a new year is a data update, not a code change. See

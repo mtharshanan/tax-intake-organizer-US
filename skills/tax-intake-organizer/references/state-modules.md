@@ -1,5 +1,8 @@
 # State Modules
 
+Available: California 2026 (`config/states/CA/2026.json`). It is a good template for the
+next state.
+
 A state module is one JSON file per state per year: `config/states/<ST>/<year>.json`.
 It uses the same schema as `scripts/sections.py`, so adding a state needs no code.
 

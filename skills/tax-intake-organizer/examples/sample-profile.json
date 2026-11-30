@@ -40,7 +40,15 @@
     "college_student": "No",
     "plan_529": "Yes",
     "business_entity": "Yes",
-    "gifts": "Yes"
+    "gifts": "Yes",
+    "ca_residency": "No",
+    "ca_renter": "No",
+    "ca_income_adjust": "Yes",
+    "ca_credits": "Yes",
+    "ca_withholding": "No",
+    "ca_misc_ded": "Not sure",
+    "ca_coverage": "No",
+    "ca_use_tax": "Not sure"
   },
   "prefill": {
     "first_name": [

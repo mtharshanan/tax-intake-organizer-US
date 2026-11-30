@@ -42,6 +42,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import sections  # noqa: E402
 
+CONFIG_DIR = Path(__file__).resolve().parent.parent / "config"
+# Federal checklist plus, once load_state() runs, the state module's documents.
+DOCUMENTS = list(sections.DOCUMENTS)
+
 IGNORE_NAMES = {".ds_store", "desktop.ini", "thumbs.db", "icon\r", "what goes here.txt"}
 COPY_MARKERS = re.compile(r"(\s*\(\d+\)|\s*-\s*copy(\s*\d+)?|\s+copy(\s*\d+)?|_copy\d*)$", re.I)
 YEAR_RE = re.compile(r"(?<!\d)(20\d{2})(?!\d)")
@@ -57,7 +61,7 @@ def compact(text):
 def needed_documents(profile, all_docs=False):
     answers = profile.get("answers", {})
     out = []
-    for d in sections.DOCUMENTS:
+    for d in DOCUMENTS:
         if all_docs or d["needs"] == "always":
             out.append(d)
             continue
@@ -123,7 +127,7 @@ def setup(year, profile, parent, all_docs=False):
 # --------------------------------------------------------------------------------------
 def build_matchers():
     kw = []
-    for d in sections.DOCUMENTS:
+    for d in DOCUMENTS:
         for k in d.get("match", []):
             kw.append((compact(k), d["doc"]))
     kw.sort(key=lambda x: -len(x[0]))
@@ -131,7 +135,21 @@ def build_matchers():
 
 
 MATCHERS = build_matchers()
-DOC_BY_NAME = {d["doc"]: d for d in sections.DOCUMENTS}
+DOC_BY_NAME = {d["doc"]: d for d in DOCUMENTS}
+
+
+def load_state(year, state):
+    """Add the state module's checklist documents (if one exists for that year)."""
+    global MATCHERS, DOC_BY_NAME
+    if not state:
+        return
+    path = CONFIG_DIR / "states" / state.upper() / f"{year}.json"
+    if not path.exists():
+        return
+    known = {d["doc"] for d in DOCUMENTS}
+    DOCUMENTS.extend(d for d in json.loads(path.read_text()).get("documents", []) if d["doc"] not in known)
+    MATCHERS = build_matchers()
+    DOC_BY_NAME = {d["doc"]: d for d in DOCUMENTS}
 
 
 def match_name(filename):
@@ -174,7 +192,7 @@ def peek_match(path):
     body = compact(text[:3000])
     del text
     best = None
-    for d in sections.DOCUMENTS:
+    for d in DOCUMENTS:
         for k in d.get("match", []):
             ck = compact(k)
             ck = ck[4:] if ck.startswith("form") else ck
@@ -370,6 +388,7 @@ def main():
         sp.add_argument("--year", type=int, required=True)
         sp.add_argument("--profile", help="Profile JSON (answers decide which documents are needed)")
         sp.add_argument("--all-docs", action="store_true", help="Treat every checklist document as needed")
+        sp.add_argument("--state", help="Two-letter state code (default: the profile's state) to add its documents")
         if name == "setup":
             sp.add_argument("--parent", required=True, help="Folder to create Tax-<year> in")
         if name == "check":
@@ -385,6 +404,7 @@ def main():
     if not a.profile and not a.all_docs:
         print("NOTE: no profile given, so every document counts as needed.", file=sys.stderr)
         a.all_docs = True
+    load_state(a.year, getattr(a, "state", None) or profile.get("state"))
 
     if a.cmd == "plan":
         print(json.dumps(plan(a.year, profile, a.all_docs), indent=2))

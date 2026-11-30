@@ -1,0 +1,812 @@
+{
+  "state": "CA",
+  "name": "California",
+  "tax_year": 2026,
+  "_status_legend": "Same as federal: verified / statutory / verify",
+  "values": [
+    {
+      "key": "ca_std_ded_single",
+      "label": "CA standard deduction: Single / MFS",
+      "value": 5900,
+      "fmt": "currency",
+      "status": "verified",
+      "source": "FTB Tax News Oct 2026, 2026 Indexing"
+    },
+    {
+      "key": "ca_std_ded_joint",
+      "label": "CA standard deduction: Joint / HoH / surviving spouse",
+      "value": 11800,
+      "fmt": "currency",
+      "status": "verified",
+      "source": "FTB Tax News Oct 2026, 2026 Indexing"
+    },
+    {
+      "key": "ca_personal_credit_single",
+      "label": "CA personal exemption credit: Single / MFS / HoH",
+      "value": 158,
+      "fmt": "currency",
+      "status": "verified",
+      "source": "FTB Tax News Oct 2026, 2026 Indexing"
+    },
+    {
+      "key": "ca_personal_credit_joint",
+      "label": "CA personal exemption credit: Joint / surviving spouse",
+      "value": 316,
+      "fmt": "currency",
+      "status": "verified",
+      "source": "FTB Tax News Oct 2026, 2026 Indexing"
+    },
+    {
+      "key": "ca_dependent_credit",
+      "label": "CA dependent exemption credit, per dependent",
+      "value": 491,
+      "fmt": "currency",
+      "status": "verified",
+      "source": "FTB Tax News Oct 2026, 2026 Indexing"
+    },
+    {
+      "key": "ca_renters_credit_single",
+      "label": "Renter's credit: Single / MFS",
+      "value": 60,
+      "fmt": "currency",
+      "status": "statutory",
+      "source": "R&TC 17053.5"
+    },
+    {
+      "key": "ca_renters_credit_joint",
+      "label": "Renter's credit: Joint / HoH / surviving spouse",
+      "value": 120,
+      "fmt": "currency",
+      "status": "statutory",
+      "source": "R&TC 17053.5"
+    },
+    {
+      "key": "ca_renters_agi_single",
+      "label": "Renter's credit CA AGI limit: Single / MFS",
+      "value": 55830,
+      "fmt": "currency",
+      "status": "verified",
+      "source": "FTB Tax News Oct 2026, 2026 Indexing"
+    },
+    {
+      "key": "ca_renters_agi_joint",
+      "label": "Renter's credit CA AGI limit: Joint / HoH / surviving spouse",
+      "value": 111660,
+      "fmt": "currency",
+      "status": "verified",
+      "source": "FTB Tax News Oct 2026, 2026 Indexing"
+    },
+    {
+      "key": "ca_dep_care_agi_limit",
+      "label": "CA child and dependent care credit: CA AGI limit",
+      "value": 100000,
+      "fmt": "currency",
+      "status": "statutory",
+      "source": "R&TC 17052.6 (FTB 3506)"
+    },
+    {
+      "key": "ca_sdi_rate",
+      "label": "CA SDI / PFL employee rate (no wage cap since 2024)",
+      "value": 0.013,
+      "fmt": "percent",
+      "status": "verify",
+      "source": "EDD 2026 rates (reported Oct 2025); SB 951 removed the wage cap"
+    },
+    {
+      "key": "ca_mortgage_debt_limit",
+      "label": "CA mortgage interest: acquisition debt limit",
+      "value": 1000000,
+      "fmt": "currency",
+      "status": "statutory",
+      "source": "R&TC 17220 (CA did not adopt the federal $750,000 limit)"
+    },
+    {
+      "key": "ca_home_equity_limit",
+      "label": "CA home equity debt interest limit",
+      "value": 100000,
+      "fmt": "currency",
+      "status": "statutory",
+      "source": "R&TC 17220"
+    },
+    {
+      "key": "ca_llc_annual_tax",
+      "label": "CA LLC / LP / S corp minimum annual tax",
+      "value": 800,
+      "fmt": "currency",
+      "status": "statutory",
+      "source": "R&TC 17941 (FTB 3522)"
+    },
+    {
+      "key": "ca_llc_fee_250k",
+      "label": "CA LLC fee: total income $250,000 - $499,999",
+      "value": 900,
+      "fmt": "currency",
+      "status": "statutory",
+      "source": "R&TC 17942 (FTB 3536)"
+    },
+    {
+      "key": "ca_llc_fee_500k",
+      "label": "CA LLC fee: total income $500,000 - $999,999",
+      "value": 2500,
+      "fmt": "currency",
+      "status": "statutory",
+      "source": "R&TC 17942"
+    },
+    {
+      "key": "ca_llc_fee_1m",
+      "label": "CA LLC fee: total income $1,000,000 - $4,999,999",
+      "value": 6000,
+      "fmt": "currency",
+      "status": "statutory",
+      "source": "R&TC 17942"
+    },
+    {
+      "key": "ca_llc_fee_5m",
+      "label": "CA LLC fee: total income $5,000,000 or more",
+      "value": 11790,
+      "fmt": "currency",
+      "status": "statutory",
+      "source": "R&TC 17942"
+    },
+    {
+      "key": "ca_pte_min_june",
+      "label": "CA pass-through entity (PTE) elective tax: minimum June 15 payment",
+      "value": 1000,
+      "fmt": "currency",
+      "status": "verify",
+      "source": "R&TC 19904; SB 132 (2025) extended the PTE tax through 2030"
+    },
+    {
+      "key": "ca_est_pct_q1",
+      "label": "CA estimated payment share due Apr 15",
+      "value": 0.3,
+      "fmt": "percent",
+      "status": "statutory",
+      "source": "R&TC 19136.1"
+    },
+    {
+      "key": "ca_est_pct_q2",
+      "label": "CA estimated payment share due Jun 15",
+      "value": 0.4,
+      "fmt": "percent",
+      "status": "statutory",
+      "source": "R&TC 19136.1"
+    },
+    {
+      "key": "ca_est_pct_q4",
+      "label": "CA estimated payment share due Jan 15",
+      "value": 0.3,
+      "fmt": "percent",
+      "status": "statutory",
+      "source": "R&TC 19136.1 (no September payment)"
+    },
+    {
+      "key": "ca_filing_deadline",
+      "label": "CA filing deadline (automatic extension to Oct 15, 2027; payment still due Apr 15)",
+      "value": "Apr 15, 2027",
+      "status": "statutory",
+      "source": "FTB"
+    }
+  ],
+  "notes": [
+    "California: complete {tax_year} rate schedules are published by FTB in late December; the indexed amounts above come from FTB Tax News, October 2026.",
+    "California doesn't follow the federal deductions for tips, overtime, car loan interest or the senior deduction, and has no SALT cap (but state income tax itself isn't deductible on the CA return).",
+    "California doesn't recognize HSAs and gives no deduction for 529 contributions.",
+    "California estimated payments: 30% Apr 15, 40% Jun 15, nothing in September, 30% Jan 15."
+  ],
+  "screening": [
+    {
+      "id": "ca_residency",
+      "q": "Were you a California resident for only part of {tax_year}, or did you earn California income while living in another state?",
+      "sheet": "ca",
+      "help": "Part-year residents and nonresidents file Form 540NR and report California-source income."
+    },
+    {
+      "id": "ca_renter",
+      "q": "Did you rent your main home in California for at least half of {tax_year}?",
+      "sheet": "ca",
+      "help": "California renter's credit: {ca_renters_credit_single} single, {ca_renters_credit_joint} joint/HoH, if income is under the limit."
+    },
+    {
+      "id": "ca_income_adjust",
+      "q": "Did you have an HSA, U.S. Treasury or savings bond interest, municipal bonds from other states, small business stock (QSBS) gains, or 529 withdrawals for K-12 tuition or student loans?",
+      "sheet": "ca",
+      "help": "California taxes these differently from federal."
+    },
+    {
+      "id": "ca_credits",
+      "q": "Do you have a child under 6, a modest earned income (CalEITC), or might a special California credit apply (foster youth, senior head of household, dependent parent, joint custody)?",
+      "sheet": "ca"
+    },
+    {
+      "id": "ca_withholding",
+      "q": "Did you sell California real estate, or have California tax withheld on a sale, partnership income, or other payments (Forms 593 / 592-B)?",
+      "sheet": "ca"
+    },
+    {
+      "id": "ca_misc_ded",
+      "q": "Did you pay unreimbursed job expenses, tax preparation or investment advisory fees, or move for a new job?",
+      "sheet": "ca",
+      "help": "California still allows these deductions even though federal doesn't."
+    },
+    {
+      "id": "ca_coverage",
+      "q": "Did anyone in your household go without health coverage for a month or more, or have coverage through Covered California?",
+      "sheet": "ca",
+      "help": "California requires health coverage all year; a gap can mean a penalty unless an exemption applies."
+    },
+    {
+      "id": "ca_use_tax",
+      "q": "Did you buy items online or out of state without paying California sales tax?",
+      "sheet": "ca",
+      "help": "California use tax is reported on the income tax return."
+    }
+  ],
+  "sheets": [
+    {
+      "id": "ca",
+      "tab": "California",
+      "title": "California State Information",
+      "intro": "Only what California treats differently from federal. CA wages, CA withholding and CA estimated payments are already on the W-2 and Payments sheets.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Residency"
+        },
+        {
+          "type": "fields",
+          "both": true,
+          "rows": [
+            {
+              "label": "California residency in {tax_year}",
+              "kind": "choice",
+              "options": [
+                "Full-year resident",
+                "Part-year resident",
+                "Nonresident with CA income"
+              ]
+            },
+            {
+              "label": "Date you became a California resident (if during {tax_year})",
+              "kind": "date"
+            },
+            {
+              "label": "Date you stopped being a California resident (if during {tax_year})",
+              "kind": "date"
+            },
+            {
+              "label": "Other state(s) you lived in during {tax_year}",
+              "kind": "text"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Part-year residents and nonresidents file Form 540NR. California taxes all income received while you were a resident, plus California-source income (CA wages, CA rental property, CA business income, sale of CA real estate) for the rest of the year."
+        },
+        {
+          "type": "heading",
+          "text": "California-source income while you were not a resident"
+        },
+        {
+          "type": "table",
+          "id": "ca_src",
+          "rows": 4,
+          "total": true,
+          "columns": [
+            {
+              "name": "Type",
+              "kind": "choice",
+              "width": 22,
+              "options": [
+                "Wages for work in CA",
+                "CA rental property",
+                "CA business / K-1",
+                "Sale of CA property",
+                "Other"
+              ]
+            },
+            {
+              "name": "Description",
+              "kind": "text",
+              "width": 34
+            },
+            {
+              "name": "Amount",
+              "kind": "currency"
+            },
+            {
+              "name": "Also taxed by another state?",
+              "kind": "yesno",
+              "width": 14
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "If another state also taxed income that California taxes, bring that state's return. Your preparer may claim a credit for taxes paid to another state (Schedule S)."
+        },
+        {
+          "type": "heading",
+          "text": "Income California treats differently"
+        },
+        {
+          "type": "fields",
+          "both": true,
+          "rows": [
+            {
+              "label": "HSA earnings inside the account (interest, dividends, gains)",
+              "kind": "currency",
+              "help": "California doesn't recognize HSAs: contributions on the Retirement & HSA sheet (including employer and payroll ones) are added back, and earnings are taxed each year. Your HSA statement shows them."
+            },
+            {
+              "label": "Interest from U.S. Treasury bills, notes, bonds or savings bonds",
+              "kind": "currency",
+              "help": "1099-INT Box 3. Not taxed by California."
+            },
+            {
+              "label": "Tax-exempt interest or fund dividends from other states' municipal bonds",
+              "kind": "currency",
+              "help": "Taxed by California. Your brokerage 1099 usually lists tax-exempt income by state (1099-INT Box 8, 1099-DIV Box 12)."
+            },
+            {
+              "label": "529 withdrawals used for K-12 tuition, apprenticeships, or student loans",
+              "kind": "currency",
+              "help": "Tax-free federally but taxable in California, often with a 2.5% additional tax."
+            },
+            {
+              "label": "Gain excluded federally as qualified small business stock (Section 1202)",
+              "kind": "currency",
+              "help": "California doesn't follow this exclusion."
+            },
+            {
+              "label": "California Lottery winnings (also listed with gambling income)",
+              "kind": "currency",
+              "help": "Not taxed by California. Other gambling winnings are."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Nothing extra is needed for Social Security, unemployment or a state tax refund (California doesn't tax them), or for the federal tips, overtime, car loan and senior deductions (California doesn't allow them)."
+        },
+        {
+          "type": "heading",
+          "text": "Renter's credit"
+        },
+        {
+          "type": "fields",
+          "rows": [
+            {
+              "label": "Address of the California home you rented",
+              "kind": "text"
+            },
+            {
+              "label": "Months you rented it in {tax_year}",
+              "kind": "number"
+            },
+            {
+              "label": "Landlord name and address",
+              "kind": "text"
+            },
+            {
+              "label": "Was the home exempt from property tax (for example public housing or a dorm)?",
+              "kind": "yesno"
+            },
+            {
+              "label": "Could someone else claim you as a dependent?",
+              "kind": "yesno"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Worth {ca_renters_credit_single} (single or married filing separately) if California AGI is {ca_renters_agi_single} or less, or {ca_renters_credit_joint} (joint, head of household, surviving spouse) if AGI is {ca_renters_agi_joint} or less. You must have rented your main California home for at least half the year."
+        },
+        {
+          "type": "heading",
+          "text": "California credits"
+        },
+        {
+          "type": "fields",
+          "rows": [
+            {
+              "label": "Children under 6 at the end of {tax_year} (Young Child Tax Credit)",
+              "kind": "number"
+            },
+            {
+              "label": "Does everyone on the return have an SSN or ITIN?",
+              "kind": "yesno",
+              "help": "Needed for CalEITC and the Young Child Tax Credit."
+            },
+            {
+              "label": "Was the childcare on the Education & Childcare sheet provided in California?",
+              "kind": "yesno",
+              "help": "California's dependent care credit needs CA AGI of {ca_dep_care_agi_limit} or less and care given in California."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "id": "ca_credits",
+          "rows": 0,
+          "columns": [
+            {
+              "name": "Does this apply to you?",
+              "kind": "label",
+              "width": 60
+            },
+            {
+              "name": "Yes / No",
+              "kind": "yesno",
+              "width": 10
+            },
+            {
+              "name": "Details",
+              "kind": "text",
+              "width": 34
+            }
+          ],
+          "labels": [
+            "Former foster youth, age 18-25, who was in California foster care at 13 or older",
+            "Age 65+, filed head of household in one of the last 2 years, and your qualifying person died (senior head of household credit)",
+            "You support a dependent parent but file married filing separately (dependent parent credit)",
+            "Unmarried, share custody of a child, and paid over half the cost of your home (joint custody head of household credit)",
+            "You or your spouse are legally blind (extra exemption credit)"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Paycheck deductions and California withholding"
+        },
+        {
+          "type": "fields",
+          "both": true,
+          "rows": [
+            {
+              "label": "California SDI / PFL withheld (W-2 Box 14, often 'CASDI')",
+              "kind": "currency",
+              "help": "The {tax_year} rate is {ca_sdi_rate} of all wages, with no wage cap. Your preparer may count it as a state tax on your federal Schedule A."
+            },
+            {
+              "label": "Voluntary plan disability insurance (VPDI) withheld",
+              "kind": "currency"
+            },
+            {
+              "label": "California tax withheld on a real estate sale or as a nonresident (Forms 593, 592-B)",
+              "kind": "currency"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Enter California estimated payments in the State columns on Payments & Prior Year. California has no September payment: {ca_est_pct_q1} is due in April, {ca_est_pct_q2} in June, and {ca_est_pct_q4} in January."
+        },
+        {
+          "type": "heading",
+          "text": "Home, property tax and vehicles (California rules)"
+        },
+        {
+          "type": "fields",
+          "rows": [
+            {
+              "label": "Supplemental property tax bills paid in {tax_year} (after buying or building)",
+              "kind": "currency",
+              "help": "Mailed separately from the regular bill and easy to miss."
+            },
+            {
+              "label": "Interest on a home equity loan or HELOC not used to buy, build or improve your home",
+              "kind": "currency",
+              "help": "California still allows interest on up to {ca_home_equity_limit} of this debt."
+            },
+            {
+              "label": "Mortgage balance above the federal limit? (California allows interest on up to {ca_mortgage_debt_limit})",
+              "kind": "yesno"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Mortgages, property tax and DMV fees go on Home & Vehicles. California has no cap on property tax and the Vehicle License Fee, so the value-based fee column there matters for the California return even when the federal SALT cap is reached."
+        },
+        {
+          "type": "heading",
+          "text": "Deductions California still allows"
+        },
+        {
+          "type": "table",
+          "id": "ca_misc",
+          "rows": 0,
+          "total": true,
+          "columns": [
+            {
+              "name": "Item",
+              "kind": "label",
+              "width": 60
+            },
+            {
+              "name": "Amount",
+              "kind": "currency"
+            },
+            {
+              "name": "Details",
+              "kind": "text",
+              "width": 34
+            }
+          ],
+          "labels": [
+            "Unreimbursed job expenses (tools, uniforms, union dues, work travel)",
+            "Tax preparation fees paid in {tax_year}",
+            "Investment advisory and custody fees",
+            "Moving expenses for a new job at least 50 miles farther away (FTB 3913)"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "California didn't adopt the federal suspension of these deductions. Job, tax prep and investment expenses count only if you itemize on the California return, above 2% of AGI. Moving expenses are deducted even if you don't itemize."
+        },
+        {
+          "type": "heading",
+          "text": "Health coverage and use tax"
+        },
+        {
+          "type": "fields",
+          "rows": [
+            {
+              "label": "Did everyone in your household have health coverage all 12 months?",
+              "kind": "yesno",
+              "help": "California requires coverage. Bring Forms 1095-A, 1095-B or 1095-C, or FTB 3895 from Covered California."
+            },
+            {
+              "label": "Months without coverage, and who",
+              "kind": "text",
+              "help": "A gap of less than 3 months in a row, or income below the filing threshold, may be exempt."
+            },
+            {
+              "label": "Covered California coverage (Form FTB 3895)?",
+              "kind": "yesno"
+            },
+            {
+              "label": "Online or out-of-state purchases with no California sales tax (total price)",
+              "kind": "currency",
+              "help": "California use tax. Leave blank to use the FTB estimate table for items under $1,000 each."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca_entities",
+      "tab": "CA Entities",
+      "title": "California Business Entity Details",
+      "applies_if": [
+        "business_entity"
+      ],
+      "intro": "Adds California items to the entities on Business Entities (name, type, ownership and K-1 status stay there). One row per entity formed, registered or doing business in California.",
+      "blocks": [
+        {
+          "type": "table",
+          "id": "ca_ent",
+          "rows": 3,
+          "rows_count": "business_entities",
+          "total": true,
+          "columns": [
+            {
+              "name": "Entity name (as on Business Entities)",
+              "kind": "text",
+              "width": 24
+            },
+            {
+              "name": "California return",
+              "kind": "choice",
+              "width": 18,
+              "options": [
+                "Form 568 (LLC)",
+                "Form 565 (partnership)",
+                "Form 100S (S corp)",
+                "Form 100 (C corp)",
+                "None / not in CA",
+                "Not sure"
+              ]
+            },
+            {
+              "name": "Annual tax paid (FTB 3522 / minimum {ca_llc_annual_tax})",
+              "kind": "currency"
+            },
+            {
+              "name": "LLC fee paid (FTB 3536)",
+              "kind": "currency"
+            },
+            {
+              "name": "Total income from CA sources (sets the LLC fee)",
+              "kind": "currency"
+            },
+            {
+              "name": "Elected CA pass-through entity (PTE) tax?",
+              "kind": "choice",
+              "options": [
+                "Yes",
+                "No",
+                "Not sure"
+              ],
+              "width": 12
+            },
+            {
+              "name": "Your PTE credit (Form 3804-CR on your K-1)",
+              "kind": "currency"
+            },
+            {
+              "name": "CA tax withheld on your share (Form 592-B)",
+              "kind": "currency"
+            },
+            {
+              "name": "Who prepares the CA entity return?",
+              "kind": "text",
+              "width": 18
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Every California LLC pays the {ca_llc_annual_tax} annual tax by the 15th day of the 4th month of its tax year (April 15 for calendar-year LLCs), even with no income. LLCs with California total income of $250,000 or more also pay the LLC fee: {ca_llc_fee_250k}, {ca_llc_fee_500k} at $500,000, {ca_llc_fee_1m} at $1 million, {ca_llc_fee_5m} at $5 million or more."
+        },
+        {
+          "type": "note",
+          "text": "A single-member LLC still files Form 568 even though its income goes on your own Schedule C or E. If the Business Entities sheet shows one total for state fees, this sheet splits it for California."
+        },
+        {
+          "type": "note",
+          "text": "PTE elective tax: the entity pays California tax for its owners and passes a credit to them (and a federal deduction at the entity level). Electing for {tax_year} generally needs a June 15 payment of at least {ca_pte_min_june}. Ask the entity's preparer whether it elected."
+        }
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "doc": "California rental details (renter's credit)",
+      "what": "Lease or rent receipts with landlord name and address, months rented",
+      "from": "Landlord",
+      "needs": [
+        "ca_renter"
+      ],
+      "folder": "personal",
+      "match": [
+        "rent receipt",
+        "lease agreement",
+        "landlord"
+      ]
+    },
+    {
+      "doc": "Other state's tax return",
+      "what": "Return filed with any other state you lived in or earned income in",
+      "from": "You / prior preparer",
+      "needs": [
+        "ca_residency"
+      ],
+      "folder": "personal",
+      "match": [
+        "other state return",
+        "nonresident return",
+        "resident return"
+      ]
+    },
+    {
+      "doc": "HSA year-end statement (earnings)",
+      "what": "Interest, dividends and gains inside the HSA, taxed by California",
+      "from": "HSA custodian",
+      "needs": [
+        "ca_income_adjust"
+      ],
+      "folder": "deductions",
+      "match": [
+        "hsa statement",
+        "hsa year-end",
+        "hsa year end"
+      ]
+    },
+    {
+      "doc": "Tax-exempt interest by state",
+      "what": "Brokerage supplement listing municipal bond interest and dividends by state",
+      "from": "Brokerage",
+      "needs": [
+        "ca_income_adjust"
+      ],
+      "folder": "investments",
+      "match": [
+        "by state",
+        "state breakdown",
+        "muni",
+        "tax-exempt"
+      ]
+    },
+    {
+      "doc": "Forms 593 / 592-B",
+      "what": "California tax withheld on a real estate sale, or on payments to a nonresident or partner",
+      "from": "Escrow / entity",
+      "needs": [
+        "ca_withholding"
+      ],
+      "folder": "income",
+      "match": [
+        "form 593",
+        "592-b",
+        "592b"
+      ]
+    },
+    {
+      "doc": "Receipts for job, tax prep, advisory or moving expenses",
+      "what": "Deductions California still allows",
+      "from": "You",
+      "needs": [
+        "ca_misc_ded"
+      ],
+      "folder": "deductions",
+      "match": [
+        "tax prep fee",
+        "tax preparation fee",
+        "advisory fee",
+        "moving expense",
+        "job expense"
+      ]
+    },
+    {
+      "doc": "Form FTB 3895",
+      "what": "Covered California coverage statement",
+      "from": "Covered California",
+      "needs": [
+        "ca_coverage"
+      ],
+      "folder": "deductions",
+      "match": [
+        "3895",
+        "covered california"
+      ]
+    },
+    {
+      "doc": "Forms 1095-B / 1095-C",
+      "what": "Proof of health coverage for California's coverage requirement",
+      "from": "Insurer / employer",
+      "needs": [
+        "ca_coverage"
+      ],
+      "folder": "deductions",
+      "match": [
+        "1095-b",
+        "1095b",
+        "1095-c",
+        "1095c"
+      ]
+    },
+    {
+      "doc": "Out-of-state purchase receipts",
+      "what": "Items bought online or out of state with no California sales tax (use tax)",
+      "from": "You",
+      "needs": [
+        "ca_use_tax"
+      ],
+      "folder": "personal",
+      "match": [
+        "use tax",
+        "out of state purchase"
+      ]
+    },
+    {
+      "doc": "California entity returns and K-1s",
+      "what": "Form 568 / 565 / 100S with the California K-1, FTB 3522 and 3536 payments, PTE payments (3893)",
+      "from": "Entity / its preparer",
+      "needs": [
+        "business_entity"
+      ],
+      "folder": "business",
+      "match": [
+        "form 568",
+        "568 k-1",
+        "k-1 568",
+        "form 565",
+        "form 100s",
+        "3893",
+        "3804"
+      ]
+    }
+  ]
+}

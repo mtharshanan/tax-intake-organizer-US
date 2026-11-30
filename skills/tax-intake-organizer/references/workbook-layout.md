@@ -21,7 +21,9 @@
 | Health & Medical | if `medical` / `marketplace` | 1095-A totals, out-of-pocket medical categories |
 | Retirement & HSA | if `ira_contrib` / `hsa` / `trump_account` | IRA contributions with limit check, HSA with limit check, Trump accounts |
 | Education & Childcare | if `childcare`, `education`, `educator`, `college_student`, `plan_529` | Childcare providers, dependent care FSA, 1098-T college costs, 529 accounts, 1098-E, educator expenses |
-| State - XX | if a state is set | From the state module |
+| California | if state is CA | Residency and CA-source income, income CA treats differently, renter's credit, CA credits, SDI and CA withholding, CA property/home equity rules, deductions CA still allows, health coverage, use tax |
+| CA Entities | if CA and `business_entity` | One row per entity: CA return type, $800 annual tax, LLC fee, CA total income, PTE election and credit, 592-B withholding |
+| State - XX | if a state without a module is set | Placeholder notes table |
 | Payments & Prior Year | yes | Federal and state estimated payments by quarter, prior-year AGI, refunds, carryovers, notices |
 | Questions for Preparer | yes | Free-form questions table |
 | <year> Limits | yes | Every config value with status and source. Numeric values are named `Y_<key>` |

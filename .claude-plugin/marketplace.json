@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "tax-intake-organizer-us",
+  "description": "Marketplace for the Tax Intake Organizer plugin: builds a personalized tax organizer workbook for your tax preparer.",
+  "owner": {"name": "mtharshanan", "url": "https://github.com/mtharshanan"},
+  "plugins": [
+    {
+      "name": "tax-intake-organizer-us",
+      "source": "./",
+      "description": "Build a personalized Excel tax organizer with a document checklist, for federal and state returns.",
+      "category": "productivity",
+      "author": {"name": "mtharshanan", "url": "https://github.com/mtharshanan"},
+      "homepage": "https://github.com/mtharshanan/tax-intake-organizer-US"
+    }
+  ]
+}

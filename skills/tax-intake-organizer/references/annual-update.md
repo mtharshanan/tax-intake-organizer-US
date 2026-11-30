@@ -1,0 +1,28 @@
+# Updating for a New Tax Year
+
+Each tax year is one JSON file. A routine update needs no code changes.
+
+1. Copy `config/federal/<last year>.json` to `config/federal/<new year>.json`.
+2. Update `tax_year`, `filing_deadline`, `extension_deadline`, and
+   `estimated_payment_due_dates` (Q4 falls in January of the following year; weekend
+   and holiday dates roll forward).
+3. Update every entry in `values` from the IRS sources and set `status`:
+   - `verified`: checked against the named IRS document
+   - `statutory`: fixed by law, not indexed (check whether a new law changed it)
+   - `verify`: not yet confirmed. These show red on the Limits sheet.
+   Main sources: the IRS inflation-adjustments news release and Rev. Proc. (October),
+   the retirement plan limits notice (November), the HSA Rev. Proc. (spring), and the
+   SSA wage base announcement (October).
+4. Review `notes` for provisions that started or expired. Watch especially the
+   2025-2028 provisions (senior deduction, tips, overtime, car loan interest), which
+   end after tax year 2028.
+5. If a law adds a new situation (a new credit, a new form), add a screening question,
+   fields, and a checklist row in `scripts/sections.py`.
+6. Repeat for each state module (`config/states/<ST>/<new year>.json`).
+7. Build a blank organizer with `--all-sheets`, run `recalc.py`, and check
+   `total_errors: 0`.
+8. Bump the plugin version in `.claude-plugin/plugin.json`.
+
+If a value is referenced in a help text placeholder (`{key}`) or a formula (`Y_key`),
+keep the same `key` from year to year. Renaming a key breaks those references; an
+unresolved `{key}` shows up literally in the workbook, which makes it easy to spot.

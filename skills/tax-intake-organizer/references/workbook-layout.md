@@ -1,0 +1,41 @@
+# Workbook Layout
+
+| Sheet | Always? | Collects |
+|---|---|---|
+| Start Here | yes | Steps, privacy note, color key, progress counters, key dates, sheet links |
+| Screening | yes | Yes / No / Not sure questions. Each answer cell is named `Q_<id>` |
+| Document Checklist | yes | Documents with a Needed? formula driven by `Q_` names, and a Have it? column |
+| Taxpayer Info | yes | Names, DOB, last-4 SSN, filing status, address, state of residence, refund preference |
+| Dependents | if `dependents` / `college_student` | Dependents table, plus college students and adult children (school, enrollment, own income) |
+| W-2 Wages | if `w2` / `tips_overtime` | One row per W-2 (boxes 1-5, 12, 14-17), tips and overtime premium |
+| Interest & Dividends | if `interest_div` | 1099-INT and 1099-DIV tables |
+| Investments | if `sold_investments` / `crypto` / `stock_comp` | 1099-B / 1099-DA summary, crypto, RSU/ESPP/ISO, loss carryover |
+| Retirement Income | if `retirement_dist` / `social_security` | 1099-R table, QCDs, rollovers, IRA basis, SSA-1099 |
+| Self-Employment | if `self_employed` | One column per Schedule C business (sole prop / single-member LLC): info, income, 1099s, expense categories, vehicle, home office |
+| Business Entities | if `business_entity` | One row per LLC, partnership, S/C corp: type, ownership %, EIN, how it is reported, K-1 status, state LLC fee |
+| Rental & Investment Prop | if `rental` | One column per property (`counts.rental_properties`). Schedule E: details, income, mortgage, property tax, HOA, operating expenses, improvements, depreciation; one column per property |
+| Other Income | if `k1`, `unemployment`, `other_income`, `foreign`, `household_employee` | 1099-G, K-1s, misc income, gambling, FBAR, household employee |
+| Home & Vehicles | if `home`, `home_sale`, `car_loan`, `vehicle_reg` | 1098 table, property tax, DMV registration per vehicle, home sale, car loan interest |
+| Charitable Giving | if `charity` | Cash and non-cash gift tables, mileage, carryover |
+| Gifts Given | if `gifts` | One row per gift with value, basis, gift splitting and a per-recipient Form 709 check; direct tuition/medical payments; prior 709s; foreign gifts received |
+| Health & Medical | if `medical` / `marketplace` | 1095-A totals, out-of-pocket medical categories |
+| Retirement & HSA | if `ira_contrib` / `hsa` / `trump_account` | IRA contributions with limit check, HSA with limit check, Trump accounts |
+| Education & Childcare | if `childcare`, `education`, `educator`, `college_student`, `plan_529` | Childcare providers, dependent care FSA, 1098-T college costs, 529 accounts, 1098-E, educator expenses |
+| State - XX | if a state is set | From the state module |
+| Payments & Prior Year | yes | Federal and state estimated payments by quarter, prior-year AGI, refunds, carryovers, notices |
+| Questions for Preparer | yes | Free-form questions table |
+| <year> Limits | yes | Every config value with status and source. Numeric values are named `Y_<key>` |
+
+## Formula links
+
+- Columns marked `repeat` in sections.py are copied once per item using the profile's
+  `counts` (e.g. "Property {n}"). Tables with `rows_count` get at least that many rows.
+- Screening answer cells → `Q_<id>` → Document Checklist `Needed?` and Start Here progress.
+- Limits sheet values → `Y_<key>` → limit checks on Retirement & HSA.
+- Currency columns in tables with `total: true` get a SUM row named `T_<tableid>_<col#>`
+  so later sheets (or a state module) can reference them.
+
+## Conventions
+
+Yellow fill + blue text = input. Green = formula. Grey = label. Data validation on yes/no,
+choices, dates and amounts. Fit-to-width landscape printing on every sheet.

@@ -69,6 +69,19 @@ everything.
 **Privacy:** never put full SSNs, bank account numbers, or passwords in the workbook,
 even if the person offers them. The organizer asks for the last 4 digits only.
 
+### If the script can't run
+
+If Python or `openpyxl` isn't available, don't install anything. Build the workbook with
+the built-in `xlsx` skill instead, following the same structure:
+
+- Take the sheets, screening questions, fields, tables and checklist rows from
+  `scripts/sections.py` (it is plain data and readable as a spec), and the year's
+  numbers from `config/federal/<year>.json` (plus the state file if one exists).
+- Follow `references/workbook-layout.md` for sheet order, colors, defined names
+  (`Q_`, `Y_`, `T_`) and the Document Checklist formulas.
+- Leave out sheets whose screening answers are all "No", and size the property,
+  business, and entity columns/rows from the counts the person gave.
+
 ## Step 3 — Verify
 
 Run the `xlsx` skill's `recalc.py` on the output and confirm `total_errors: 0`. Open

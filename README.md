@@ -52,10 +52,28 @@ python3 skills/tax-intake-organizer/scripts/build_workbook.py --year 2026 --stat
 
 Requires Python 3 with `openpyxl`.
 
-## Privacy
+## What this plugin runs
 
-The organizer never asks for full Social Security or bank account numbers. Give those to
-your preparer through their secure portal.
+- **One local Python script**, `skills/tax-intake-organizer/scripts/build_workbook.py`
+  (with its data module `sections.py`). Claude runs it to write the `.xlsx` file. It uses
+  the `openpyxl` library and reads only the plugin's own config files and the profile
+  JSON Claude writes from your answers.
+- **No network access.** The script never sends, uploads, or fetches anything.
+- **No hooks, MCP servers, or background processes.** Nothing runs unless you ask Claude
+  for an organizer.
+- **No installs.** The plugin does not install packages. If Python or `openpyxl` isn't
+  available, Claude builds the same workbook with its built-in spreadsheet skill instead.
+- **No compiled or binary files.** Everything in the plugin is readable text.
+
+## Privacy and data handling
+
+- The organizer collects personal tax information (names, income, deductions). It stays
+  in the workbook file on your computer. The plugin keeps no copy and sends it nowhere.
+- It never asks for full Social Security numbers, bank account numbers, or passwords.
+  Give those to your preparer through their secure portal.
+- It is not intended for people under 18.
+- It collects information for your preparer; it does not calculate tax or give tax
+  advice.
 
 ## License
 

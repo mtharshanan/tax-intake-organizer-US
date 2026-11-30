@@ -5,8 +5,10 @@
 >   source and status on the workbook's Limits sheet. Values marked "verify" will be
 >   confirmed as final IRS and California FTB forms and instructions are published.
 > - **States:** California is supported (residency, CA income differences, renter's credit and
->   other CA credits, SDI, LLC fee / Form 568 and PTE tax, use tax, health coverage). Other
->   states get a placeholder sheet.
+>   other CA credits, SDI, LLC fee / Form 568 and PTE tax, use tax, health coverage).
+>   States with no income tax (AK, FL, NV, NH, SD, TN, TX, WY) need no state sheet;
+>   Washington gets a capital gains tax sheet only when it applies. If you moved during the
+>   year, the organizer includes each state. Other states get a placeholder sheet.
 > - **Found a problem or a missing situation?** Please
 >   [open an issue](https://github.com/mtharshanan/tax-intake-organizer-US/issues). Fixes
 >   ship as new versions.
@@ -43,7 +45,13 @@ It collects information. It does not calculate your tax or replace your preparer
 ## Supported years and states
 
 - Federal: tax year 2026
-- States: California. Other states get a placeholder sheet.
+- States: California; Washington (capital gains tax); no-income-tax states Alaska,
+  Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas and Wyoming (no state
+  sheet, just a note). Other states get a placeholder sheet.
+- Moved during the year, or earned income in another state? Give the home state as
+  `state` and the others as `other_states` (or `--other-states CA`). For example, a
+  Texas resident who moved from California gets the California sheet for the
+  part-year California return and a note that Texas needs no return.
 
 The California module (`config/states/CA/2026.json`) adds a **California** sheet
 (part-year / nonresident status and CA-source income; income CA treats differently from

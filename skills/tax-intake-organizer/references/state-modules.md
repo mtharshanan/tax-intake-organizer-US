@@ -1,7 +1,9 @@
 # State Modules
 
-Available: California 2026 (`config/states/CA/2026.json`). It is a good template for the
-next state.
+Available for 2026: California (`CA/2026.json`) and Washington capital gains tax
+(`WA/2026.json`). States with no income tax are listed in `no_income_tax/<year>.json`
+(code → name, plus one note); they get no sheet. The builder takes a home `state` plus
+`other_states`, and adds each one's module in that order.
 
 A state module is one JSON file per state per year: `config/states/<ST>/<year>.json`.
 It uses the same schema as `scripts/sections.py`, so adding a state needs no code.
@@ -31,6 +33,9 @@ It uses the same schema as `scripts/sections.py`, so adding a state needs no cod
 ```
 
 Rules:
+
+- Set `"no_income_tax": true` for a state whose module covers only a narrow tax (like
+  Washington's capital gains tax); Start Here then says no income tax return is needed (or shows `start_label` if set).
 
 - Prefix every key and screening id with the state code (`ca_...`) so states can't collide
   with federal ids.

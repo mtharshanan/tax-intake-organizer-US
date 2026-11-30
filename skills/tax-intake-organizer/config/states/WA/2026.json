@@ -1,0 +1,142 @@
+{
+  "state": "WA",
+  "name": "Washington",
+  "tax_year": 2026,
+  "no_income_tax": true,
+  "start_label": "no income tax on wages; capital gains tax only on large long-term gains",
+  "values": [
+    {
+      "key": "wa_cg_deduction",
+      "label": "WA capital gains tax standard deduction (per return)",
+      "value": 278000,
+      "fmt": "currency",
+      "status": "verify",
+      "source": "WA DOR capital gains tax page (2025 amount; 2026 inflation-adjusted amount not yet confirmed)"
+    },
+    {
+      "key": "wa_cg_rate",
+      "label": "WA capital gains tax rate",
+      "value": 0.07,
+      "fmt": "percent",
+      "status": "statutory",
+      "source": "RCW 82.87.040"
+    },
+    {
+      "key": "wa_cg_rate_extra",
+      "label": "WA additional capital gains tax on gains over the tier threshold",
+      "value": 0.029,
+      "fmt": "percent",
+      "status": "verify",
+      "source": "SB 5813 (2025), from tax year 2025"
+    },
+    {
+      "key": "wa_cg_tier_threshold",
+      "label": "WA capital gains tier threshold (taxable gains over)",
+      "value": 1000000,
+      "fmt": "currency",
+      "status": "verify",
+      "source": "SB 5813 (2025)"
+    },
+    {
+      "key": "wa_cg_charity_threshold",
+      "label": "WA charitable deduction: donations above this amount count",
+      "value": 278000,
+      "fmt": "currency",
+      "status": "verify",
+      "source": "WA DOR capital gains tax page (2025 amount; 2026 inflation-adjusted amount not yet confirmed)"
+    },
+    {
+      "key": "wa_cg_charity_cap",
+      "label": "WA charitable deduction cap",
+      "value": 111000,
+      "fmt": "currency",
+      "status": "verify",
+      "source": "WA DOR capital gains tax page (2025 amount; 2026 inflation-adjusted amount not yet confirmed)"
+    }
+  ],
+  "notes": [
+    "Washington has no tax on wages, so there is no Washington income tax return. Its capital gains excise tax applies only to long-term gains above {wa_cg_deduction}, filed with the Department of Revenue by the federal due date.",
+    "Washington's new 9.9% tax on income over $1 million (ESSB 6346, 2026) starts with tax year 2028 and doesn't affect {tax_year}."
+  ],
+  "screening": [
+    {
+      "id": "wa_cap_gains",
+      "q": "Did you (or your spouse) have long-term capital gains over {wa_cg_deduction} in {tax_year} from stocks, funds, crypto, or a business interest (not real estate)?",
+      "sheet": "wa",
+      "help": "Washington taxes these gains at {wa_cg_rate}. Real estate and retirement accounts are exempt."
+    }
+  ],
+  "sheets": [
+    {
+      "id": "wa",
+      "tab": "Washington",
+      "title": "Washington Capital Gains Tax",
+      "applies_if": [
+        "wa_cap_gains"
+      ],
+      "intro": "Only needed if your long-term gains are over {wa_cg_deduction}. Washington has no tax on wages.",
+      "blocks": [
+        {
+          "type": "fields",
+          "both": true,
+          "rows": [
+            {
+              "label": "Long-term gains from stocks, funds, crypto, bonds or business interests (from your 1099-B)",
+              "kind": "currency"
+            },
+            {
+              "label": "Long-term gains from real estate or retirement accounts (exempt, for reference)",
+              "kind": "currency"
+            },
+            {
+              "label": "Gains from depreciable business assets, timber, livestock, or a qualifying family-owned business sale",
+              "kind": "text",
+              "help": "These can be exempt or deductible. Your preparer will check."
+            },
+            {
+              "label": "Charitable gifts based in or benefiting Washington",
+              "kind": "currency",
+              "help": "Donations above {wa_cg_charity_threshold} can be deducted, up to {wa_cg_charity_cap}."
+            },
+            {
+              "label": "Washington B&O tax paid on the same sale (if any)",
+              "kind": "currency"
+            },
+            {
+              "label": "Capital gains tax payments or prepayments already made for {tax_year}",
+              "kind": "currency"
+            },
+            {
+              "label": "Did you file a Washington capital gains return last year?",
+              "kind": "yesno"
+            },
+            {
+              "label": "Do you have a My DOR (Secure Access Washington) login?",
+              "kind": "yesno",
+              "help": "The return and payment are made through the Department of Revenue."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Washington taxes long-term gains above {wa_cg_deduction} at {wa_cg_rate}, plus {wa_cg_rate_extra} more on taxable gains over {wa_cg_tier_threshold}. Short-term gains aren't taxed. The return and payment are due by the federal filing deadline."
+        }
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "doc": "Prior Washington capital gains return",
+      "what": "Last year's Washington capital gains excise tax return and payment confirmation",
+      "from": "You / WA Department of Revenue",
+      "needs": [
+        "wa_cap_gains"
+      ],
+      "folder": "personal",
+      "match": [
+        "wa capital gains",
+        "washington capital gains"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "tax_year": 2026,
+  "_comment": "States with no individual income tax on wages or investment income for this year. They get no state sheet, only a note. Washington has its own module (capital gains tax). New Hampshire's interest and dividends tax ended after 2024; Tennessee's Hall tax ended after 2020.",
+  "states": {
+    "AK": "Alaska",
+    "FL": "Florida",
+    "NV": "Nevada",
+    "NH": "New Hampshire",
+    "SD": "South Dakota",
+    "TN": "Tennessee",
+    "TX": "Texas",
+    "WY": "Wyoming"
+  },
+  "note": "{state_name} has no state income tax, so no {state_name} return is needed. If you lived in, or earned income from, another state during the year (wages, a rental property, a business), that state may still need a return: list it under 'Other states lived or worked in' on Taxpayer Info."
+}

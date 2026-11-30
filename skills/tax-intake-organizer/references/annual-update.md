@@ -21,7 +21,9 @@ Each tax year is one JSON file. A routine update needs no code changes.
 6. Repeat for each state module (`config/states/<ST>/<new year>.json`). For California,
    FTB's October Tax News has the indexed amounts (standard deduction, exemption credits,
    renter's credit AGI limits); EDD announces the SDI rate in the fall; LLC fee tiers and
-   the $800 annual tax are statutory.
+   the $800 annual tax are statutory. Also review `no_income_tax/<year>.json`
+   (states that add or repeal an income tax) and Washington's capital gains standard
+   deduction (DOR, indexed yearly; its 9.9% income tax on income over $1M starts 2028).
 7. Build a blank organizer with `--all-sheets`, run `recalc.py`, and check
    `total_errors: 0`.
 8. Bump the plugin version in `.claude-plugin/plugin.json`.

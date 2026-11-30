@@ -2,7 +2,7 @@
 """Build a tax organizer (intake) workbook for one taxpayer household.
 
 Usage:
-    python3 build_workbook.py --year 2026 [--state CA] [--profile profile.json]
+    python3 build_workbook.py --year 2026 [--state CA] [--other-states NV,TX] [--profile profile.json]
                               [--all-sheets] --out "Tax Organizer 2026.xlsx"
 
 Structure comes from sections.py. Every year-specific number comes from
@@ -53,21 +53,34 @@ FMT = {"currency": '"$"#,##0;[Red]-"$"#,##0', "percent": "0.0%", "date": "mm/dd/
 
 
 # ---- config ---------------------------------------------------------------------------
-def load_config(year, state):
+def load_state_module(year, code):
+    code = code.upper()
+    st_path = CONFIG_DIR / "states" / code / f"{year}.json"
+    if st_path.exists():
+        return json.loads(st_path.read_text())
+    empty = {"state": code, "values": [], "screening": [], "sheets": [], "documents": []}
+    none_path = CONFIG_DIR / "states" / "no_income_tax" / f"{year}.json"
+    no_tax = json.loads(none_path.read_text()) if none_path.exists() else {"states": {}}
+    if code in no_tax["states"]:
+        name = no_tax["states"][code]
+        return empty | {"name": name, "no_income_tax": True,
+                        "notes": [no_tax["note"].replace("{state_name}", name)]}
+    print(f"WARNING: no state module at {st_path}; the workbook will only have a placeholder sheet for {code}.")
+    return empty | {"name": code, "_placeholder": True}
+
+
+def load_config(year, states):
+    """states: list of two-letter codes, home state first, then other states lived or worked in."""
     fed_path = CONFIG_DIR / "federal" / f"{year}.json"
     if not fed_path.exists():
         sys.exit(f"No federal config for {year}: create {fed_path} (copy the latest year and update it).")
     fed = json.loads(fed_path.read_text())
-    st = None
-    if state:
-        st_path = CONFIG_DIR / "states" / state.upper() / f"{year}.json"
-        if st_path.exists():
-            st = json.loads(st_path.read_text())
-        else:
-            print(f"WARNING: no state module at {st_path}; the workbook will only have a placeholder state sheet.")
-            st = {"state": state.upper(), "name": state.upper(), "values": [], "screening": [], "sheets": [], "documents": [],
-                  "_placeholder": True}
-    return fed, st
+    seen, mods = set(), []
+    for code in states:
+        if code and code.upper() not in seen:
+            seen.add(code.upper())
+            mods.append(load_state_module(year, code))
+    return fed, mods
 
 
 def fmt_value(v, kind):
@@ -78,14 +91,14 @@ def fmt_value(v, kind):
     return str(v)
 
 
-def placeholders(fed, st):
+def placeholders(fed, states):
     ph = {"tax_year": str(fed["tax_year"])}
     for i, d in enumerate(fed["estimated_payment_due_dates"], 1):
         ph[f"due_{i}"] = dt.date.fromisoformat(d).strftime("%b %-d, %Y")
-    for v in fed["values"] + (st["values"] if st else []):
+    for v in fed["values"] + [x for st in states for x in st["values"]]:
         ph[v["key"]] = fmt_value(v["value"], v.get("fmt"))
-    if st:
-        ph["state_name"] = st.get("name", st["state"])
+    if states:
+        ph["state_name"] = states[0].get("name", states[0]["state"])
     return ph
 
 
@@ -100,9 +113,9 @@ def fill(text, ph):
 
 # ---- workbook helpers -----------------------------------------------------------------
 class Builder:
-    def __init__(self, fed, st, profile, all_sheets):
-        self.fed, self.st, self.profile, self.all_sheets = fed, st, profile, all_sheets
-        self.ph = placeholders(fed, st)
+    def __init__(self, fed, states, profile, all_sheets):
+        self.fed, self.states, self.profile, self.all_sheets = fed, states, profile, all_sheets
+        self.ph = placeholders(fed, states)
         self.wb = Workbook()
         self.answers = profile.get("answers", {})
         self.prefill = profile.get("prefill", {})
@@ -112,18 +125,19 @@ class Builder:
         self.sheets = copy.deepcopy(sections.SHEETS)
         self.documents = copy.deepcopy(sections.DOCUMENTS)
         self.folder_names = {f["id"]: f["name"] for f in sections.FOLDERS}
-        if st:
+        idx = next(i for i, s in enumerate(self.sheets) if s["id"] == "payments")
+        for st in states:
             self.screening += st.get("screening", [])
             state_sheets = st.get("sheets", [])
             if st.get("_placeholder"):
-                state_sheets = [{"id": "state", "tab": f"State - {st['state']}", "title": f"{st['state']} State Information",
+                state_sheets = [{"id": f"state_{st['state']}", "tab": f"State - {st['state']}", "title": f"{st['state']} State Information",
                                  "intro": "No state module exists yet for this state and year. Use this sheet for notes; "
                                           "your preparer will ask for state-specific items.",
-                                 "blocks": [{"type": "table", "id": "state_notes", "rows": 10,
+                                 "blocks": [{"type": "table", "id": f"state_notes_{st['state']}", "rows": 10,
                                              "columns": [{"name": "Item", "kind": "text", "width": 30},
                                                          {"name": "Details", "kind": "text", "width": 60}]}]}]
-            idx = next(i for i, s in enumerate(self.sheets) if s["id"] == "payments")
             self.sheets[idx:idx] = state_sheets
+            idx += len(state_sheets)
             self.documents += st.get("documents", [])
         self.sheet_tab = {s["id"]: s["tab"] for s in self.sheets}
         self.included = {s["id"] for s in self.sheets if self._include(s)}
@@ -390,8 +404,9 @@ class Builder:
         self.header_row(ws, r, ["Item", "Value", "Status", "Source"])
         r += 1
         groups = [("Federal", self.fed["values"])]
-        if self.st and self.st.get("values"):
-            groups.append((self.st.get("name", self.st["state"]), self.st["values"]))
+        for st in self.states:
+            if st.get("values"):
+                groups.append((st.get("name", st["state"]), st["values"]))
         for gname, vals in groups:
             ws.cell(r, 1, gname).font = F_H
             r += 1
@@ -410,7 +425,7 @@ class Builder:
                     self.name(f"Y_{v['key']}", ws, f"B{r}")
                 r += 1
             r += 1
-        notes = self.fed.get("notes", []) + ((self.st or {}).get("notes", []))
+        notes = self.fed.get("notes", []) + [fill(n, self.ph) for st in self.states for n in st.get("notes", [])]
         if notes:
             ws.cell(r, 1, "Notes for this year").font = F_H
             r += 1
@@ -430,6 +445,16 @@ class Builder:
         ws["A1"].font = Font(size=20, bold=True, color=NAVY)
         ws["A2"] = f"Prepared for: {who}" + (f"   |   Preparer: {p['preparer']}" if p.get("preparer") else "")
         ws["A2"].font = F_BOLD
+        if self.states:
+            def label(st, i):
+                nm = st.get("name", st["state"])
+                if st.get("start_label"):
+                    return f"{nm} ({st['start_label']})"
+                if st.get("no_income_tax"):
+                    return f"{nm} (no state income tax return)"
+                return nm + ("" if i == 0 else " (other state)")
+            ws["A3"] = "States: " + "; ".join(label(st, i) for i, st in enumerate(self.states))
+            ws["A3"].font = F_HELP
         r = 4
         ws.cell(r, 1, "How to use this workbook").font = F_H
         steps = [
@@ -514,18 +539,19 @@ class Builder:
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--year", type=int, required=True)
-    ap.add_argument("--state", help="Two-letter state code, e.g. CA")
+    ap.add_argument("--state", help="Two-letter home state code, e.g. CA")
+    ap.add_argument("--other-states", help="Comma-separated states also lived or worked in this year, e.g. CA")
     ap.add_argument("--profile", help="JSON with household_name, preparer, answers, prefill, rows")
     ap.add_argument("--all-sheets", action="store_true", help="Include every sheet regardless of screening answers")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     profile = json.loads(Path(a.profile).read_text()) if a.profile else {}
-    state = a.state or profile.get("state")
-    fed, st = load_config(a.year, state)
-    unknown = set(profile.get("answers", {})) - {q["id"] for q in sections.SCREENING + (st or {}).get("screening", [])}
+    others = a.other_states.split(",") if a.other_states else profile.get("other_states", [])
+    fed, states = load_config(a.year, [a.state or profile.get("state")] + [x.strip() for x in others])
+    unknown = set(profile.get("answers", {})) - {q["id"] for q in sections.SCREENING + [x for st in states for x in st.get("screening", [])]}
     if unknown:
         print(f"WARNING: profile answers for unknown screening ids: {sorted(unknown)}")
-    wb = Builder(fed, st, profile, a.all_sheets).build()
+    wb = Builder(fed, states, profile, a.all_sheets).build()
     wb.save(a.out)
     print(f"Wrote {a.out} with sheets: {', '.join(wb.sheetnames)}")
 

@@ -138,16 +138,15 @@ MATCHERS = build_matchers()
 DOC_BY_NAME = {d["doc"]: d for d in DOCUMENTS}
 
 
-def load_state(year, state):
-    """Add the state module's checklist documents (if one exists for that year)."""
+def load_state(year, states):
+    """Add the checklist documents of each state module that exists for that year."""
     global MATCHERS, DOC_BY_NAME
-    if not state:
-        return
-    path = CONFIG_DIR / "states" / state.upper() / f"{year}.json"
-    if not path.exists():
-        return
-    known = {d["doc"] for d in DOCUMENTS}
-    DOCUMENTS.extend(d for d in json.loads(path.read_text()).get("documents", []) if d["doc"] not in known)
+    for state in states:
+        path = CONFIG_DIR / "states" / str(state).upper() / f"{year}.json"
+        if not state or not path.exists():
+            continue
+        known = {d["doc"] for d in DOCUMENTS}
+        DOCUMENTS.extend(d for d in json.loads(path.read_text()).get("documents", []) if d["doc"] not in known)
     MATCHERS = build_matchers()
     DOC_BY_NAME = {d["doc"]: d for d in DOCUMENTS}
 
@@ -388,7 +387,7 @@ def main():
         sp.add_argument("--year", type=int, required=True)
         sp.add_argument("--profile", help="Profile JSON (answers decide which documents are needed)")
         sp.add_argument("--all-docs", action="store_true", help="Treat every checklist document as needed")
-        sp.add_argument("--state", help="Two-letter state code (default: the profile's state) to add its documents")
+        sp.add_argument("--state", help="Two-letter home state code (default: the profile's state); the profile's other_states are added too")
         if name == "setup":
             sp.add_argument("--parent", required=True, help="Folder to create Tax-<year> in")
         if name == "check":
@@ -404,7 +403,7 @@ def main():
     if not a.profile and not a.all_docs:
         print("NOTE: no profile given, so every document counts as needed.", file=sys.stderr)
         a.all_docs = True
-    load_state(a.year, getattr(a, "state", None) or profile.get("state"))
+    load_state(a.year, [a.state or profile.get("state")] + profile.get("other_states", []))
 
     if a.cmd == "plan":
         print(json.dumps(plan(a.year, profile, a.all_docs), indent=2))

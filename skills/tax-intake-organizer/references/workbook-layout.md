@@ -33,7 +33,7 @@
 
 ## Formula links
 
-- Columns marked `repeat` in sections.py are copied once per item using the profile's
+- Columns marked `repeat` in `structure/sheets.json` are copied once per item using the profile's
   `counts` (e.g. "Property {n}"). Tables with `rows_count` get at least that many rows.
 - Screening answer cells → `Q_<id>` → Document Checklist `Needed?` and Start Here progress.
 - Limits sheet values → `Y_<key>` → limit checks on Retirement & HSA.

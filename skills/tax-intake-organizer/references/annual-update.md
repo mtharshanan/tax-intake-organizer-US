@@ -17,7 +17,8 @@ Each tax year is one JSON file. A routine update needs no code changes.
    2025-2028 provisions (senior deduction, tips, overtime, car loan interest), which
    end after tax year 2028.
 5. If a law adds a new situation (a new credit, a new form), add a screening question,
-   fields, and a checklist row in `scripts/sections.py`.
+   fields, and a checklist row in `structure/` (`screening.json`, `sheets.json`,
+   `documents.json` with its `folder` and `match` keywords).
 6. Repeat for each state module (`config/states/<ST>/<new year>.json`). For California,
    FTB's October Tax News has the indexed amounts (standard deduction, exemption credits,
    renter's credit AGI limits); EDD announces the SDI rate in the fall; LLC fee tiers and
@@ -26,8 +27,8 @@ Each tax year is one JSON file. A routine update needs no code changes.
    can drop when TABOR triggers, Georgia's steps down each January, North Carolina's
    follows a statutory schedule and Washington's capital gains standard
    deduction (DOR, indexed yearly; its 9.9% income tax on income over $1M starts 2028).
-7. Build a blank organizer with `--all-sheets`, run `recalc.py`, and check
-   `total_errors: 0`.
+7. Build a blank organizer with every sheet (following `build-workbook.md`), recalculate,
+   and check `total_errors: 0`.
 8. Bump the plugin version in `.claude-plugin/plugin.json`.
 
 If a value is referenced in a help text placeholder (`{key}`) or a formula (`Y_key`),

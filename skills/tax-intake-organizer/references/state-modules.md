@@ -3,11 +3,11 @@
 Available for 2026: California (`CA/2026.json`), Arizona, Colorado, Georgia, Illinois,
 North Carolina (`AZ`, `CO`, `GA`, `IL`, `NC`), and Washington capital gains tax
 (`WA/2026.json`). States with no income tax are listed in `no_income_tax/<year>.json`
-(code → name, plus one note); they get no sheet. The builder takes a home `state` plus
-`other_states`, and adds each one's module in that order.
+(code → name, plus one note); they get no sheet. The organizer takes a home `state`
+plus `other_states`, and adds each one's module in that order (see `build-workbook.md`).
 
 A state module is one JSON file per state per year: `config/states/<ST>/<year>.json`.
-It uses the same schema as `scripts/sections.py`, so adding a state needs no code.
+It uses the same schema as the files in `structure/`, so adding a state is a data change only.
 
 ```json
 {
@@ -24,7 +24,7 @@ It uses the same schema as `scripts/sections.py`, so adding a state needs no cod
   ],
   "sheets": [
     {"id": "state", "tab": "California", "title": "California Information",
-     "intro": "...", "blocks": [ ...same block types as sections.py... ]}
+     "intro": "...", "blocks": [ ...same block types as structure/sheets.json... ]}
   ],
   "documents": [
     {"doc": "Rent receipts / landlord name and address", "what": "...", "from": "Landlord",

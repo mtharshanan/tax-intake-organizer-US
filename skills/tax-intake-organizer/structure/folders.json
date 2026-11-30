@@ -1,0 +1,137 @@
+{
+  "_about": "Tax-<year> folder layout and file templates. Create only the subfolders that hold at least one needed document, plus 'unsorted'. See references/document-folder.md.",
+  "folders": [
+    {
+      "id": "personal",
+      "name": "01 Personal & Prior Year",
+      "holds": "ID, last year's return, IRS letters, estimated payment confirmations"
+    },
+    {
+      "id": "income",
+      "name": "02 Income",
+      "holds": "W-2s, 1099-INT / DIV / R / G, SSA-1099, K-1s, other income forms"
+    },
+    {
+      "id": "investments",
+      "name": "03 Investments",
+      "holds": "Brokerage 1099-B, crypto 1099-DA, stock plan statements"
+    },
+    {
+      "id": "business",
+      "name": "04 Business",
+      "holds": "1099-NEC / K / MISC, business records, entity returns and fees"
+    },
+    {
+      "id": "property",
+      "name": "05 Home & Property",
+      "holds": "Mortgage 1098s, property tax, rentals, home sale, vehicles"
+    },
+    {
+      "id": "deductions",
+      "name": "06 Deductions & Health",
+      "holds": "Charity, medical, 1095-A, IRA and HSA forms"
+    },
+    {
+      "id": "education",
+      "name": "07 Education & Childcare",
+      "holds": "1098-T, 1098-E, 529, college bills, childcare"
+    },
+    {
+      "id": "gifts",
+      "name": "08 Gifts",
+      "holds": "Form 709s, gift records, tuition or medical paid for others"
+    },
+    {
+      "id": "unsorted",
+      "name": "09 Unsorted",
+      "holds": "Anything you're not sure about. Claude will suggest where it goes"
+    }
+  ],
+  "start_files": {
+    "guide": "00 READ ME FIRST - How to use this folder.txt",
+    "workbook": "00 START HERE - Tax Organizer {year} ({household_name}).xlsx",
+    "workbook_no_name": "00 START HERE - Tax Organizer {year}.xlsx"
+  },
+  "guide_template": {
+    "_about": "Lines of the READ ME FIRST guide. Drop the 'Prepared for' line when there is no household name. {folder_lines} = one line per created folder: '  <name>: <holds>'.",
+    "lines": [
+      "TAX-{year}: HOW TO USE THIS FOLDER",
+      "Prepared for {household_name}",
+      "",
+      "Everything for this year's tax return goes in this folder. Four steps:",
+      "",
+      "1. FILL IN THE ORGANIZER",
+      "   Open \"{workbook}\".",
+      "   Answer the Screening sheet, then fill in the yellow cells on each sheet it",
+      "   points you to. Leave anything that doesn't apply blank.",
+      "",
+      "2. ADD YOUR DOCUMENTS",
+      "   The organizer's Document Checklist sheet lists every document you need and",
+      "   which numbered folder it goes in. Save a PDF, photo or download of each one",
+      "   there. Each folder has a \"What goes here.txt\" list. Not sure where",
+      "   something goes? Put it in 09 Unsorted.",
+      "   Name files by form and who sent it, for example \"W-2 - Acme - You.pdf\".",
+      "",
+      "3. ASK CLAUDE TO CHECK",
+      "   Say \"check my tax folder\". Claude tells you what's received, what's still",
+      "   missing, and what's in the wrong folder, and ticks off the checklist.",
+      "   Claude goes by file names and doesn't open your documents unless you agree.",
+      "",
+      "4. SEND IT TO YOUR PREPARER",
+      "   When everything is in, share this folder or upload its files to your",
+      "   preparer through their secure portal.",
+      "",
+      "FOLDERS",
+      "{folder_lines}",
+      "",
+      "PRIVACY",
+      "  Don't put full Social Security numbers, bank account numbers or passwords",
+      "  in the organizer or in file names. Give those to your preparer securely.",
+      "  The organizer collects information; it is not tax advice."
+    ]
+  },
+  "folder_readme_template": {
+    "_about": "Each subfolder's 'What goes here.txt'. {document_lines} = '  - <doc>' per needed document in that folder; drop the 'Documents for this folder:' block when there are none.",
+    "lines": [
+      "Tax-{year} / {folder_name}",
+      "",
+      "{folder_holds}.",
+      "",
+      "Documents for this folder:",
+      "{document_lines}",
+      "",
+      "Tip: name files with the form and who sent it, for example",
+      "  'W-2 - Employer name - You.pdf' or '1099-INT - Bank name.pdf'.",
+      "Don't put passwords or full account numbers in file names."
+    ]
+  },
+  "combined_forms": {
+    "_about": "A file name containing one of these words covers all the listed checklist documents (a consolidated brokerage 1099).",
+    "keywords": {
+      "consolidated": [
+        "Form 1099-INT",
+        "Form 1099-DIV",
+        "Form 1099-B / consolidated brokerage 1099"
+      ],
+      "composite": [
+        "Form 1099-INT",
+        "Form 1099-DIV",
+        "Form 1099-B / consolidated brokerage 1099"
+      ]
+    }
+  },
+  "ignore_files": [
+    ".DS_Store",
+    "desktop.ini",
+    "Thumbs.db",
+    "What goes here.txt",
+    "files starting with '.' or '~$'"
+  ],
+  "copy_markers": [
+    "(1)",
+    "(2)",
+    "- Copy",
+    "copy",
+    "_copy"
+  ]
+}

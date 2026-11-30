@@ -6,11 +6,11 @@ folder" guide at the top of it, asks the person to drop
 their documents into the right subfolders, and then checks the folder against the
 Document Checklist.
 
-The folder layout and the file-name keywords live in `scripts/sections.py` (`FOLDERS`,
-and `folder` / `match` on each `DOCUMENTS` entry). `scripts/crosscheck_folder.py` does
-the layout (`plan`), local folder creation (`setup`) and the crosscheck (`check`). The
-same `check` logic runs for every storage target: for cloud folders Claude passes it a
-file listing instead of a local path.
+The folder layout, start-file names, guide text and file-name keywords live in
+`structure/folders.json` and on each document in `structure/documents.json` (`folder`,
+`match`). Claude does the layout, folder creation and crosscheck itself with the rules
+below. The same crosscheck rules apply to every storage target; only how Claude lists
+the files differs.
 
 ## Folder layout
 
@@ -35,11 +35,28 @@ above the numbered subfolders in a name-sorted list. (Google Drive and OneDrive 
 folders before files, so there they appear just below the subfolders; point the person
 to them when you share the folder link.)
 
-Only the subfolders this household needs are created (plus Unsorted). Run
-`crosscheck_folder.py plan` to get the exact list, the documents for each, and the start
-file names and guide text (`start_files`). Folders made by version 0.2-0.5.0 may have a
-`00 Organizer` subfolder; the crosscheck ignores it, and Claude can offer to move the
-workbook up to the root.
+Only the subfolders this household needs are created (plus Unsorted). Work out the plan
+like this:
+
+1. **Needed documents**: the checklist rows (federal plus state, merged as in
+   `build-workbook.md` step 1.5) whose `needs` is `always`, or where any listed screening
+   answer is `Yes`, `Not sure`, or unanswered.
+2. **Subfolders**: every `folders.json` folder that holds at least one needed document
+   (by the document's `folder` id), plus `unsorted`, in `folders.json` order.
+3. **Start files**: the workbook name is `start_files.workbook` with `{year}` and
+   `{household_name}` filled in (remove `\ / : * ? " < > |` from the name), or
+   `start_files.workbook_no_name` if there's no household name. The guide is
+   `start_files.guide`; its text is `guide_template.lines` joined with newlines, with
+   `{year}`, `{household_name}`, `{workbook}` filled in, the "Prepared for" line dropped
+   when there's no name, and `{folder_lines}` replaced by one line per subfolder:
+   `  <name>: <holds>`.
+4. **Folder readme**: each subfolder's `What goes here.txt` is `folder_readme_template`
+   with `{year}`, `{folder_name}`, `{folder_holds}` filled in and `{document_lines}` as
+   `  - <doc>` per needed document in that folder (drop the "Documents for this folder:"
+   block when there are none).
+
+Folders made by version 0.2-0.5.0 may have a `00 Organizer` subfolder; the crosscheck
+ignores it, and Claude can offer to move the workbook up to the root.
 
 ## Privacy rules (always)
 
@@ -49,12 +66,11 @@ workbook up to the root.
   to look inside. Ask first, in plain words: "I can open the unrecognised files to read
   the form number on the first page. I won't copy any numbers or names from them. OK?"
   Only a clear yes counts.
-  - Local folder: run `check --peek`. The script reads the first page and returns only
-    which checklist document it looks like. It never returns document text.
-  - Cloud folder: there is no local script to do this, so reading a file means its
-    content passes through Claude. Prefer asking the person to rename the file. If they
-    still want Claude to look, read one file at a time, report only the form type, and
-    never repeat, store or write down any amount, name, SSN or account number from it.
+  - Reading a file means its content passes through Claude. Prefer asking the person to
+    rename the file. If they still want Claude to look, read only the first page of one
+    file at a time, look for a form number from the documents' `match` keywords (for
+    example "1099-DIV" or "1098-T"), report only the form type, and never repeat, store
+    or write down any amount, name, SSN or account number from it.
 - Never ask for, store, or put in a file name a full SSN, bank or brokerage account
   number, or password. The organizer keeps last-4 SSN only.
 - Don't share, move to trash, or change permissions on any file. Create folders and
@@ -78,20 +94,14 @@ install a connector or tool yourself; point them to it and continue with another
 
 ## Step B: Create the folders and save the organizer
 
-Get the layout: `python3 scripts/crosscheck_folder.py plan --year <year> --profile profile.json`.
-If Python isn't available, use `FOLDERS` and the `folder` field on each document in
-`sections.py` directly.
+Work out the plan as described under "Folder layout" above.
 
-**Local folder**
+**Local folder** (file access to the parent folder)
 
-```
-python3 scripts/crosscheck_folder.py setup --year <year> --profile profile.json \
-  --parent "<parent folder>" --workbook "<organizer>.xlsx"
-```
-
-This writes the guide and a copy of the organizer (renamed to the START HERE name) into
-the `Tax-<year>` root. Existing folders and files are left alone. Each subfolder gets a
-"What goes here.txt" listing its documents.
+Create `Tax-<year>` under the parent, then each planned subfolder. Write the guide file
+and save the organizer in the `Tax-<year>` root under the START HERE name, and a
+`What goes here.txt` in each subfolder. Leave any folder or file that already exists
+alone; never overwrite.
 
 **Google Drive** (Google Drive connector)
 
@@ -102,13 +112,13 @@ the `Tax-<year>` root. Existing folders and files are left alone. Each subfolder
 3. Create `Tax-<year>` and each subfolder with mime type
    `application/vnd.google-apps.folder` and the right parent id. Skip ones that exist.
 4. Upload the organizer `.xlsx` into the `Tax-<year>` folder itself, named
-   `start_files.workbook` from `plan` (content mime type
+   the START HERE workbook name (content mime type
    `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`). Keep it as
    Excel by default (`disableConversionToGoogleType: true`). If the person prefers a
    Google Sheet, upload with conversion on and tell them that conditional colors and
    some data validation may look different.
-5. Upload the guide into the `Tax-<year>` folder as `start_files.guide` with
-   `start_files.guide_text` as text content (`text/plain`,
+5. Upload the guide into the `Tax-<year>` folder as `start_files.guide` with the
+   guide text as content (`text/plain`,
    `disableConversionToGoogleType: true`, so it stays a .txt file).
 6. Optionally upload each folder's "What goes here" text as a small text file.
 
@@ -119,7 +129,7 @@ the `Tax-<year>` root. Existing folders and files are left alone. Each subfolder
 2. Create `Tax-<year>`, then each subfolder, one level per call, with conflict behavior
    `fail`; if one already exists, look it up and reuse it.
 3. Upload the organizer `.xlsx` into the `Tax-<year>` folder itself, named
-   `start_files.workbook`, as base64 (it is well under the 1 MB upload limit), and the
+   the START HERE workbook name, as base64 (it is well under the 1 MB upload limit), and the
    guide as `start_files.guide` with the guide text as content. Never use `replace` on
    an existing file without asking.
 
@@ -140,30 +150,48 @@ Tell the person, briefly:
 
 ## Step D: Crosscheck
 
-**Local folder**
+**1. List the files** (names, folders and sizes only; never download or read content):
 
-```
-python3 scripts/crosscheck_folder.py check --year <year> --profile profile.json \
-  --folder "<parent>/Tax-<year>" --workbook "<parent>/Tax-<year>/00 START HERE - Tax Organizer <year> (<Name>).xlsx"
-```
+- Local folder: list every file under `Tax-<year>`, as paths relative to it.
+- Google Drive: list each subfolder (search `parentId = '<subfolder id>'`, content
+  snippets excluded) and the root.
+- OneDrive: read each folder's listing.
 
-`--workbook` marks received documents "Yes" in the Have it? column (it never changes a
-"Yes" back). Ask before updating the workbook if the person has been editing it.
+Skip: files in `ignore_files` (`folders.json`), names starting with `.` or `~$`, the
+START HERE workbook and the READ ME FIRST guide in the root, and anything inside an old
+`00 Organizer` subfolder.
 
-**Google Drive / OneDrive**
+**2. Recognise each file by its name.** Make a compact form of a text: lower-case it and
+keep only a-z, 0-9 and `&`. For each file, take the compact form of its name without the
+extension, then:
 
-1. List the files in each subfolder (Drive: search `parentId = '<subfolder id>'`, with
-   content snippets excluded; OneDrive: read each folder's resource listing). Use names
-   and sizes only. Do not download or read any document.
-2. Write a listing JSON of relative paths, for example
-   `[{"path": "02 Income/W-2 - Acme.pdf", "size": 48211}, "09 Unsorted/scan1.pdf"]`.
-3. Run `check --listing listing.json`. If the organizer should be updated, download it,
-   run `check` again with `--workbook` on the local copy, and upload it back as a new
-   version (ask first).
+- If it contains a `combined_forms` keyword (e.g. `consolidated`), the file also counts
+  for every document listed for that keyword.
+- Find every document `match` keyword whose compact form appears in the name. The
+  **longest** such keyword wins, and the file is that document. If none matches but a
+  combined keyword did, the file is the last document in that combined list.
+- No match: **not recognised**.
 
-**No Python:** apply the same rules by hand: a needed document is Received if any file
-name contains one of its `match` keywords (longest keyword wins; ignore case, spaces,
-dashes and underscores).
+**3. Sort the results.**
+
+- **Received / Missing**: a needed document is Received if at least one file counts for
+  it (including through a combined keyword); otherwise Missing.
+- **In the wrong folder**: a recognised file whose top-level subfolder (matched to a
+  `folders.json` name, ignoring case) isn't the document's `folder`. Files sitting in
+  the root count as "top of Tax folder". Say where it should move.
+- **Possible duplicates**: files with the same extension, the same compact name after
+  removing copy markers at the end of the name (` (1)`, ` - Copy`, ` copy 2`, `_copy`),
+  and the same size when sizes are known.
+- **Dated a different year**: for documents not in the `personal` folder, the file name
+  contains 4-digit years (20xx) and none of them is the tax year or the year after.
+- **Not on this household's checklist**: a recognised document that isn't needed (a
+  Screening answer may be wrong).
+
+**4. Update the organizer (ask first if they've been editing it).** On the Document
+Checklist, for each Received document set Have it? to `Yes` when it is blank, `No` or
+`Requested` (never change any other value), and if Notes is blank write
+`Found <n> file(s) in Tax folder`. For a cloud folder, download the workbook, update it,
+and upload it back as a new version of the same file.
 
 ## Step E: Report
 

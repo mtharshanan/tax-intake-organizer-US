@@ -192,7 +192,8 @@
     "California: complete {tax_year} rate schedules are published by FTB in late December; the indexed amounts above come from FTB Tax News, October 2026.",
     "California doesn't follow the federal deductions for tips, overtime, car loan interest or the senior deduction, and has no SALT cap (but state income tax itself isn't deductible on the CA return).",
     "California doesn't recognize HSAs and gives no deduction for 529 contributions.",
-    "California estimated payments: 30% Apr 15, 40% Jun 15, nothing in September, 30% Jan 15."
+    "California estimated payments: 30% Apr 15, 40% Jun 15, nothing in September, 30% Jan 15.",
+    "Energy: California has no state income tax credit for solar, heat pumps or EVs in {tax_year}, and generally follows the federal rule that utility energy rebates aren't income (verify). California separately excludes water-conservation and turf-replacement rebates. A new solar system doesn't trigger a property tax reassessment."
   ],
   "screening": [
     {

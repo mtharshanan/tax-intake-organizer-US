@@ -93,7 +93,8 @@
   ],
   "notes": [
     "Arizona: flat {az_rate} rate starting from federal adjusted gross income. Social Security isn't taxed by Arizona.",
-    "Arizona's charitable tax credits (QCO, foster care, public school, private school tuition organizations) are dollar-for-dollar; amounts are indexed each year, so check the ADOR credit page."
+    "Arizona's charitable tax credits (QCO, foster care, public school, private school tuition organizations) are dollar-for-dollar; amounts are indexed each year, so check the ADOR credit page.",
+    "Energy: Arizona's Residential Solar Energy Devices credit (Form 310) is 25% of the cost of a solar or wind system on your Arizona home, up to $1,000 total per residence, and unused credit carries forward up to 5 years (verify). Utility rebates generally follow the federal treatment."
   ],
   "screening": [
     {
@@ -225,7 +226,8 @@
             "Qualifying Foster Care Organization donations",
             "Public school extracurricular / character education fees (up to {az_public_school_single} single, {az_public_school_joint} joint)",
             "Private school tuition organization (STO) donations",
-            "Arizona military family relief fund donations"
+            "Arizona military family relief fund donations",
+            "Installed a solar or wind energy system on your Arizona home, or have unused Arizona solar credit from earlier years (Form 310)"
           ]
         },
         {
@@ -268,6 +270,20 @@
         "school tax credit",
         "tuition organization",
         "sto receipt"
+      ]
+    },
+    {
+      "doc": "Arizona solar credit records (Form 310)",
+      "what": "Solar or wind system invoice, rebates received, and last year's Form 310 if credit carried forward",
+      "from": "Contractor / last year's return",
+      "needs": [
+        "energy"
+      ],
+      "folder": "property",
+      "match": [
+        "form 310",
+        "az solar",
+        "arizona solar"
       ]
     }
   ]

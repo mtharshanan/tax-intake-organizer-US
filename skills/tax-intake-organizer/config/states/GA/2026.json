@@ -78,7 +78,8 @@
   ],
   "notes": [
     "Georgia: flat {ga_rate} rate for {tax_year} (HB 463), falling each year toward 3.99%. Social Security isn't taxed by Georgia.",
-    "Georgia's retirement income exclusion rises to $70,000 starting 2027."
+    "Georgia's retirement income exclusion rises to $70,000 starting 2027.",
+    "Energy: Georgia has no state income tax credit for home solar or energy upgrades in {tax_year} (verify). Utility rebates (for example from Georgia Power) generally follow the federal treatment."
   ],
   "screening": [
     {

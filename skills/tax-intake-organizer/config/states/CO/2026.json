@@ -38,7 +38,8 @@
   ],
   "notes": [
     "Colorado: flat {co_rate} rate starting from federal taxable income, so most federal deductions carry over. Your preparer handles any required add-backs.",
-    "Denver and Aurora charge an occupational privilege tax on wages earned there; it shows on your pay stub or W-2."
+    "Denver and Aurora charge an occupational privilege tax on wages earned there; it shows on your pay stub or W-2.",
+    "Energy: Colorado credits for heat pumps, e-bikes and electric vehicles are still available for {tax_year} (verify amounts on the Colorado credits list). Utility rebates (for example from Xcel) generally follow the federal treatment and reduce the cost you count for the state credit."
   ],
   "screening": [
     {
@@ -197,10 +198,11 @@
     },
     {
       "doc": "Colorado energy credit documents",
-      "what": "EV purchase or lease contract, heat pump invoice, any credit certificate",
+      "what": "EV purchase or lease contract, heat pump invoice, utility rebate letters, any credit certificate",
       "from": "Dealer / contractor",
       "needs": [
-        "co_credits"
+        "co_credits",
+        "energy"
       ],
       "folder": "property",
       "match": [

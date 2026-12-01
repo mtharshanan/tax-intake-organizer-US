@@ -521,6 +521,39 @@
       ]
     },
     {
+      "doc": "Prior-year Form 5695 (residential energy credits)",
+      "what": "Shows any unused solar / clean energy credit carried into {tax_year}",
+      "from": "Last year's return",
+      "needs": [
+        "energy"
+      ],
+      "folder": "property",
+      "match": [
+        "form 5695",
+        "5695",
+        "residential energy credit",
+        "energy credit carryforward"
+      ]
+    },
+    {
+      "doc": "Energy project invoices and rebate records",
+      "what": "Contractor invoice, utility or state rebate letters, SREC statements",
+      "from": "Contractor / utility / state program",
+      "needs": [
+        "energy"
+      ],
+      "folder": "property",
+      "match": [
+        "solar invoice",
+        "heat pump",
+        "energy rebate",
+        "utility rebate",
+        "srec",
+        "ev charger",
+        "home energy"
+      ]
+    },
+    {
       "doc": "Charity receipts",
       "what": "Written acknowledgement for gifts of $250+",
       "from": "Charities",

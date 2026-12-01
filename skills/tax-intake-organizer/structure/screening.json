@@ -135,6 +135,12 @@
       "help": "In some states (California, for example) part of the fee is based on the car's value and is deductible if you itemize."
     },
     {
+      "id": "energy",
+      "q": "Did you install solar, a battery, a heat pump, an EV charger, or other energy upgrades, get a utility or government energy rebate, or have unused solar credit from an earlier year?",
+      "sheet": "home",
+      "help": "The federal home energy credits ended after 2025, but unused solar credit still carries forward, and rebates can change your home's cost basis and your state return."
+    },
+    {
       "id": "charity",
       "q": "Did you give money or goods to charity?",
       "sheet": "charity"

@@ -1375,7 +1375,8 @@
         "home",
         "home_sale",
         "car_loan",
-        "vehicle_reg"
+        "vehicle_reg",
+        "energy"
       ],
       "intro": "Mortgage interest and property tax count only if you itemize. Your preparer will compare itemizing to the standard deduction.",
       "blocks": [
@@ -1537,12 +1538,92 @@
             {
               "label": "Lived in it 2 of the last 5 years?",
               "kind": "yesno"
-            },
-            {
-              "label": "Home energy improvements or solar this year (credits mostly ended after 2025)",
-              "kind": "text"
             }
           ]
+        },
+        {
+          "type": "heading",
+          "text": "Solar, energy credits and rebates"
+        },
+        {
+          "type": "fields",
+          "rows": [
+            {
+              "label": "Unused residential clean energy (solar) credit carried forward from earlier years",
+              "kind": "currency",
+              "help": "From the carryforward line at the end of Part I of your prior-year Form 5695. The credit ended for systems installed after 2025, but unused credit still carries forward (verify)."
+            },
+            {
+              "label": "What the earlier credit was for and the year installed (solar, battery, geothermal, wind)",
+              "kind": "text"
+            },
+            {
+              "label": "Energy work done or paid for in {tax_year}: what, cost, date paid, date finished",
+              "kind": "text",
+              "help": "{energy_credits_status}. List anything that straddled the year end; your preparer checks the dates."
+            },
+            {
+              "label": "Payments for solar renewable energy certificates (SRECs) or for power sold to the utility",
+              "kind": "currency",
+              "help": "Usually taxable income (verify). Net-metering credits on your own bill usually aren't."
+            },
+            {
+              "label": "Solar or battery lease or power purchase agreement (PPA) instead of owning the system?",
+              "kind": "yesno",
+              "help": "A leased system or PPA never qualified for your own credit; the leasing company claims it."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "id": "energy_rebates",
+          "rows": 4,
+          "total": true,
+          "columns": [
+            {
+              "name": "Program or who paid (utility, state, city, manufacturer)",
+              "kind": "text",
+              "width": 30
+            },
+            {
+              "name": "What it was for",
+              "kind": "choice",
+              "options": [
+                "Solar",
+                "Battery",
+                "Heat pump",
+                "Insulation / windows / doors",
+                "Water heater",
+                "EV charger",
+                "Electric vehicle",
+                "Electrical panel / wiring",
+                "Other"
+              ],
+              "width": 18
+            },
+            {
+              "name": "Date received",
+              "kind": "date"
+            },
+            {
+              "name": "Amount",
+              "kind": "currency"
+            },
+            {
+              "name": "Paid to you, or taken off the price?",
+              "kind": "choice",
+              "options": [
+                "Paid to me",
+                "Taken off the price",
+                "Not sure"
+              ],
+              "width": 18
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Utility and government energy rebates (including the state Home Energy Rebates programs) usually aren't taxable income, but they lower the cost you can count for a credit and your home's cost basis. A few states treat them differently; see your state sheet and the Limits sheet notes. Bring the rebate letter or utility statement."
         },
         {
           "type": "heading",

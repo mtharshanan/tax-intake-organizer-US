@@ -345,11 +345,19 @@
       "fmt": "currency",
       "status": "verify",
       "source": "SSA 2026 COLA release (from memory, confirm)"
+    },
+    {
+      "key": "energy_credits_status",
+      "label": "Home energy credits (25C and 25D)",
+      "value": "Ended for property placed in service after Dec 31, 2025; unused 25D credit from earlier years still carries forward",
+      "status": "verify",
+      "source": "OBBBA (P.L. 119-21) secs. 70505-70506; IRC 25D(c) carryforward"
     }
   ],
   "notes": [
     "Clean vehicle (EV) credits ended for vehicles acquired after Sept 30, 2025.",
-    "Energy-efficient home improvement (25C) and residential clean energy (25D) credits ended for property placed in service after Dec 31, 2025; ask anyway if work straddled the year end.",
+    "Energy-efficient home improvement (25C) and residential clean energy (25D) credits ended for property placed in service after Dec 31, 2025. Unused 25D credit from earlier years can still be used in 2026 and later (verify); the 25C credit never carried forward.",
+    "Utility energy-conservation subsidies (IRC 136) and state Home Energy Rebates (IRS Announcement 2024-19) aren't income but reduce the cost basis of the home and any credit figured on it. SREC sales are generally income (verify).",
     "Trump accounts: contributions allowed starting July 4, 2026; $1,000 federal pilot deposit for children born 2025-2028 (elected on Form 4547)."
   ]
 }

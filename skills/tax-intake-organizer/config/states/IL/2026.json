@@ -86,7 +86,8 @@
   ],
   "notes": [
     "Illinois: flat {il_rate} rate starting from federal AGI. Retirement income and Social Security aren't taxed by Illinois.",
-    "Illinois property tax credit ({il_property_tax_credit} of property tax on your main home) uses the property tax on the Home & Vehicles sheet."
+    "Illinois property tax credit ({il_property_tax_credit} of property tax on your main home) uses the property tax on the Home & Vehicles sheet.",
+    "Energy: Illinois has no state income tax credit for home solar in {tax_year} (verify). Payments for solar renewable energy credits (Illinois Shines) are usually taxable income, and Illinois EV rebates and utility rebates generally follow the federal treatment."
   ],
   "screening": [
     {

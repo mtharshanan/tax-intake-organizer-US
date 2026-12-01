@@ -48,7 +48,8 @@
     "ca_withholding": "No",
     "ca_misc_ded": "Not sure",
     "ca_coverage": "No",
-    "ca_use_tax": "Not sure"
+    "ca_use_tax": "Not sure",
+    "energy": "Not sure"
   },
   "prefill": {
     "first_name": [

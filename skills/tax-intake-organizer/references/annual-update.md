@@ -22,7 +22,10 @@ Each tax year is one JSON file. A routine update needs no code changes.
 6. Repeat for each state module (`config/states/<ST>/<new year>.json`). For California,
    FTB's October Tax News has the indexed amounts (standard deduction, exemption credits,
    renter's credit AGI limits); EDD announces the SDI rate in the fall; LLC fee tiers and
-   the $800 annual tax are statutory. Also review `no_income_tax/<year>.json`
+   the $800 annual tax are statutory. For New York, check the
+   Empire State Child Credit amounts, the MCTMT rates and the STAR income limits; New
+   Jersey's Child Tax Credit; Connecticut's retirement-income AGI limits and property tax
+   credit. Also review `no_income_tax/<year>.json`
    (states that add or repeal an income tax), and the flat-tax states' rates: Colorado's
    can drop when TABOR triggers, Georgia's steps down each January, North Carolina's
    follows a statutory schedule and Washington's capital gains standard

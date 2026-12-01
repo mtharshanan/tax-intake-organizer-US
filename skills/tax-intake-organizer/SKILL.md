@@ -18,7 +18,8 @@ Claude builds the workbook itself with the built-in `xlsx` skill, following
   `config/federal/<year>.json`. Supported years: whatever files exist there.
 - **State sections** live in `config/states/<ST>/<year>.json` (see
   `references/state-modules.md`). If the state has no module for that year, the builder
-  adds a placeholder state sheet; say so. California (`CA`), Arizona (`AZ`), Colorado (`CO`), Georgia
+  adds a placeholder state sheet; say so. California (`CA`), New York (`NY`), New Jersey
+  (`NJ`), Connecticut (`CT`), Arizona (`AZ`), Colorado (`CO`), Georgia
   (`GA`), Illinois (`IL`), North Carolina (`NC`) and Washington (`WA`, capital gains
   tax) are available for 2026. States with no income tax are listed in
   `config/states/no_income_tax/<year>.json`: they get no state sheet, only a note.

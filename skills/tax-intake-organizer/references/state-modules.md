@@ -1,6 +1,7 @@
 # State Modules
 
-Available for 2026: California (`CA/2026.json`), Arizona, Colorado, Georgia, Illinois,
+Available for 2026: California (`CA/2026.json`), New York, New Jersey,
+Connecticut (`NY`, `NJ`, `CT`), Arizona, Colorado, Georgia, Illinois,
 North Carolina (`AZ`, `CO`, `GA`, `IL`, `NC`), and Washington capital gains tax
 (`WA/2026.json`). States with no income tax are listed in `no_income_tax/<year>.json`
 (code → name, plus one note); they get no sheet. The organizer takes a home `state`

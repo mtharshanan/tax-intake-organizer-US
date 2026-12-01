@@ -6,6 +6,8 @@
 >   confirmed as final IRS and California FTB forms and instructions are published.
 > - **States:** California is supported (residency, CA income differences, renter's credit and
 >   other CA credits, SDI, LLC fee / Form 568 and PTE tax, use tax, health coverage).
+>   New York (NYC and Yonkers taxes, a workday log for commuters and remote workers),
+>   New Jersey and Connecticut have fuller sheets for the tri-state commute.
 >   Arizona, Colorado, Illinois, Georgia and North Carolina have short state sheets.
 >   States with no income tax (AK, FL, NV, NH, SD, TN, TX, WY) need no state sheet;
 >   Washington gets a capital gains tax sheet only when it applies. If you moved during the
@@ -46,7 +48,7 @@ It collects information. It does not calculate your tax or replace your preparer
 ## Supported years and states
 
 - Federal: tax year 2026
-- States: California; Arizona, Colorado, Georgia, Illinois and North Carolina (short
+- States: California; New York, New Jersey and Connecticut (see below); Arizona, Colorado, Georgia, Illinois and North Carolina (short
   sheets: residency, income the state treats differently, state credits, use tax);
   Washington (capital gains tax); no-income-tax states Alaska,
   Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas and Wyoming (no state
@@ -65,6 +67,20 @@ home equity interest; deductions CA still allows; health coverage and use tax), 
 **CA Entities** sheet when you own an LLC, partnership or S corp ($800 annual tax,
 LLC fee, Form 568 / 565 / 100S, PTE elective tax), CA screening questions, CA documents
 on the checklist, and CA values on the Limits sheet.
+
+The **New York** module adds a New York sheet (residency, including the statutory
+resident test; New York City and Yonkers taxes; income NY treats differently such as the
+pension exclusion, 414(h), other states' muni bonds and NY 529 contributions; Empire
+State Child Credit, college tuition, long-term care and EITC; STAR; MCTMT and the NYC
+unincorporated business tax for the self-employed) and an **NY Workdays** sheet for
+nonresidents: one row per job with days worked in New York, at home and elsewhere, the
+convenience of the employer rule, and other New York-source income. **New Jersey** and
+**Connecticut** sheets cover residency, a credit table for tax paid to New York or another
+state, income each treats differently (pensions and IRAs, Treasury interest, NJBEST /
+CHET 529), property tax (NJ deduction or credit for owners and renters; CT credit
+including car tax), state credits, NJ health coverage, CT Paid Leave and use tax. A New
+Jersey or Connecticut resident who works in New York gives `state: NJ` (or CT) and
+`other_states: ["NY"]` to get both sheets.
 
 Each year's numbers live in one JSON file (`skills/tax-intake-organizer/config/federal/<year>.json`),
 so a new year is a data update, not a code change. See

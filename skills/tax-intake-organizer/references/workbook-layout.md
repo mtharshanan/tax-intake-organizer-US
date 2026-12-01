@@ -23,6 +23,9 @@
 | Education & Childcare | if `childcare`, `education`, `educator`, `college_student`, `plan_529` | Childcare providers, dependent care FSA, 1098-T college costs, 529 accounts, 1098-E, educator expenses |
 | California | if state is CA | Residency and CA-source income, income CA treats differently, renter's credit, CA credits, SDI and CA withholding, CA property/home equity rules, deductions CA still allows, health coverage, use tax |
 | CA Entities | if CA and `business_entity` | One row per entity: CA return type, $800 annual tax, LLC fee, CA total income, PTE election and credit, 592-B withholding |
+| New York | if NY is set | Residency and statutory resident test, NYC and Yonkers, income NY treats differently, NY credits and college tuition table, STAR, MCTMT and NYC UBT, use tax |
+| NY Workdays | if NY and `ny_residency` / `ny_remote` | One row per job: days in NY, at home, elsewhere, employer-required home office, NY share estimate; other NY-source income |
+| New Jersey / Connecticut | if that state is set | Residency, credit table for tax paid to NY or another state, income the state treats differently, property tax (NJ deduction / credit, CT credit incl. car tax), credits, NJ health coverage, CT Paid Leave, use tax |
 | Arizona / Colorado / Georgia / Illinois / North Carolina | if that state is set | Residency, income the state treats differently, state credits (AZ donation credits, IL K-12 table, GA and CO credits), use tax, estimate notes |
 | Washington | if WA and `wa_cap_gains` | Capital gains tax: taxable and exempt long-term gains, charity, payments |
 | (none) | no-income-tax state | Start Here shows the state as having no income tax return; a note is on the Limits sheet |

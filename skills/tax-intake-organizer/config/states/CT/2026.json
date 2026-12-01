@@ -96,7 +96,8 @@
   "notes": [
     "Connecticut: residents file CT-1040; nonresidents and part-year residents file CT-1040NR/PY. Connecticut doesn't allow itemized deductions; its property tax credit covers home and car tax.",
     "Connecticut residents who work in New York get a credit for the New York tax (Schedule 2). Connecticut applies its own convenience of the employer rule to residents of states that have one, so New York residents working from home for a Connecticut employer can owe Connecticut tax.",
-    "Retirement income: pensions, annuities and IRA withdrawals ({ct_ira_pct} for {tax_year}) and Social Security are fully exempt below {ct_retire_agi_single} single / {ct_retire_agi_joint} joint AGI, with a phase-out above. Military retirement is fully exempt."
+    "Retirement income: pensions, annuities and IRA withdrawals ({ct_ira_pct} for {tax_year}) and Social Security are fully exempt below {ct_retire_agi_single} single / {ct_retire_agi_joint} joint AGI, with a phase-out above. Military retirement is fully exempt.",
+    "Energy: Connecticut has no state income tax credit for home solar in {tax_year} (verify). Energize CT, Connecticut Green Bank and CHEAPR EV rebates generally follow the federal treatment. Solar systems are exempt from Connecticut property tax and sales tax."
   ],
   "screening": [
     {

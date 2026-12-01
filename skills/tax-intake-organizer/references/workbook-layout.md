@@ -15,7 +15,7 @@
 | Business Entities | if `business_entity` | One row per LLC, partnership, S/C corp: type, ownership %, EIN, how it is reported, K-1 status, state LLC fee |
 | Rental & Investment Prop | if `rental` | One column per property (`counts.rental_properties`). Schedule E: details, income, mortgage, property tax, HOA, operating expenses, improvements, depreciation; one column per property |
 | Other Income | if `k1`, `unemployment`, `other_income`, `foreign`, `household_employee` | 1099-G, K-1s, misc income, gambling, FBAR, household employee |
-| Home & Vehicles | if `home`, `home_sale`, `car_loan`, `vehicle_reg` | 1098 table, property tax, DMV registration per vehicle, home sale, car loan interest |
+| Home & Vehicles | if `home`, `home_sale`, `car_loan`, `vehicle_reg`, `energy` | 1098 table, property tax, DMV registration per vehicle, home sale, solar credit carryforward, energy rebates and SREC income, car loan interest |
 | Charitable Giving | if `charity` | Cash and non-cash gift tables, mileage, carryover |
 | Gifts Given | if `gifts` | One row per gift with value, basis, gift splitting and a per-recipient Form 709 check; direct tuition/medical payments; prior 709s; foreign gifts received |
 | Health & Medical | if `medical` / `marketplace` | 1095-A totals, out-of-pocket medical categories |

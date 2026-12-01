@@ -145,7 +145,8 @@
     "New Jersey: residents file NJ-1040; nonresidents with New Jersey income file NJ-1040NR. New Jersey doesn't tax Social Security or unemployment, and doesn't allow itemized deductions except property tax and medical costs.",
     "New Jersey residents who work in New York get a credit for the New York tax (Schedule NJ-COJ). Pennsylvania and New Jersey have a reciprocal agreement for wages: no PA tax should be withheld (file NJ-165 with the employer).",
     "New Jersey taxes 403(b), 457 and SIMPLE contributions (in W-2 Box 16) and doesn't let capital losses offset other kinds of income.",
-    "New Jersey requires health coverage all year; a gap can mean a penalty unless an exemption applies."
+    "New Jersey requires health coverage all year; a gap can mean a penalty unless an exemption applies.",
+    "Energy: New Jersey has no state income tax credit for home solar in {tax_year} (verify). Solar equipment is exempt from New Jersey sales tax and from property tax reassessment. SREC and SuSI payments are usually taxable income; Charge Up New Jersey EV and utility rebates generally follow the federal treatment."
   ],
   "screening": [
     {

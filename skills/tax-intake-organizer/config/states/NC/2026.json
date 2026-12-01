@@ -54,7 +54,8 @@
   ],
   "notes": [
     "North Carolina: flat {nc_rate} rate starting from federal AGI. Social Security isn't taxed by North Carolina.",
-    "NC itemized deductions cap mortgage interest plus property tax at {nc_mortgage_property_cap} combined."
+    "NC itemized deductions cap mortgage interest plus property tax at {nc_mortgage_property_cap} combined.",
+    "Energy: North Carolina's renewable energy tax credit expired in 2015, so there is no state solar credit for {tax_year}. Utility rebates (for example Duke Energy PowerPair) generally follow the federal treatment."
   ],
   "screening": [
     {

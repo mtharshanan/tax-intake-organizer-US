@@ -39,11 +39,19 @@ Ask Claude for a tax organizer and it will:
 Sheets cover: taxpayer info and filing status, dependents (including college students and adult children), W-2 wages (with the new tips
 and overtime deductions), interest and dividends, investment sales and crypto, retirement
 income and Social Security, self-employment, LLCs, partnerships and S corps, rental and investment property (mortgage, property tax, HOA, expenses), other income (1099-G, K-1,
-foreign accounts), home and mortgage, DMV vehicle registration, car loan interest, charitable giving, gifts to family (Form 709), health
+foreign accounts), home and mortgage, solar and energy credits carried forward and energy rebates, DMV vehicle registration, car loan interest, charitable giving, gifts to family (Form 709), health
 coverage and medical, IRA/HSA/Trump accounts, education, 529 plans and childcare, estimated payments
 and prior-year details, questions for your preparer, and a California section (see below).
 
 It collects information. It does not calculate your tax or replace your preparer.
+
+**Solar and clean energy.** The federal home energy credits (25C, 25D) ended for work
+finished after 2025, and the EV credits for vehicles bought after September 30, 2025.
+The organizer still asks about unused solar credit carried forward from an earlier
+year (with last year's Form 5695 on the checklist), utility and government energy
+rebates (which can lower your home's cost basis), SREC income, and solar leases. State
+notes cover the credits that still exist: Arizona's solar credit (Form 310), New York's
+solar and geothermal credit (Form IT-255), and Colorado's heat pump and EV credits.
 
 ## Supported years and states
 

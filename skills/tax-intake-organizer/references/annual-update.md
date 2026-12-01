@@ -15,7 +15,9 @@ Each tax year is one JSON file. A routine update needs no code changes.
    SSA wage base announcement (October).
 4. Review `notes` for provisions that started or expired. Watch especially the
    2025-2028 provisions (senior deduction, tips, overtime, car loan interest), which
-   end after tax year 2028.
+   end after tax year 2028. Also check the energy credit notes: unused 25D credit
+   carries forward until it is used up, and each state's energy note (AZ Form 310, NY
+   IT-255, CO heat pump / EV credits) can change.
 5. If a law adds a new situation (a new credit, a new form), add a screening question,
    fields, and a checklist row in `structure/` (`screening.json`, `sheets.json`,
    `documents.json` with its `folder` and `match` keywords).

@@ -201,7 +201,8 @@
     "New York: full-year residents file IT-201; nonresidents and part-year residents file IT-203, with IT-203-B allocating wages by days worked in New York. New York City and Yonkers resident taxes are figured on the same state return.",
     "Someone who lives elsewhere but keeps a home in New York and spends more than {ny_statutory_days} days there is taxed as a New York resident (statutory resident), and usually also by their home state, which then gives a credit.",
     "Convenience of the employer: days a New York-based employee works from home outside New York count as New York days unless the employer required it or the home office qualifies as a bona fide employer office.",
-    "New York doesn't tax Social Security, and gives no deduction for state income tax. A STAR credit check lowers the property tax you can deduct federally."
+    "New York doesn't tax Social Security, and gives no deduction for state income tax. A STAR credit check lowers the property tax you can deduct federally.",
+    "Energy: New York's solar energy system equipment credit (Form IT-255) is 25% of the cost of a solar system on your New York home, up to $5,000, and unused credit carries forward up to 5 years. New York added a similar geothermal credit in 2022 (verify form). NYSERDA and utility rebates reduce the cost you count. NYC also has a separate solar property tax abatement."
   ],
   "screening": [
     {
@@ -421,6 +422,16 @@
               "label": "Does any child qualify for the federal EITC?",
               "kind": "yesno",
               "help": "New York EITC is {ny_eitc_pct} of the federal credit; NYC residents get an NYC EITC too."
+            },
+            {
+              "label": "Solar or geothermal system installed on your New York home in {tax_year}: cost after rebates",
+              "kind": "currency",
+              "help": "New York credit of 25%, up to $5,000 (Form IT-255). Bring the contractor invoice and any NYSERDA or utility rebate letters."
+            },
+            {
+              "label": "Unused New York solar or geothermal credit carried forward from earlier years",
+              "kind": "currency",
+              "help": "From last year's Form IT-255. Unused credit carries forward up to 5 years."
             }
           ]
         },
@@ -783,6 +794,22 @@
       "match": [
         "use tax",
         "out of state purchase"
+      ]
+    },
+    {
+      "doc": "New York solar / geothermal credit records (Form IT-255)",
+      "what": "Contractor invoice, NYSERDA or utility rebate letters, and last year's IT-255 if credit carried forward",
+      "from": "Contractor / last year's return",
+      "needs": [
+        "energy",
+        "ny_credits"
+      ],
+      "folder": "property",
+      "match": [
+        "it 255",
+        "it255",
+        "ny solar",
+        "nyserda"
       ]
     }
   ]

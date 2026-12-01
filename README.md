@@ -35,6 +35,10 @@ Ask Claude for a tax organizer and it will:
    Business, Home & Property, Deductions & Health, Education & Childcare, Gifts, ...),
    save your organizer there, and **crosscheck** the documents you add: what's received,
    what's missing, what's in the wrong folder, and what looks like a duplicate
+6. Optionally, **share with your preparer**: write a one-page summary for them (what's
+   in, what's missing, your questions) and help you share the folder or upload it to
+   their portal. If your preparer leaves a To-Do list in the folder, Claude reads it
+   and tells you what's still needed
 
 Sheets cover: taxpayer info and filing status, dependents (including college students and adult children), W-2 wages (with the new tips
 and overtime deductions), interest and dividends, investment sales and crypto, retirement
@@ -121,6 +125,19 @@ It checks the folder whenever you ask. Google Drive needs the
 Google Drive connector and OneDrive needs the Microsoft 365 connector; without them,
 use a local folder (a Drive- or OneDrive-synced folder on your computer works too).
 
+### Share with your preparer
+
+> "Share with my preparer."
+
+Claude refreshes the folder check, writes **00 For your preparer.txt** (shown to you
+first), and helps you share the folder or upload it to your preparer's portal. Any
+preparer can use it. Preparers who use the companion
+[tax-preparer-assistant-us](https://github.com/mtharshanan/tax-preparer-assistant-us)
+plugin can leave a **00 TO-DO from your preparer** file and questions in your
+organizer; Claude reads them when you check your folder. The two plugins are separate
+and share only the files described in
+[file-contract.md](skills/tax-intake-organizer/references/file-contract.md).
+
 
 ## What this plugin runs
 
@@ -161,6 +178,8 @@ Full policy: [Privacy](PRIVACY.md).
   and never copies amounts, names, SSNs, or account numbers out of a document.
 - Documents you upload stay in your own Google Drive, OneDrive, or local folder, under
   that service's own privacy terms. The plugin keeps no copy.
+- **Sharing with a preparer happens only when you ask.** Claude shows you the summary
+  file before saving it and asks before sharing a folder. It never emails documents.
 - It is not intended for people under 18.
 - It collects information for your preparer; it does not calculate tax or give tax
   advice.

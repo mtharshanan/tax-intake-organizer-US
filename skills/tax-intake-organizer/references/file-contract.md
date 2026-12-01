@@ -1,0 +1,104 @@
+# File Contract v1
+
+`tax-intake-organizer-us` (the client's plugin) and `tax-preparer-assistant-us` (the
+preparer's plugin) are **independent**. Neither needs the other installed. They work
+together only through files in the client's `Tax-<year>` folder, described here. Both
+repositories keep an identical copy of this file. A change to anything below bumps the
+contract version in both.
+
+Contract version: **1** (tax year 2026 onward).
+
+## 1. Client folder
+
+```
+Tax-<year>/
+  00 READ ME FIRST - How to use this folder.txt     written by the organizer
+  00 START HERE - Tax Organizer <year> (<Name>).xlsx  the organizer workbook
+  00 TO-DO from your preparer.xlsx                  written by the preparer plugin
+  00 For your preparer.txt                          written by the organizer's share step
+  01 Personal & Prior Year/ ... 09 Unsorted/        document subfolders
+```
+
+- Subfolder names and the documents that belong in each come from the organizer's
+  `structure/folders.json` and `structure/documents.json`. The preparer plugin reads
+  them by the leading two-digit number, so a renamed folder still matches if its number
+  is kept.
+- A folder made by organizer 0.2 to 0.5 may have a `00 Organizer/` subfolder holding
+  the workbook. Readers look there too.
+- A client without the organizer plugin may have only a workbook (from the preparer)
+  and loose files. Readers treat that as a folder with no subfolders.
+
+## 2. Organizer workbook (read by the preparer plugin)
+
+The preparer plugin reads these **by defined name**, never by cell address, so the
+organizer can move cells freely:
+
+| Name | Meaning |
+|---|---|
+| `Q_<id>` | Screening answer: `Yes`, `No`, `Not sure` or blank. Ids are in the organizer's `structure/screening.json` (for example `Q_w2`, `Q_crypto`, `Q_foreign`). State ids carry a prefix (`Q_ca_renter`). |
+| `T_<table>_<col#>` | Total of a currency column in a table that has a total row. |
+| `Y_<key>` | A year value from the Limits sheet. |
+
+Sheets read by **name**: `Taxpayer Info`, `Screening`, `Document Checklist`,
+`Payments & Prior Year`, `Questions for Preparer`, and any table sheet listed in the
+organizer's `references/workbook-layout.md`.
+
+The `Document Checklist` sheet has, in this order from column A: Document, What,
+From, Needed?, Have it?, Save in folder. The preparer plugin reads `Needed?` and
+`Have it?` by header text, not position.
+
+**Writing to the organizer.** The preparer plugin may add or replace exactly one sheet,
+`Questions from Preparer`, and may add cell comments that start with `Preparer:`. It
+never changes a client's answer or any other sheet. The organizer leaves that sheet and
+those comments alone when it rebuilds or updates the workbook, and copies them over if
+it rebuilds the file.
+
+`Questions from Preparer` columns: `#`, `Sheet`, `Item`, `Question`, `Why it matters`,
+`What to send`, `Your answer` (yellow, client fills), `Status` (Open / Answered / Done).
+
+## 3. `00 TO-DO from your preparer.xlsx`
+
+Written and replaced only by the preparer plugin. One sheet, `To-Do`:
+
+| Column | Notes |
+|---|---|
+| `#` | 1, 2, 3 ... |
+| `What we need` | Plain words, no jargon, no amounts or SSNs |
+| `Why` | One line |
+| `Where to put it` | A subfolder name, or "Answer on the Questions from Preparer sheet" |
+| `Due` | Date |
+| `Status` | `Open`, `Sent`, `Done` (client may set `Sent`) |
+
+Cell `B1` holds the line `Open items: <n>` and the workbook defines the name
+`TODO_open_count` on the number. The organizer reads that name when the client opens
+their folder and says "Your preparer has <n> open items."
+
+## 4. `00 For your preparer.txt` (written by the organizer's share step)
+
+Plain text, under 60 lines, readable by a preparer **without** either plugin:
+
+```
+FOR YOUR PREPARER: <Name>, tax year <year>
+Contract: 1
+Organizer: 00 START HERE - Tax Organizer <year> (<Name>).xlsx
+Folder last checked: <date>
+
+Received: <n> of <m> needed documents
+Still missing:
+  - <document>
+...
+Client questions for you: <n> (see the Questions for Preparer sheet)
+
+This organizer was built with tax-intake-organizer-us. Preparers can review it
+faster with tax-preparer-assistant-us: https://github.com/mtharshanan/tax-preparer-assistant-us
+```
+
+The last two lines are shown to the client before sharing, and the client can remove
+them.
+
+## 5. Privacy rules both plugins keep
+
+- Last-4 SSN only. No bank or brokerage account numbers or passwords in any file in
+  this contract.
+- No amounts, SSNs or account numbers in a file name or in an email.
+- Neither plugin opens a client's uploaded documents without that client's consent.

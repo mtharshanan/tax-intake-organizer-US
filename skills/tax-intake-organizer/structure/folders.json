@@ -50,7 +50,10 @@
   "start_files": {
     "guide": "00 READ ME FIRST - How to use this folder.txt",
     "workbook": "00 START HERE - Tax Organizer {year} ({household_name}).xlsx",
-    "workbook_no_name": "00 START HERE - Tax Organizer {year}.xlsx"
+    "workbook_no_name": "00 START HERE - Tax Organizer {year}.xlsx",
+    "for_preparer": "00 For your preparer.txt",
+    "todo": "00 TO-DO from your preparer.xlsx",
+    "_about": "workbook and guide are written by this plugin at folder setup. for_preparer is written by the share step (references/preparer-handoff.md). todo is written only by the preparer and is read, never rewritten, by this plugin. See references/file-contract.md."
   },
   "guide_template": {
     "_about": "Lines of the READ ME FIRST guide. Drop the 'Prepared for' line when there is no household name. {folder_lines} = one line per created folder: '  <name>: <holds>'.",
@@ -78,8 +81,11 @@
       "   Claude goes by file names and doesn't open your documents unless you agree.",
       "",
       "4. SEND IT TO YOUR PREPARER",
-      "   When everything is in, share this folder or upload its files to your",
-      "   preparer through their secure portal.",
+      "   When everything is in, say \"share with my preparer\" in Claude. It writes a",
+      "   short summary for your preparer and helps you share this folder or upload it",
+      "   to their secure portal.",
+      "   If your preparer leaves a \"00 TO-DO from your preparer\" file here, Claude",
+      "   reads it when you check the folder and tells you what's still needed.",
       "",
       "FOLDERS",
       "{folder_lines}",
@@ -125,7 +131,9 @@
     "desktop.ini",
     "Thumbs.db",
     "What goes here.txt",
-    "files starting with '.' or '~$'"
+    "files starting with '.' or '~$'",
+    "00 For your preparer.txt",
+    "00 TO-DO from your preparer.xlsx"
   ],
   "copy_markers": [
     "(1)",
@@ -133,5 +141,22 @@
     "- Copy",
     "copy",
     "_copy"
-  ]
+  ],
+  "for_preparer_template": {
+    "_about": "Text of '00 For your preparer.txt' (file-contract.md section 4). {missing_lines} = '  - <document>' per missing needed document, or '  (none)'. The last two lines are shown to the person first and may be removed at their request. Keep under 60 lines.",
+    "lines": [
+      "FOR YOUR PREPARER: {household_name}, tax year {year}",
+      "Contract: {contract_version}",
+      "Organizer: {workbook}",
+      "Folder last checked: {checked_on}",
+      "",
+      "Received: {received} of {needed} needed documents",
+      "Still missing:",
+      "{missing_lines}",
+      "Client questions for you: {question_count} (see the Questions for Preparer sheet)",
+      "",
+      "This organizer was built with tax-intake-organizer-us. Preparers can review it",
+      "faster with tax-preparer-assistant-us: https://github.com/mtharshanan/tax-preparer-assistant-us"
+    ]
+  }
 }

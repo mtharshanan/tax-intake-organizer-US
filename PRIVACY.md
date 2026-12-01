@@ -1,7 +1,7 @@
 # Privacy Policy
 
 **Tax Intake Organizer (US)** Claude plugin
-Last updated: November 30, 2026
+Last updated: December 1, 2026
 
 ## Summary
 
@@ -48,6 +48,15 @@ To check your Tax folder, Claude matches documents by **file and folder names** 
 does not open or read your documents unless you agree first, and then reports only which
 form a file looks like. It never copies amounts, names, SSNs, or account numbers out of a
 document.
+
+## Sharing with your preparer
+
+Only when you ask. Claude writes a short summary file (document names and counts, no
+amounts or identifiers) that you see first, and, with your go-ahead, shares your Tax
+folder with the email address you give, using your own Google Drive connector, or gives
+you steps to share it yourself. It does not email documents. If your preparer leaves a
+To-Do file or questions in your folder or organizer, Claude reads them to help you, and
+keeps the preparer's questions when it rebuilds your organizer.
 
 ## Children
 

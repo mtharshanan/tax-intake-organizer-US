@@ -1,0 +1,64 @@
+# Sharing with a preparer, and the preparer's To-Do list
+
+Optional. Works with any preparer. A preparer who uses the
+`tax-preparer-assistant-us` plugin gets a few extras (a To-Do file and questions in the
+organizer), but nothing here needs it. The files involved are defined in
+`references/file-contract.md`; follow it exactly.
+
+## "Share with my preparer"
+
+1. **Run a fresh folder check first** (`document-folder.md` Step D) so the summary is
+   current. If there's no Tax folder yet, offer to make one (Step 5 in SKILL.md), or skip
+   to step 4 and share just the organizer.
+2. **Ask who and how**, in one message: the preparer's name and email, and how they
+   want the files (shared folder, their secure portal, or a zip file).
+3. **Write `00 For your preparer.txt`** in the `Tax-<year>` root using the template in
+   `structure/folders.json` (`for_preparer_template`). Fill in the household name, year,
+   contract version, organizer file name, today's date, received and needed counts, the
+   missing documents, and how many questions are on Questions for Preparer.
+   - Show the person the whole text before saving, including the last two lines that
+     mention the preparer plugin. They may remove those lines; respect that.
+   - No amounts, SSNs or account numbers. Document names only.
+   - Replace the file if it exists (it's a summary, not the person's own work).
+4. **Share**, depending on the answer to step 2:
+   - **Google Drive, shared folder**: with the person's go-ahead, share the `Tax-<year>`
+     folder with the preparer's email as **editor**, so they can leave a To-Do list. If
+     the person prefers, use **commenter**: the preparer can still read everything but
+     will send their To-Do list by email instead. If the share fails, give the person the
+     two-click steps to share it themselves.
+   - **OneDrive, shared folder**: give the steps (right-click `Tax-<year>` > Share >
+     enter the preparer's email > "Can edit" > Send). Don't change permissions through a
+     connector unless the connector has a share tool and the person says yes.
+   - **Portal or zip**: tell them which files to upload (the whole `Tax-<year>` folder).
+     For a zip on a computer: right-click the folder > Compress (Mac) or Send to >
+     Compressed folder (Windows). Remind them not to email a zip of tax documents
+     unless the preparer says email is their secure channel.
+5. **Offer a short note to the preparer** (shown, never sent automatically): who they
+   are, the folder link or "uploaded to your portal", and "see 00 For your preparer.txt
+   at the top of the folder". No document details in the email.
+6. Remember the preparer's name and email for this conversation only; don't write them
+   anywhere except the For your preparer file and the note.
+
+## Preparer's To-Do and questions
+
+When the person opens or checks their Tax folder ("check my tax folder", "what's
+left?"), look for these in the `Tax-<year>` root and the organizer:
+
+- **`00 TO-DO from your preparer.xlsx`**: read the defined name `TODO_open_count` (or
+  count rows whose Status is `Open`). If it's above zero, lead the report with: "Your
+  preparer has <n> open items," then list each open row's What we need, Where to put it
+  and Due, earliest due first. Don't edit this file, except: when the person says they've
+  sent or added something, offer to set that row's Status to `Sent`.
+- **`Questions from Preparer` sheet** in the organizer: list unanswered rows (Your answer
+  blank, Status Open) and help the person answer them in the yellow Your answer cells.
+  Never change the preparer's columns.
+- After a folder check, if a To-Do row asks for a document that is now Received, say so
+  ("Your 1099-DIV is in the folder now; your preparer will mark it done"). Don't mark it
+  Done yourself.
+
+## Rebuilding the organizer
+
+The preparer's `Questions from Preparer` sheet and any cell comments starting
+`Preparer:` belong to the preparer. When the organizer is rebuilt or updated, copy that
+sheet and those comments into the new workbook unchanged. If a commented cell no longer
+exists, put the comment text on the Questions from Preparer sheet as a new row and say so.

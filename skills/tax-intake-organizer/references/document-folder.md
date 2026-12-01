@@ -158,7 +158,8 @@ Tell the person, briefly:
 - OneDrive: read each folder's listing.
 
 Skip: files in `ignore_files` (`folders.json`), names starting with `.` or `~$`, the
-START HERE workbook and the READ ME FIRST guide in the root, and anything inside an old
+START HERE workbook, the READ ME FIRST guide, `00 For your preparer.txt` and
+`00 TO-DO from your preparer.xlsx` in the root, and anything inside an old
 `00 Organizer` subfolder.
 
 **2. Recognise each file by its name.** Make a compact form of a text: lower-case it and
@@ -195,7 +196,8 @@ and upload it back as a new version of the same file.
 
 ## Step E: Report
 
-Lead with the count ("19 of 26 documents are in; 7 are missing"), then:
+If the root has a `00 TO-DO from your preparer.xlsx` with open items, start with
+those (`preparer-handoff.md`). Then lead with the count ("19 of 26 documents are in; 7 are missing"), then:
 
 - **Missing**: each document and which subfolder it goes in.
 - **In the wrong folder**: offer to move them (local: move the file; Drive/OneDrive: ask

@@ -178,7 +178,9 @@ extension, then:
 - **Received / Missing**: a needed document is Received if at least one file counts for
   it (including through a combined keyword); otherwise Missing.
 - **In the wrong folder**: a recognised file whose top-level subfolder (matched to a
-  `folders.json` name, ignoring case) isn't the document's `folder`. Files sitting in
+  `folders.json` name, ignoring case) isn't the document's `folder`. A file counted
+  through a `combined_forms` keyword is in the right place if it sits in the folder of
+  any document it counts for (a consolidated 1099 is fine in Income or Investments). Files sitting in
   the root count as "top of Tax folder". Say where it should move.
 - **Possible duplicates**: files with the same extension, the same compact name after
   removing copy markers at the end of the name (` (1)`, ` - Copy`, ` copy 2`, `_copy`),

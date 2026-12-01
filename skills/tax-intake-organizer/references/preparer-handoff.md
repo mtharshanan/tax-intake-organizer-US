@@ -19,6 +19,8 @@ organizer), but nothing here needs it. The files involved are defined in
    - Show the person the whole text before saving, including the last two lines that
      mention the preparer plugin. They may remove those lines; respect that.
    - No amounts, SSNs or account numbers. Document names only.
+   - With more than 30 missing documents, list them by subfolder on one line each
+     (`  05 Home & Property: Form 1098, Property tax bills`) to stay under 60 lines.
    - Replace the file if it exists (it's a summary, not the person's own work).
 4. **Share**, depending on the answer to step 2:
    - **Google Drive, shared folder**: with the person's go-ahead, share the `Tax-<year>`

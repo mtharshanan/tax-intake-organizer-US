@@ -43,9 +43,12 @@ Sheets read by **name**: `Taxpayer Info`, `Screening`, `Document Checklist`,
 `Payments & Prior Year`, `Questions for Preparer`, and any table sheet listed in the
 organizer's `references/workbook-layout.md`.
 
-The `Document Checklist` sheet has, in this order from column A: Document, What,
-From, Needed?, Have it?, Save in folder. The preparer plugin reads `Needed?` and
-`Have it?` by header text, not position.
+The `Document Checklist` sheet has a header row (row 4 in organizer 0.9) with, in
+order: Document, What it covers, Who sends it, Needed?, Have it?, Notes, Save in folder.
+Readers find the header row and each column by header text, not position. `Needed?` is
+a formula: read the saved value (`Needed`, `Not needed`, `Answer screening`); if it is
+empty, recalculate first. `Save in folder` gives each document's subfolder, including
+state documents.
 
 **Writing to the organizer.** The preparer plugin may add or replace exactly one sheet,
 `Questions from Preparer`, and may add cell comments that start with `Preparer:`. It

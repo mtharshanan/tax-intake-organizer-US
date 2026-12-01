@@ -122,6 +122,18 @@ uploaded document unless the person explicitly agrees after you ask, and then re
 only the form type. Never copy numbers, names, SSNs or account numbers out of a
 document. Don't delete, share, or change permissions on any file; ask before moving one.
 
+## Step 6 — Share with a preparer (optional)
+
+When the person says "share with my preparer" (or asks how to send everything), follow
+`references/preparer-handoff.md`: refresh the folder check, write
+`00 For your preparer.txt` (show it first), and help them share the folder or upload it.
+Any preparer can use it; no plugin is needed on their side.
+
+If the folder has a `00 TO-DO from your preparer.xlsx` or the organizer has a
+`Questions from Preparer` sheet, the person's preparer left them a list. Read it when
+they check their folder and lead with the open items. Keep that sheet and any
+`Preparer:` comments when rebuilding the organizer.
+
 ## Updating for a new tax year
 
 See `references/annual-update.md`. In short: copy the latest
@@ -139,3 +151,7 @@ touches the year file.
 - `references/state-modules.md` — how to add a state.
 - `references/document-folder.md` — Tax folder setup, storage targets, privacy rules,
   and the document crosscheck.
+- `references/preparer-handoff.md` — sharing with a preparer, the For your preparer
+  summary, and reading the preparer's To-Do list and questions.
+- `references/file-contract.md` — the files shared with the optional
+  tax-preparer-assistant-us plugin (identical copy in both repositories).

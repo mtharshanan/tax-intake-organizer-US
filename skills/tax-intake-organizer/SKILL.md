@@ -196,4 +196,4 @@ touches the year file.
 - `references/preparer-handoff.md` — sharing with a preparer, the For your preparer
   summary, and reading the preparer's To-Do list and questions.
 - `references/file-contract.md` — the files shared with the optional
-  tax-preparer-assistant-us plugin (identical copy in both repositories).
+  tax-preparer-assistant plugin (identical copy in both repositories).

@@ -1,7 +1,7 @@
 # Sharing with a preparer, and the preparer's To-Do list
 
 Optional. Works with any preparer. A preparer who uses the
-`tax-preparer-assistant-us` plugin gets a few extras (a To-Do file and questions in the
+`tax-preparer-assistant` plugin gets a few extras (a To-Do file and questions in the
 organizer), but nothing here needs it. The files involved are defined in
 `references/file-contract.md`; follow it exactly.
 

@@ -145,7 +145,7 @@ use a local folder (a Drive- or OneDrive-synced folder on your computer works to
 Claude refreshes the folder check, writes **00 For your preparer.txt** (shown to you
 first), and helps you share the folder or upload it to your preparer's portal. Any
 preparer can use it. Preparers who use the companion
-[tax-preparer-assistant-us](https://github.com/mtharshanan/tax-preparer-assistant-us)
+[tax-preparer-assistant](https://github.com/mtharshanan/tax-preparer-assistant)
 plugin can leave a **00 TO-DO from your preparer** file and questions in your
 organizer; Claude reads them when you check your folder. The two plugins are separate
 and share only the files described in

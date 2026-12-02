@@ -1,6 +1,6 @@
 # File Contract v1
 
-`tax-intake-organizer-us` (the client's plugin) and `tax-preparer-assistant-us` (the
+`tax-intake-organizer-us` (the client's plugin) and `tax-preparer-assistant` (the
 preparer's plugin) are **independent**. Neither needs the other installed. They work
 together only through files in the client's `Tax-<year>` folder, described here. Both
 repositories keep an identical copy of this file. A change to anything below bumps the

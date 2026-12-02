@@ -10,8 +10,9 @@ organizer), but nothing here needs it. The files involved are defined in
 1. **Run a fresh folder check first** (`document-folder.md` Step D) so the summary is
    current. If there's no Tax folder yet, offer to make one (Step 5 in SKILL.md), or skip
    to step 4 and share just the organizer.
-2. **Ask who and how**, in one message: the preparer's name and email, and how they
-   want the files (shared folder, their secure portal, or a zip file).
+2. **Ask who and how**, in one message: the preparer's name and email (skip what the
+   profile or the Start Here sheet already has; just confirm it), and how they want the
+   files (shared folder, their secure portal, or a zip file).
 3. **Write `00 For your preparer.txt`** in the `Tax-<year>` root using the template in
    `structure/folders.json` (`for_preparer_template`). Fill in the household name, year,
    contract version, organizer file name, today's date, received and needed counts, the

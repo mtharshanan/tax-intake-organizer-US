@@ -237,4 +237,11 @@ those (`preparer-handoff.md`). Then lead with the count ("19 of 26 documents are
 - **Not recognised**: ask them to rename the file or tell you what it is. Offer the
   opt-in content check described above.
 
+**Always end with the next step.** If needed documents are still missing, end with one
+line: "When the rest are in, say *share with my preparer*" (with the preparer's name if
+the profile or Start Here has one). If nothing needed is missing, lead the whole report
+with it instead: "Everything on your checklist is in. Say *share with my preparer* and
+I'll write them a summary and help you send it." Skip this line if they already shared
+in this conversation.
+
 The person can re-run the check any time ("check my tax folder again").

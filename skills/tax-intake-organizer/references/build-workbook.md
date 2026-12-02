@@ -110,8 +110,14 @@ conversion to Google Sheets and exporting it back):
 - A `location` link on a cell with no value, or without `display`, can show Google's
   `#gid=...` address instead of a name. Always set the value first and set `display`.
 
-If a click test in Google Sheets still fails, tell the person that the sheet tabs along
-the bottom of the window always work, in both apps.
+**Google Sheets needs a converted file.** Mahendra click-tested this on 2026-12-02: the
+`location` links jump to their tabs in desktop Excel and in a file converted to a Google
+Sheet, but **not** in an `.xlsx` opened directly in Google Sheets (Drive's Office
+editing mode), where no internal link style jumps. So when the person uses Google
+Sheets, tell them: "To make the sheet links work in Google Sheets, open the file and
+choose File > Save as Google Sheets, then use the new copy." The sheet tabs along the
+bottom of the window always work, in every app. Keep the `.xlsx` as the file Claude
+builds and updates.
 
 This applies to the Screening "Fill in sheet" column and the Start Here "Sheets in this
 workbook" list.
@@ -317,9 +323,9 @@ Save as `<household_name> <year> Tax Organizer.xlsx` (or `Blank Tax Organizer
   the `location` form of "Internal links" (section 3): the cell value is the tab name,
   `cell.hyperlink.location` is `'<tab>'!A1` with the quoting rule applied and no `#`,
   `cell.hyperlink.target` is empty, and `display` is the tab name. Then tell the person:
-  "Open the workbook in Google Sheets (or Excel) and click two sheet names on Start
-  Here, for example Screening and Document Checklist. Each should jump to that tab. If
-  not, tell me; the tabs at the bottom always work."
+  "Open the workbook in Excel, or in Google Sheets after File > Save as Google Sheets,
+  and click two sheet names on Start Here, for example Screening and Document Checklist.
+  Each should jump to that tab. If not, tell me; the tabs at the bottom always work."
 - Start Here shows names, not `#gid=` addresses, for every sheet link, and its "not
   included" lines are exactly the sheets Screening column E marks `(<tab>: not
   included)`.

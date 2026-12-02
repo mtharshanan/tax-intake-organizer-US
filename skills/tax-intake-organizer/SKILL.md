@@ -81,7 +81,9 @@ Two rules that have caused real bugs:
 - **Sheet links:** set the cell value to the tab name first, then
   `cell.hyperlink = Hyperlink(ref=cell.coordinate, location="'<tab>'!A1", display=<tab>)`,
   with the name always in single quotes (apostrophes doubled) and no `#`. This jumps to
-  the tab in both Excel and Google Sheets. Never the plain string `"#'<tab>'!A1"` (Google
+  the tab in Excel and in a converted Google Sheet (an `.xlsx` opened directly in Google
+  Sheets doesn't follow any tab link; tell Sheets users to use File > Save as Google
+  Sheets). Never the plain string `"#'<tab>'!A1"` (Google
   Sheets shows the name but the click goes nowhere) or a `HYPERLINK()` formula.
 - **File links** on Files Received are web addresses: the plain string
   `cell.hyperlink = "<URL>"` is right there.
@@ -115,6 +117,8 @@ Tell the person:
 
 - Which sheets to fill in and that yellow cells are theirs to fill.
 - That values marked `verify` on the Limits sheet are best guesses to confirm.
+- If they use Google Sheets: the sheet links work after File > Save as Google Sheets;
+  the tabs at the bottom always work.
 - That the organizer is not tax advice; their preparer makes the calls.
 
 Then offer the folder setup in one line (Step 5).

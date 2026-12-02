@@ -116,7 +116,10 @@ alone; never overwrite.
    `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`). Keep it as
    Excel by default (`disableConversionToGoogleType: true`). If the person prefers a
    Google Sheet, upload with conversion on and tell them that conditional colors and
-   some data validation may look different.
+   some data validation may look different. Either way, tell them the Start Here and
+   Screening sheet links jump to tabs only in Excel or in a converted Google Sheet, not in
+   the `.xlsx` opened directly in Google Sheets (`build-workbook.md`, "Internal links").
+   The Files Received links (web addresses) work in both.
 5. Upload the guide into the `Tax-<year>` folder as `start_files.guide` with the
    guide text as content (`text/plain`,
    `disableConversionToGoogleType: true`, so it stays a .txt file).

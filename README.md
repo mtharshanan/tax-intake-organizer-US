@@ -111,8 +111,8 @@ so a new year is a data update, not a code change. See
 > a mortgage, and I sold some stock."
 
 Claude asks a short set of questions and builds the workbook with its built-in
-spreadsheet skill. Nothing to install. Sheet links jump to the right tab in both Excel
-and Google Sheets.
+spreadsheet skill. Nothing to install. Sheet links jump to the right tab in Excel, and in
+Google Sheets once the file is saved as a Google Sheet (File > Save as Google Sheets).
 
 ### Rebuild after a change
 

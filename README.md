@@ -35,7 +35,7 @@ Ask Claude for a tax organizer and it will:
    Business, Home & Property, Deductions & Health, Education & Childcare, Gifts, ...),
    save your organizer there, and **crosscheck** the documents you add: what's received,
    what's missing, what's in the wrong folder, and what looks like a duplicate
-6. Optionally, **share with your preparer**: write a one-page summary for them (what's
+6. When you're done, say **"share with my preparer"**: write a one-page summary for them (what's
    in, what's missing, your questions) and help you share the folder or upload it to
    their portal. If your preparer leaves a To-Do list in the folder, Claude reads it
    and tells you what's still needed

@@ -2,6 +2,7 @@
   "_comment": "Fictional example household. Never reuse these answers for a real person.",
   "household_name": "Alex & Jordan Sample",
   "preparer": "",
+  "preparer_email": "",
   "state": "CA",
   "answers": {
     "life_events": "No",

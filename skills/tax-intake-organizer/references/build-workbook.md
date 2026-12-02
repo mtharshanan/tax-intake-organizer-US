@@ -281,7 +281,7 @@ for this year": the federal `notes` and each state's `notes` (placeholders fille
   3. Gather the documents marked Needed on the Document Checklist, and mark them as you get them.
      (indented) Using a Tax folder? Save each document in the numbered folder shown in the checklist's last column, then ask Claude to "check my tax folder" to see what's received and what's still missing.
   4. Write anything you're unsure about on Questions for Preparer.
-  5. Send this file and your documents (or the whole Tax folder) to your preparer through their secure portal.
+  5. When you're done, say "share with my preparer" in Claude. Claude writes a one-page summary for your preparer and helps you share the Tax folder or upload it to their secure portal.
 - "Privacy": Don't type full Social Security numbers, bank account numbers, or passwords
   into this file. Give those to your preparer through a secure channel.
 - "Color key": three rows, a swatch in A and the meaning in B (yellow input, green

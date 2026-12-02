@@ -1,6 +1,6 @@
 ---
 name: tax-intake-organizer
-description: Build a personalized tax organizer (intake workbook) in Excel that collects everything a tax preparer needs from a taxpayer: filing status, dependents, W-2s, 1099s, self-employment, LLCs and partnerships, rentals, home and mortgage, charity, investments, retirement and HSA, education, childcare, estimated payments, prior-year info, plus a document checklist. Can also set up a Tax-<year> folder in Google Drive, OneDrive, or a local folder, save the organizer there, and crosscheck the documents the person uploads against the checklist (received, missing, misplaced, duplicates). Use whenever someone wants a "tax organizer," "tax intake form," "tax checklist," "what do I need for my tax preparer/CPA," or a spreadsheet to gather tax documents for federal and state returns.
+description: Build a personalized tax organizer (intake workbook) in Excel that collects everything a tax preparer needs from a taxpayer: filing status, dependents, W-2s, 1099s, self-employment, LLCs and partnerships, rentals, home and mortgage, charity, investments, retirement and HSA, education, childcare, estimated payments, prior-year info, plus a document checklist. Can also set up a Tax-<year> folder in Google Drive, OneDrive, or a local folder, save the organizer there, and crosscheck the documents the person uploads against the checklist (received, missing, misplaced, duplicates), and share everything with a tax preparer with a one-page summary. Use whenever someone wants a "tax organizer," "tax intake form," "tax checklist," "what do I need for my tax preparer/CPA," a spreadsheet to gather tax documents for federal and state returns, or says "share with my preparer."
 ---
 
 # Tax Intake Organizer
@@ -46,6 +46,10 @@ Ask these together in one message, not one at a time:
    - How many LLCs, partnerships, or S/C corporations do they own all or part of, and is
      any rental property held in one? (one row each on Business Entities)
    - Rough numbers of W-2s, dependents and brokerage accounts (blank rows).
+5. **Your preparer** (optional): "Do you work with a tax preparer or CPA? Their name and
+   email help me tailor the handoff at the end." A name goes on the Start Here sheet; the
+   email is kept in the profile only, for the share step. "No preparer" or "not yet" is
+   fine; skip it.
 
 If they just want a blank organizer to hand to clients, skip the interview and build
 with every sheet included and no answers.
@@ -57,7 +61,7 @@ Never carry another person's answers, names, or numbers into a new organizer. Th
 
 Write a profile JSON (same shape as `examples/sample-profile.json`):
 
-- `household_name`, optional `preparer`
+- `household_name`, optional `preparer` (name) and `preparer_email`
 - `state`: two-letter code of the home state on Dec 31 (its module's screening ids go in
   `answers` too)
 - `other_states`: list of other states they lived in or earned income from this year
@@ -120,6 +124,9 @@ Tell the person:
 - If they use Google Sheets: the sheet links work after File > Save as Google Sheets;
   the tabs at the bottom always work.
 - That the organizer is not tax advice; their preparer makes the calls.
+- How it ends: "When your documents are in, say **share with my preparer**" (use the
+  preparer's name if known: "share with Pat"). I'll write a one-page summary for them
+  and help you send everything.
 
 Then offer the folder setup in one line (Step 5).
 

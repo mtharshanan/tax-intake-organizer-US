@@ -143,7 +143,7 @@
     "_copy"
   ],
   "for_preparer_template": {
-    "_about": "Text of '00 For your preparer.txt' (file-contract.md section 4). {missing_lines} = '  - <document>' per missing needed document, or '  (none)'. The last two lines are shown to the person first and may be removed at their request. Keep under 60 lines.",
+    "_about": "Text of '00 For your preparer.txt' (file-contract.md section 4). {missing_lines} = '  - <document>' per missing needed document, or '  (none)'. Keep under 60 lines. Never add plugin names, links or other promotion.",
     "lines": [
       "FOR YOUR PREPARER: {household_name}, tax year {year}",
       "Contract: {contract_version}",
@@ -153,10 +153,7 @@
       "Received: {received} of {needed} needed documents",
       "Still missing:",
       "{missing_lines}",
-      "Client questions for you: {question_count} (see the Questions for Preparer sheet)",
-      "",
-      "This organizer was built with tax-intake-organizer-us. Preparers can review it",
-      "faster with tax-preparer-assistant-us: https://github.com/mtharshanan/tax-preparer-assistant-us"
+      "Client questions for you: {question_count} (see the Questions for Preparer sheet)"
     ]
   }
 }

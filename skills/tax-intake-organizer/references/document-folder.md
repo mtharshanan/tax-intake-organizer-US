@@ -116,7 +116,10 @@ alone; never overwrite.
    `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`). Keep it as
    Excel by default (`disableConversionToGoogleType: true`). If the person prefers a
    Google Sheet, upload with conversion on and tell them that conditional colors and
-   some data validation may look different.
+   some data validation may look different. Either way, tell them the Start Here and
+   Screening sheet links jump to tabs only in Excel or in a converted Google Sheet, not in
+   the `.xlsx` opened directly in Google Sheets (`build-workbook.md`, "Internal links").
+   The Files Received links (web addresses) work in both.
 5. Upload the guide into the `Tax-<year>` folder as `start_files.guide` with the
    guide text as content (`text/plain`,
    `disableConversionToGoogleType: true`, so it stays a .txt file).
@@ -150,12 +153,14 @@ Tell the person, briefly:
 
 ## Step D: Crosscheck
 
-**1. List the files** (names, folders and sizes only; never download or read content):
+**1. List the files** (names, folders, sizes, created dates and web links only; never
+download or read content):
 
 - Local folder: list every file under `Tax-<year>`, as paths relative to it.
 - Google Drive: list each subfolder (search `parentId = '<subfolder id>'`, content
-  snippets excluded) and the root.
-- OneDrive: read each folder's listing.
+  snippets excluded) and the root. Keep each file's id (link:
+  `https://drive.google.com/file/d/<id>/view`) and created time.
+- OneDrive: read each folder's listing. Keep each item's web URL and created time.
 
 Skip: files in `ignore_files` (`folders.json`), names starting with `.` or `~$`, the
 START HERE workbook, the READ ME FIRST guide, `00 For your preparer.txt` and
@@ -192,9 +197,29 @@ extension, then:
 
 **4. Update the organizer (ask first if they've been editing it).** On the Document
 Checklist, for each Received document set Have it? to `Yes` when it is blank, `No` or
-`Requested` (never change any other value), and if Notes is blank write
-`Found <n> file(s) in Tax folder`. For a cloud folder, download the workbook, update it,
-and upload it back as a new version of the same file.
+`Requested` (never change any other value, so a Have it? the person set by hand stays),
+and if Notes is blank write `Found <n> file(s) in Tax folder`. Never overwrite the
+person's own Notes.
+
+Then refresh the **Files Received** sheet (`build-workbook.md` section 5), matching
+existing rows by link (Drive file id, OneDrive item URL, or local path), not by row:
+
+- A file already listed: update Checklist document, File name, Folder and the link if
+  the file was renamed or moved; keep the person's Notes.
+- A new file: add a row (keep rows grouped in Document Checklist order, then `Not on
+  checklist` last).
+- A listed file that is no longer in the folder: don't delete the row; append
+  `[Claude: not in folder as of <date>]` to Notes and remove the link.
+- A file in a different folder from the checklist's suggestion: append
+  `[Claude: checklist suggests <folder>]` (once).
+
+Report how many files were added and how many disappeared, by name. The first time the
+sheet gets links, tell the person: "The links in Files Received open each file for
+anyone who already has access to your Tax folder. Your preparer can use them once you
+share the folder with them; nobody else can."
+
+For a cloud folder, download the workbook, update it, and upload it back as a new
+version of the same file.
 
 ## Step E: Report
 

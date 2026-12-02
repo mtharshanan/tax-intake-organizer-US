@@ -45,6 +45,8 @@ organizer's `references/workbook-layout.md`.
 
 The `Document Checklist` sheet has a header row (row 4 in organizer 0.9) with, in
 order: Document, What it covers, Who sends it, Needed?, Have it?, Notes, Save in folder.
+Organizer 0.10 adds an eighth column, `Files` (a formula: how many files the folder check
+found for that document). Readers that look columns up by header text need no change.
 Readers find the header row and each column by header text, not position. `Needed?` is
 a formula: read the saved value (`Needed`, `Not needed`, `Answer screening`); if it is
 empty, recalculate first. `Save in folder` gives each document's subfolder, including
@@ -55,6 +57,12 @@ state documents.
 never changes a client's answer or any other sheet. The organizer leaves that sheet and
 those comments alone when it rebuilds or updates the workbook, and copies them over if
 it rebuilds the file.
+
+From organizer 0.10 there is also a `Files Received` sheet (header row 4): `Checklist
+document`, `File` (the file name, linked to the file's Drive or OneDrive web URL),
+`Folder`, `Date added`, `Notes`. Written only by the organizer's folder check; the
+preparer plugin may read it and never writes to it. This is an addition within contract
+version 1.
 
 `Questions from Preparer` columns: `#`, `Sheet`, `Item`, `Question`, `Why it matters`,
 `What to send`, `Your answer` (yellow, client fills), `Status` (Open / Answered / Done).

@@ -73,8 +73,30 @@ Write a profile JSON (same shape as `examples/sample-profile.json`):
 Then build the workbook by following `references/build-workbook.md` step by step:
 load and merge the data, fill placeholders, draw each included sheet, then the
 Screening, Document Checklist, Limits and Start Here sheets. Sheets whose screening
-questions are all "No" are left out. Don't install anything; the built-in `xlsx` skill
-has what's needed.
+questions are all "No" are left out; Start Here and the Screening sheet both list them
+as "not included". Don't install anything; the built-in `xlsx` skill has what's needed.
+
+Two rules that have caused real bugs:
+
+- **Sheet links:** set the cell value to the tab name first, then
+  `cell.hyperlink = Hyperlink(ref=cell.coordinate, location="'<tab>'!A1", display=<tab>)`,
+  with the name always in single quotes (apostrophes doubled) and no `#`. This jumps to
+  the tab in Excel and in a converted Google Sheet (an `.xlsx` opened directly in Google
+  Sheets doesn't follow any tab link; tell Sheets users to use File > Save as Google
+  Sheets). Never the plain string `"#'<tab>'!A1"` (Google
+  Sheets shows the name but the click goes nowhere) or a `HYPERLINK()` formula.
+- **File links** on Files Received are web addresses: the plain string
+  `cell.hyperlink = "<URL>"` is right there.
+- **Optional value fields:** in the year files, every value has `key`, `label` and
+  `value`, but `fmt`, `status` and `source` may be missing. No `fmt` = write the value
+  as is; no `status` or `source` = leave the cell blank. Never index them directly.
+
+**Rebuilding an organizer the person already filled in** (new plugin version, changed
+counts, an added state): follow `references/build-workbook.md` section 7. Match old
+answers and counts to questions by question text, never by row position; carry typed
+cells only into sheets whose layout is unchanged, and tell the person which sheets
+changed and what was added; carry the checklist's "Have it?" and "Notes" by document
+name; and list any new questions for them to answer.
 
 **Privacy:** never put full SSNs, bank account numbers, or passwords in the workbook,
 even if the person offers them. The organizer asks for the last 4 digits only.
@@ -83,7 +105,11 @@ even if the person offers them. The organizer asks for the last 4 digits only.
 
 Recalculate with the `xlsx` skill and confirm `total_errors: 0`, then run the checks at
 the end of `references/build-workbook.md` (no leftover placeholders, Needed? matches the
-answers, column counts match).
+answers, column counts match, every sheet link is in the `location` form and the person
+is asked to click two of them in Google Sheets, Files Received lists every folder file
+once with a working link and the checklist's Files counts match, the Limits sheet built even where `fmt`, `status` or `source` is missing, and
+after a rebuild the carried-over typed cells match the old workbook except for sheets
+reported as changed).
 
 ## Step 4 — Hand off
 
@@ -91,6 +117,8 @@ Tell the person:
 
 - Which sheets to fill in and that yellow cells are theirs to fill.
 - That values marked `verify` on the Limits sheet are best guesses to confirm.
+- If they use Google Sheets: the sheet links work after File > Save as Google Sheets;
+  the tabs at the bottom always work.
 - That the organizer is not tax advice; their preparer makes the calls.
 
 Then offer the folder setup in one line (Step 5).
@@ -115,11 +143,17 @@ If yes, follow `references/document-folder.md`. In short:
    needed documents (federal plus state) with the rules in
    `references/document-folder.md` Step D. Report Received / Missing, files in the wrong
    folder, duplicates, wrong-year files, and unrecognised files, and tick off the
-   checklist in the organizer.
+   checklist in the organizer. Then refresh the **Files Received** sheet: one row per
+   file with a link to it (Drive `https://drive.google.com/file/d/<id>/view`, the
+   OneDrive web URL, or a relative path for a local folder), its folder and created
+   date. Keep the person's notes and hand-set Have it? values, add new files, and mark
+   vanished files in Notes instead of deleting rows. Tell the person the links only open
+   for people who have access to the folder.
 
 **Privacy:** match by file and folder names only. Never open, download, or read an
 uploaded document unless the person explicitly agrees after you ask, and then report
-only the form type. Never copy numbers, names, SSNs or account numbers out of a
+only the form type. Files Received holds names, folder paths, links and created dates
+only, never anything read from a document. Never copy numbers, names, SSNs or account numbers out of a
 document. Don't delete, share, or change permissions on any file; ask before moving one.
 
 ## Step 6 — Share with a preparer (optional)
@@ -132,7 +166,7 @@ Any preparer can use it; no plugin is needed on their side.
 If the folder has a `00 TO-DO from your preparer.xlsx` or the organizer has a
 `Questions from Preparer` sheet, the person's preparer left them a list. Read it when
 they check their folder and lead with the open items. Keep that sheet and any
-`Preparer:` comments when rebuilding the organizer.
+`Preparer:` comments when rebuilding the organizer (`build-workbook.md` section 7).
 
 ## Updating for a new tax year
 
@@ -145,7 +179,8 @@ touches the year file.
 ## Reference files
 
 - `references/build-workbook.md` — how to build the workbook from the data files: merge
-  rules, styles, every block type, the fixed sheets, and the final checks.
+  rules, styles, internal links, every block type, the fixed sheets, the final checks,
+  and rebuilding a filled-in organizer.
 - `references/workbook-layout.md` — what each sheet collects and how the formulas link.
 - `references/annual-update.md` — the yearly update checklist.
 - `references/state-modules.md` — how to add a state.

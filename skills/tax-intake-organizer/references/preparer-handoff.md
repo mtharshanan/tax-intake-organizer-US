@@ -34,7 +34,10 @@ organizer), but nothing here needs it. The files involved are defined in
    - **Portal or zip**: tell them which files to upload (the whole `Tax-<year>` folder).
      For a zip on a computer: right-click the folder > Compress (Mac) or Send to >
      Compressed folder (Windows). Remind them not to email a zip of tax documents
-     unless the preparer says email is their secure channel.
+     unless the preparer says email is their secure channel. The Files Received links
+     won't open from a zip or portal upload; the preparer uses the files themselves.
+   - With a shared folder, the Files Received links open each file for the preparer.
+     They don't work for anyone the folder isn't shared with.
 5. **Offer a short note to the preparer** (shown, never sent automatically): who they
    are, the folder link or "uploaded to your portal", and "see 00 For your preparer.txt
    at the top of the folder". No document details in the email.

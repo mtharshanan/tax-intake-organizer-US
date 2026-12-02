@@ -78,9 +78,13 @@ as "not included". Don't install anything; the built-in `xlsx` skill has what's 
 
 Two rules that have caused real bugs:
 
-- **Sheet links:** set the cell value to the tab name and `cell.hyperlink =
-  "#'<tab>'!A1"` as a plain string. Never `Hyperlink(location=...)`: Google Sheets turns
-  those into `#gid=` addresses with no sheet names.
+- **Sheet links:** set the cell value to the tab name first, then
+  `cell.hyperlink = Hyperlink(ref=cell.coordinate, location="'<tab>'!A1", display=<tab>)`,
+  with the name always in single quotes (apostrophes doubled) and no `#`. This jumps to
+  the tab in both Excel and Google Sheets. Never the plain string `"#'<tab>'!A1"` (Google
+  Sheets shows the name but the click goes nowhere) or a `HYPERLINK()` formula.
+- **File links** on Files Received are web addresses: the plain string
+  `cell.hyperlink = "<URL>"` is right there.
 - **Optional value fields:** in the year files, every value has `key`, `label` and
   `value`, but `fmt`, `status` and `source` may be missing. No `fmt` = write the value
   as is; no `status` or `source` = leave the cell blank. Never index them directly.
@@ -99,8 +103,9 @@ even if the person offers them. The organizer asks for the last 4 digits only.
 
 Recalculate with the `xlsx` skill and confirm `total_errors: 0`, then run the checks at
 the end of `references/build-workbook.md` (no leftover placeholders, Needed? matches the
-answers, column counts match, every sheet link shows a sheet name rather than a `#gid=`
-address, the Limits sheet built even where `fmt`, `status` or `source` is missing, and
+answers, column counts match, every sheet link is in the `location` form and the person
+is asked to click two of them in Google Sheets, Files Received lists every folder file
+once with a working link and the checklist's Files counts match, the Limits sheet built even where `fmt`, `status` or `source` is missing, and
 after a rebuild the carried-over typed cells match the old workbook except for sheets
 reported as changed).
 
@@ -134,11 +139,17 @@ If yes, follow `references/document-folder.md`. In short:
    needed documents (federal plus state) with the rules in
    `references/document-folder.md` Step D. Report Received / Missing, files in the wrong
    folder, duplicates, wrong-year files, and unrecognised files, and tick off the
-   checklist in the organizer.
+   checklist in the organizer. Then refresh the **Files Received** sheet: one row per
+   file with a link to it (Drive `https://drive.google.com/file/d/<id>/view`, the
+   OneDrive web URL, or a relative path for a local folder), its folder and created
+   date. Keep the person's notes and hand-set Have it? values, add new files, and mark
+   vanished files in Notes instead of deleting rows. Tell the person the links only open
+   for people who have access to the folder.
 
 **Privacy:** match by file and folder names only. Never open, download, or read an
 uploaded document unless the person explicitly agrees after you ask, and then report
-only the form type. Never copy numbers, names, SSNs or account numbers out of a
+only the form type. Files Received holds names, folder paths, links and created dates
+only, never anything read from a document. Never copy numbers, names, SSNs or account numbers out of a
 document. Don't delete, share, or change permissions on any file; ask before moving one.
 
 ## Step 6 — Share with a preparer (optional)

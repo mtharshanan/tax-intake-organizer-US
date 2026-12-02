@@ -4,7 +4,8 @@
 |---|---|---|
 | Start Here | yes | Steps, privacy note, color key, progress counters, key dates, sheet links |
 | Screening | yes | Yes / No / Not sure questions. Each answer cell is named `Q_<id>` |
-| Document Checklist | yes | Documents with a Needed? formula driven by `Q_` names, a Have it? column, and the Tax-<year> subfolder to save each one in |
+| Document Checklist | yes | Documents with a Needed? formula driven by `Q_` names, a Have it? column, the Tax-<year> subfolder to save each one in, and a Files count from Files Received |
+| Files Received | yes | One row per file found in the Tax folder: checklist document, a link to the file, its folder, created date, and the person's notes. Filled by the folder check |
 | Taxpayer Info | yes | Names, DOB, last-4 SSN, filing status, address, state of residence, refund preference |
 | Dependents | if `dependents` / `college_student` | Dependents table, plus college students and adult children (school, enrollment, own income) |
 | W-2 Wages | if `w2` / `tips_overtime` | One row per W-2 (boxes 1-5, 12, 14-17), tips and overtime premium |

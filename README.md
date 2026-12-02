@@ -111,7 +111,8 @@ so a new year is a data update, not a code change. See
 > a mortgage, and I sold some stock."
 
 Claude asks a short set of questions and builds the workbook with its built-in
-spreadsheet skill. Nothing to install. Sheet links work in both Excel and Google Sheets.
+spreadsheet skill. Nothing to install. Sheet links jump to the right tab in both Excel
+and Google Sheets.
 
 ### Rebuild after a change
 
@@ -131,7 +132,9 @@ Claude asks where (Google Drive, OneDrive, or a local folder), creates the folde
 puts two files at the top of `Tax-2026`: **00 READ ME FIRST - How to use this folder**
 (four steps: fill in the organizer, add documents to the numbered folders, ask Claude to
 check, send to your preparer) and **00 START HERE - Tax Organizer 2026**, the workbook.
-It checks the folder whenever you ask. Google Drive needs the
+It checks the folder whenever you ask, and lists every file it finds on a **Files
+Received** sheet with a link to open it (links work only for people who have access to
+the folder). Google Drive needs the
 Google Drive connector and OneDrive needs the Microsoft 365 connector; without them,
 use a local folder (a Drive- or OneDrive-synced folder on your computer works too).
 

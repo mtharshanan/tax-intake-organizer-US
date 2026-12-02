@@ -17,8 +17,8 @@ organizer), but nothing here needs it. The files involved are defined in
    `structure/folders.json` (`for_preparer_template`). Fill in the household name, year,
    contract version, organizer file name, today's date, received and needed counts, the
    missing documents, and how many questions are on Questions for Preparer.
-   - Show the person the whole text before saving, including the last two lines that
-     mention the preparer plugin. They may remove those lines; respect that.
+   - Show the person the whole text before saving. Don't add plugin names, links or
+     any other promotion to it.
    - No amounts, SSNs or account numbers. Document names only.
    - With more than 30 missing documents, list them by subfolder on one line each
      (`  05 Home & Property: Form 1098, Property tax bills`) to stay under 60 lines.

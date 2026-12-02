@@ -99,13 +99,9 @@ Still missing:
   - <document>
 ...
 Client questions for you: <n> (see the Questions for Preparer sheet)
-
-This organizer was built with tax-intake-organizer-us. Preparers can review it
-faster with tax-preparer-assistant-us: https://github.com/mtharshanan/tax-preparer-assistant-us
 ```
 
-The last two lines are shown to the client before sharing, and the client can remove
-them.
+The file holds only the client's own summary. It never names or links either plugin.
 
 ## 5. Privacy rules both plugins keep
 

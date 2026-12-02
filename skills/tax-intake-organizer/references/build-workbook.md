@@ -13,6 +13,16 @@ data files, so follow this spec exactly rather than improvising:
 | Year values, due dates, notes | `config/federal/<year>.json` |
 | State questions, sheets, documents, values | `config/states/<ST>/<year>.json`, `config/states/no_income_tax/<year>.json` |
 | The household | the profile (see SKILL.md Step 2) |
+| A rebuild of a filled-in organizer | the old workbook (see section 7) |
+
+### Value entries
+
+Each entry in a `values` list (federal and state files) always has `key`, `label` and
+`value`. `fmt`, `status` and `source` are optional: read them with a default (for
+example `v.get("fmt")`), never `v["fmt"]`, which crashes on a missing one.
+
+- No `fmt`: write the value as it is (text stays text, a number gets no number format).
+- No `status` or no `source`: leave that cell blank.
 
 ## 1. Load and merge
 
@@ -47,7 +57,8 @@ contain `{key}`. Replace:
 - `{tax_year}`; `{due_1}`..`{due_4}` = the estimated payment dates written like
   `Apr 15, 2026`; `{state_name}` = the first state's `name`.
 - Every `values[].key` from the federal and state files. Format by `fmt`: `currency` →
-  `$7,500` (no cents), `percent` → `0.5%` (value 0.005), anything else as written.
+  `$7,500` (no cents), `percent` → `0.5%` (value 0.005), anything else, or no `fmt`, as
+  written.
 - Leave any unknown `{key}` as is (it shows up, which makes a renamed key easy to spot).
 
 `{n}` in a repeated column name and `{c3}` / `{r3}` in row formulas are not
@@ -66,6 +77,23 @@ placeholders; see below.
 | Label cell | fill F2F2F2, thin border, wrap, top-aligned |
 | Help / note text | Calibri 9 italic 595959 |
 | Link | 0563C1 underlined |
+
+### Internal links (one way only)
+
+Every link to another sheet in this workbook is written like this:
+
+```python
+cell.value = tab                                  # the sheet's tab name, as shown
+cell.hyperlink = "#'" + tab.replace("'", "''") + "'!A1"   # a plain string
+cell.font = link_font                             # 0563C1 underlined
+```
+
+Do **not** use `openpyxl.worksheet.hyperlink.Hyperlink(ref=..., location=...)` or set
+`hyperlink.location`. Excel shows those fine, but Google Sheets converts every such link
+to a raw `#gid=...` address and drops the sheet name. The plain-string form keeps the
+sheet names in both Excel and Google Sheets (checked in a real 2026 build). This applies
+to the Screening "Fill in sheet" column and the Start Here "Sheets in this workbook"
+list.
 
 Number formats: currency `"$"#,##0;[Red]-"$"#,##0`, percent `0.0%`, date `mm/dd/yyyy`,
 number `#,##0`. Hide gridlines on every sheet. Every sheet: landscape, fit to 1 page
@@ -133,8 +161,9 @@ columns when this file was built; if it changes, ask for a rebuild." Header (row
   validation `Yes,No,Not sure` on the whole column range.
 - D: if the question has `count`, an input cell with `counts[<count>]` and number
   validation; otherwise label fill.
-- E: the target sheet's tab name as an internal hyperlink (`#'<tab>'!A1`) if that sheet
-  is included, else `(<tab>: not included)` in help style.
+- E: if the target sheet is included, its tab name as an internal link (written exactly
+  as in "Internal links", section 3); else `(<tab>: not included)` in help style, with no
+  link.
 - F: `count_q` and `help` joined with a space, help style.
 
 Widths A 5, B 70, C 12, D 11, E 30, F 55. Freeze at A5.
@@ -162,8 +191,9 @@ Widths A 42, B 48, C 26, D 16, E 12, F 30, G 34. Freeze at A5.
 Title "Tax Year Limits & Key Numbers", intro "Reference values used in this organizer.
 Your preparer applies the actual rules." Header `Item | Value | Status | Source`. A group
 heading "Federal", then one row per federal value: label, value (bold, number format by
-`fmt`), status (red fill if `verify`), source (help style). Name every numeric value cell
-`Y_<key>`. Then one group per state that has `values`, headed by its `name`. Then "Notes
+`fmt`; no `fmt` = the value as is, no number format), status (red fill if `verify`;
+blank if there is no `status`), source (help style; blank if there is no `source`).
+Name every numeric value cell `Y_<key>`, with or without `fmt`. Then one group per state that has `values`, headed by its `name`. Then "Notes
 for this year": the federal `notes` and each state's `notes` (placeholders filled), one
 "• " line each. Last, "Status key: " + `_status_legend`. Widths A 58, B 22, C 11, D 70.
 
@@ -192,7 +222,16 @@ for this year": the federal `notes` and each state's `notes` (placeholders fille
   difference).
 - "Key dates": Q1-Q4 estimated payments, filing deadline, extended deadline, as dates
   formatted `mmm d, yyyy`.
-- "Sheets in this workbook": every other sheet name as an internal link.
+- "Sheets in this workbook": one line per sheet, in workbook order, listing the same
+  sheets the Screening sheet's column E knows about, so the two never disagree:
+  - Every sheet in the workbook except Start Here: its tab name as an internal link
+    (written exactly as in "Internal links", section 3).
+  - Then every sheet left out because all its screening answers are "No": the text
+    `(<tab>: not included)` in help style, with no link, the same wording Screening
+    column E uses. After them, one help-style line: "Sheets marked not included were
+    left out because every screening answer for them is No. Change the answer to Yes or
+    Not sure and ask for a rebuild to add them."
+  - A blank organizer includes every sheet, so it has no "not included" lines.
 - Last line (help style): "This organizer collects information for your preparer. It
   does not calculate your tax."
 - Widths A 60, B 50.
@@ -208,3 +247,61 @@ Save as `<household_name> <year> Tax Organizer.xlsx` (or `Blank Tax Organizer
   question; the state's questions must be on Screening).
 - The Needed? column matches the answers given, and the property / business / entity
   columns match the counts.
+- Links: open or inspect every link on Start Here and in Screening column E. Each cell's
+  value is a sheet name (not `#gid=...` or an address), and each link is the
+  plain-string form `#'<tab>'!A1` (in openpyxl: `cell.hyperlink.target` is that string
+  and `cell.hyperlink.location` is empty). Someone opening the file in Google Sheets
+  must see sheet names, not `#gid=` addresses.
+- Start Here shows names, not `#gid=` addresses, for every sheet link, and its "not
+  included" lines are exactly the sheets Screening column E marks `(<tab>: not
+  included)`.
+- Every value in the Limits sheet builds even if `fmt`, `status` or `source` is missing
+  (the federal `energy_credits_status`, `az_std_ded` and `ca_filing_deadline` have no
+  `fmt`, so a 2026 build with AZ or CA exercises this).
+- After a rebuild (section 7): the number of typed cells carried over matches the old
+  workbook, sheet by sheet, except for sheets reported as changed, and every Screening
+  answer, count and checklist row either carried over or was reported.
+
+## 7. Rebuilding an organizer the person already filled in
+
+Use this when someone asks for a rebuild (new plugin version, changed counts, a state
+added, an answer that should add a sheet) and has an organizer with entries in it. The
+new build may add, drop or reorder questions, sheets, rows and columns, so **never map
+anything by row number or position**. Match by text, as below.
+
+1. **Keep the old file.** Read it; don't overwrite it until the new workbook passes the
+   section 6 checks. If the new file would take the old one's name, rename the old one
+   first to `<name> (before rebuild).xlsx`.
+2. **Screening answers.** In the old Screening sheet, find the header row by its text
+   (`Question`, `Answer`, `How many?`), then read each row's question text and answer.
+   Match old to new by question text after normalizing both: fill the new question's
+   placeholders as for this build, then in both texts drop dollar amounts (`$7,500`),
+   other numbers and `%`, drop punctuation, lowercase, and collapse spaces. Carry an
+   answer only when it is `Yes`, `No` or `Not sure`. Never match by row number, `#`, or
+   position: a new question in the middle of the list (as Q24 energy upgrades was in
+   0.8.0) would shift every answer after it.
+3. **Counts.** Carry `How many?` the same way, by matched question text.
+4. **Update the profile, then build.** Put the carried answers and counts into the
+   profile (anything the person tells you now wins), then build as usual. Answers and
+   counts decide which sheets are included and how many columns they get, so they must
+   be in place before the sheets are drawn.
+5. **Typed input cells, sheet by sheet.** A typed cell is an input-style cell (fill
+   FFF2CC) with a value. Pair sheets by tab name. Carry a sheet's typed cells to the same
+   addresses only when its layout is unchanged: the same column A labels top to bottom,
+   and the same number of used rows and columns. Copy values only into cells that are
+   input cells in the new sheet; never overwrite a formula, label or header. A carried
+   entry wins over a `prefill` value unless the person gave a new one this time.
+   If a sheet's layout changed (new field, new row, another property column, a state
+   section), **skip it** and tell the person which sheet and what changed (the labels
+   added or removed, or rows/columns added), and how many typed cells they will need to
+   re-enter, rather than guessing where they belong. Also report any old sheet that is
+   no longer included and had typed cells.
+6. **Document Checklist.** Match rows by the `Document` text (trimmed, case-insensitive)
+   and carry `Have it?` and `Notes`. Report old documents with entries that no longer
+   appear.
+7. **Preparer items.** Keep the `Questions from Preparer` sheet and any `Preparer:` cell
+   comments as they are (see `file-contract.md`).
+8. **Report** to the person: answers, counts and typed cells carried (per sheet);
+   sheets skipped because their layout changed, with what changed; **new questions that
+   weren't in the old workbook** (ask them to answer these); old questions with no match.
+

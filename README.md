@@ -111,7 +111,17 @@ so a new year is a data update, not a code change. See
 > a mortgage, and I sold some stock."
 
 Claude asks a short set of questions and builds the workbook with its built-in
-spreadsheet skill. Nothing to install.
+spreadsheet skill. Nothing to install. Sheet links work in both Excel and Google Sheets.
+
+### Rebuild after a change
+
+> "Rebuild my organizer. We bought a second rental."
+
+Claude rebuilds the workbook and carries over what you already typed: screening answers
+and counts (matched by question, so new questions don't shift your answers), entries on
+every sheet whose layout didn't change, and the checklist's "Have it?" and "Notes". It
+tells you which sheets changed and need re-entry, and lists any new questions to answer.
+Your old file is kept.
 
 ### Tax folder and document crosscheck
 

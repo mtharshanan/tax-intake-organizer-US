@@ -53,7 +53,8 @@
     "workbook_no_name": "00 START HERE - Tax Organizer {year}.xlsx",
     "for_preparer": "00 For your preparer.txt",
     "todo": "00 TO-DO from your preparer.xlsx",
-    "_about": "workbook and guide are written by this plugin at folder setup. for_preparer is written by the share step (references/preparer-handoff.md). todo is written only by the preparer and is read, never rewritten, by this plugin. See references/file-contract.md."
+    "_about": "workbook and guide are written by this plugin at folder setup. for_preparer is written by the share step (references/preparer-handoff.md). for_helpers is written by the add-a-helper step (references/helpers.md). todo is written only by the preparer and is read, never rewritten, by this plugin. See references/file-contract.md.",
+    "for_helpers": "00 For helpers.txt"
   },
   "guide_template": {
     "_about": "Lines of the READ ME FIRST guide. Drop the 'Prepared for' line when there is no household name. {folder_lines} = one line per created folder: '  <name>: <holds>'.",
@@ -86,6 +87,10 @@
       "   to their secure portal.",
       "   If your preparer leaves a \"00 TO-DO from your preparer\" file here, Claude",
       "   reads it when you check the folder and tells you what's still needed.",
+      "",
+      "WORKING ON THIS WITH SOMEONE?",
+      "   Say \"add a helper\" in Claude to share this folder with a family member who",
+      "   helps gather documents. Helpers: see \"00 For helpers.txt\".",
       "",
       "FOLDERS",
       "{folder_lines}",
@@ -132,6 +137,7 @@
     "Thumbs.db",
     "What goes here.txt",
     "files starting with '.' or '~$'",
+    "00 For helpers.txt",
     "00 For your preparer.txt",
     "00 TO-DO from your preparer.xlsx"
   ],
@@ -154,6 +160,38 @@
       "Still missing:",
       "{missing_lines}",
       "Client questions for you: {question_count} (see the Questions for Preparer sheet)"
+    ]
+  },
+  "for_helpers_template": {
+    "_about": "Text of '00 For helpers.txt' (references/helpers.md). Drop the 'Prepared for' line when there is no household name. Never add helper names or emails, plugin names, links (other than this folder's own link) or other promotion.",
+    "lines": [
+      "FOR HELPERS: TAX-{year}",
+      "Prepared for {household_name}",
+      "",
+      "{owner_name} shared this folder so you can help gather the documents for the",
+      "{year} tax return. Folder link: {folder_link}",
+      "",
+      "1. ADD DOCUMENTS",
+      "   Save each PDF, photo or download in the numbered folder that fits. The",
+      "   organizer's Document Checklist says which folder each document goes in,",
+      "   and each folder has a \"What goes here.txt\" list. Not sure? Use 09 Unsorted.",
+      "   Name files by form and who sent it, for example \"W-2 - Acme - Jane.pdf\".",
+      "",
+      "2. FILL IN WHAT YOU KNOW",
+      "   Open \"{workbook}\" and fill in the yellow cells.",
+      "   Close it when you're done so others can save their changes.",
+      "",
+      "3. IF YOU USE CLAUDE",
+      "   With the same tax organizer in Claude, say \"open our tax folder\" and",
+      "   paste the folder link. It picks up this organizer as it is, with no setup",
+      "   questions. Then say \"check our tax folder\" any time to see what's missing,",
+      "   and \"share with my preparer\" when everything is in.",
+      "   If the preparer leaves a \"00 TO-DO from your preparer\" file here, Claude",
+      "   reads it when you check the folder.",
+      "",
+      "PRIVACY",
+      "  Don't put full Social Security numbers, bank account numbers or passwords",
+      "  in the organizer or in file names."
     ]
   }
 }

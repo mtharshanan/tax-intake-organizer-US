@@ -18,6 +18,7 @@ the files differs.
 Tax-2026/
   00 READ ME FIRST - How to use this folder.txt   four numbered steps, folder list
   00 START HERE - Tax Organizer 2026 (Name).xlsx  the workbook
+  00 For helpers.txt                              only once a helper is added
   01 Personal & Prior Year/     ID, last year's return, IRS letters, estimated payments
   02 Income/                    W-2, 1099-INT / DIV / R / G, SSA-1099, K-1
   03 Investments/               1099-B, 1099-DA, stock plan statements
@@ -74,8 +75,11 @@ ignores it, and Claude can offer to move the workbook up to the root.
 - Never ask for, store, or put in a file name a full SSN, bank or brokerage account
   number, or password. The organizer keeps last-4 SSN only.
 - Don't share, move to trash, or change permissions on any file. Create folders and
-  upload the organizer only.
-- Folder names and the organizer are the only things Claude writes.
+  upload the organizer only. The only exceptions are sharing the `Tax-<year>` folder
+  when the person asks to share with their preparer (`preparer-handoff.md`) or to add
+  or remove a helper (`helpers.md`), each after the person confirms the email.
+- Folder names, the organizer, and the `00` guide and summary files are the only
+  things Claude writes.
 
 ## Step A: Ask where
 
@@ -153,18 +157,20 @@ Tell the person, briefly:
 
 ## Step D: Crosscheck
 
-**1. List the files** (names, folders, sizes, created dates and web links only; never
-download or read content):
+**1. List the files** (names, folders, sizes, created dates, web links and who added
+each file, only; never download or read content):
 
 - Local folder: list every file under `Tax-<year>`, as paths relative to it.
 - Google Drive: list each subfolder (search `parentId = '<subfolder id>'`, content
   snippets excluded) and the root. Keep each file's id (link:
-  `https://drive.google.com/file/d/<id>/view`) and created time.
-- OneDrive: read each folder's listing. Keep each item's web URL and created time.
+  `https://drive.google.com/file/d/<id>/view`), created time, and owner display name
+  and email when the listing has them (a file a helper uploads is owned by the helper).
+- OneDrive: read each folder's listing. Keep each item's web URL, created time and
+  `createdBy` display name and email.
 
 Skip: files in `ignore_files` (`folders.json`), names starting with `.` or `~$`, the
-START HERE workbook, the READ ME FIRST guide, `00 For your preparer.txt` and
-`00 TO-DO from your preparer.xlsx` in the root, and anything inside an old
+START HERE workbook, the READ ME FIRST guide, `00 For helpers.txt`,
+`00 For your preparer.txt` and `00 TO-DO from your preparer.xlsx` in the root, and anything inside an old
 `00 Organizer` subfolder.
 
 **2. Recognise each file by its name.** Make a compact form of a text: lower-case it and
@@ -205,7 +211,10 @@ Then refresh the **Files Received** sheet (`build-workbook.md` section 5), match
 existing rows by link (Drive file id, OneDrive item URL, or local path), not by row:
 
 - A file already listed: update Checklist document, File name, Folder and the link if
-  the file was renamed or moved; keep the person's Notes.
+  the file was renamed or moved; keep the person's Notes. Fill Added by if it's blank.
+- Added by (column F, `build-workbook.md` section 5): the name of who added the file,
+  from the listing, using the Start Here Helpers list name when the email matches.
+  Blank when the listing doesn't say. Never write an email address there.
 - A new file: add a row (keep rows grouped in Document Checklist order, then `Not on
   checklist` last).
 - A listed file that is no longer in the folder: don't delete the row; append
@@ -219,7 +228,10 @@ anyone who already has access to your Tax folder. Your preparer can use them onc
 share the folder with them; nobody else can."
 
 For a cloud folder, download the workbook, update it, and upload it back as a new
-version of the same file.
+version of the same file. Others may have the folder too (a preparer or helpers): note
+the workbook's modified time when downloading, check it again just before uploading,
+and if it changed, download the newer copy and redo the update on it. Never upload over
+a newer version (`helpers.md`, "Working on the same organizer").
 
 ## Step E: Report
 
@@ -244,4 +256,10 @@ with it instead: "Everything on your checklist is in. Say *share with my prepare
 I'll write them a summary and help you send it." Skip this line if they already shared
 in this conversation.
 
-The person can re-run the check any time ("check my tax folder again").
+**Who added what.** When the folder has helpers and the listing shows who added
+files, add one line after the count: "Since the last check, Jane added 3 files and you
+added 2." Use names, not emails. Skip it when everyone's files are the person's own or
+the listing doesn't say.
+
+The person can re-run the check any time ("check my tax folder again"). A helper can
+too ("check our tax folder"); see `helpers.md`.

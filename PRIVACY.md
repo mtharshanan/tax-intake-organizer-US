@@ -1,7 +1,7 @@
 # Privacy Policy
 
 **Tax Intake Organizer (US)** Claude plugin
-Last updated: December 1, 2026
+Last updated: December 3, 2026
 
 ## Summary
 
@@ -36,8 +36,8 @@ your information, and nothing is sent to or kept by the plugin's author.
 - The plugin uses only connectors **you** have already connected in Claude (Google
   Drive or Microsoft 365), and only when you ask for a Tax folder there: to find a
   parent folder, create folders, upload the organizer, and list file names.
-- It does not delete, share, or change permissions on your files, and it asks before
-  moving any.
+- It does not delete your files and asks before moving any. It shares your Tax folder
+  only when you ask to share it with your preparer or a helper (below).
 - Your files stay in your own storage under that service's own privacy terms.
 - Your conversation with Claude is handled under Anthropic's privacy policy, as with any
   Claude conversation.
@@ -57,6 +57,17 @@ folder with the email address you give, using your own Google Drive connector, o
 you steps to share it yourself. It does not email documents. If your preparer leaves a
 To-Do file or questions in your folder or organizer, Claude reads them to help you, and
 keeps the preparer's questions when it rebuilds your organizer.
+
+## Helpers
+
+Only when you ask. To add a helper (a family member who gathers documents with you),
+Claude reads the email address back for you to confirm, then shares your Tax folder
+with it as an editor through your own Google Drive connector, or gives you the steps.
+It drafts an invite email for you to send yourself; it never sends email. The helper's
+name and email are written on your organizer's Start Here sheet so you can see who has
+access, and folder checks note the name of who added each file, as your storage shows
+it. Say "remove a helper" to take access away; files a helper already downloaded stay
+with them.
 
 ## Children
 

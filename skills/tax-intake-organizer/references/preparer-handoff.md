@@ -42,7 +42,11 @@ organizer), but nothing here needs it. The files involved are defined in
 5. **Offer a short note to the preparer** (shown, never sent automatically): who they
    are, the folder link or "uploaded to your portal", and "see 00 For your preparer.txt
    at the top of the folder". No document details in the email.
-6. Remember the preparer's name and email for this conversation only; don't write them
+6. **Helpers** (`helpers.md`) can run this step too. A helper who isn't the folder's
+   owner may not be able to share it; if the share fails, give the steps for the owner
+   to do it, and still write the summary and the note. Helpers are never shared with
+   here, and the preparer is never added to the Helpers list.
+7. Remember the preparer's name and email for this conversation only; don't write them
    anywhere except the For your preparer file and the note.
 
 ## Preparer's To-Do and questions

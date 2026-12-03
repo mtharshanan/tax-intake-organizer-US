@@ -27,6 +27,22 @@ Tax-<year>/
   the workbook. Readers look there too.
 - A client without the organizer plugin may have only a workbook (from the preparer)
   and loose files. Readers treat that as a folder with no subfolders.
+- **Folder made by the preparer** (addition within contract version 1, preparer plugin
+  0.3). For clients who email their documents, the preparer plugin may create the
+  `Tax-<year>` folder itself, in the preparer's storage, and share it with the client.
+  It uses the subfolder names above, creates only the subfolders that receive a file,
+  writes none of the `00` files except `00 TO-DO from your preparer.xlsx`, and may
+  have no organizer workbook. If the client later sets up the organizer on that folder,
+  the organizer reuses the existing folder and subfolders and adds its own files, as it
+  does for any existing `Tax-<year>` folder.
+- **Files the preparer plugin saves** are named `<Form> - <Payer> - <Person>.<ext>`
+  (any unknown part dropped), the same pattern the organizer suggests to clients. A
+  corrected or amended slip saved next to the original adds ` - corrected`
+  (` - corrected 2` ...); the original is never replaced or deleted. Two different
+  files that would share a name add ` - 2`. These names never contain dates, amounts,
+  SSNs, SINs or account numbers, so the organizer's copy-marker and wrong-year checks
+  don't misfire. Canadian slips (T4, T5, T3, T2202 ...) are not on the US organizer's
+  checklist; its folder check lists them as not on the checklist, which is expected.
 
 ## 2. Organizer workbook (read by the preparer plugin)
 
@@ -105,7 +121,7 @@ The file holds only the client's own summary. It never names or links either plu
 
 ## 5. Privacy rules both plugins keep
 
-- Last-4 SSN only. No bank or brokerage account numbers or passwords in any file in
+- Last-4 SSN (or SIN) only. No bank or brokerage account numbers or passwords in any file in
   this contract.
 - No amounts, SSNs or account numbers in a file name or in an email.
 - Neither plugin opens a client's uploaded documents without that client's consent.

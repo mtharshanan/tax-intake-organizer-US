@@ -16,6 +16,7 @@ Tax-<year>/
   00 START HERE - Tax Organizer <year> (<Name>).xlsx  the organizer workbook
   00 TO-DO from your preparer.xlsx                  written by the preparer plugin
   00 For your preparer.txt                          written by the organizer's share step
+  00 For helpers.txt                                written by the organizer's add-a-helper step
   01 Personal & Prior Year/ ... 09 Unsorted/        document subfolders
 ```
 
@@ -35,6 +36,12 @@ Tax-<year>/
   have no organizer workbook. If the client later sets up the organizer on that folder,
   the organizer reuses the existing folder and subfolders and adds its own files, as it
   does for any existing `Tax-<year>` folder.
+- **Helpers** (addition within contract version 1, organizer 0.11). The client may
+  share the folder with family members who help gather documents. The organizer then
+  writes `00 For helpers.txt` in the root: a short guide for them, with no names,
+  emails, amounts or identifiers. It is not a tax document; readers skip it, as they
+  skip the other `00` files. Files in the subfolders may have been added by a helper
+  rather than the client.
 - **Files the preparer plugin saves** are named `<Form> - <Payer> - <Person>.<ext>`
   (any unknown part dropped), the same pattern the organizer suggests to clients. A
   corrected or amended slip saved next to the original adds ` - corrected`
@@ -76,7 +83,9 @@ it rebuilds the file.
 
 From organizer 0.10 there is also a `Files Received` sheet (header row 4): `Checklist
 document`, `File` (the file name, linked to the file's Drive or OneDrive web URL),
-`Folder`, `Date added`, `Notes`. Written only by the organizer's folder check; the
+`Folder`, `Date added`, `Notes`, and from organizer 0.11 `Added by` (the name of who
+added the file, when the storage shows it; never an email). Written only by the
+organizer's folder check; the
 preparer plugin may read it and never writes to it. This is an addition within contract
 version 1.
 

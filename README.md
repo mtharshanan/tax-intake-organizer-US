@@ -39,6 +39,8 @@ Ask Claude for a tax organizer and it will:
    in, what's missing, your questions) and help you share the folder or upload it to
    their portal. If your preparer leaves a To-Do list in the folder, Claude reads it
    and tells you what's still needed
+7. Working on it with someone? Say **"add a helper"** to share the folder with a spouse,
+   parent or anyone else gathering documents with you
 
 Sheets cover: taxpayer info and filing status, dependents (including college students and adult children), W-2 wages (with the new tips
 and overtime deductions), interest and dividends, investment sales and crypto, retirement
@@ -152,6 +154,24 @@ and share only the files described in
 [file-contract.md](skills/tax-intake-organizer/references/file-contract.md).
 
 
+### Helpers: gather documents together
+
+> "Add a helper: my wife Priya."
+
+Claude reads the email address back for you to confirm, shares your `Tax-<year>` folder
+with edit access (Google Drive; for OneDrive it gives you the two-click steps), adds a
+**00 For helpers.txt** guide to the folder, and drafts an invite email for you to send
+yourself. Your helper can add documents and fill in the organizer, and if they use
+Claude with this organizer, say **"open our tax folder"** with the link: no setup
+questions, it picks up your organizer as it is. Folder checks show who added each file,
+and helpers can say "share with my preparer" too. There's no limit on helpers. The
+Start Here sheet lists who has access; say **"remove a helper"** to take it away.
+
+*Disclosure:* the invite email doesn't name this plugin unless you agree. If your
+helper doesn't have it yet, Claude asks whether to add one line telling them how to
+install **tax-intake-organizer-us**. It is never added on its own, and the
+`00 For helpers.txt` file never names the plugin.
+
 ## What this plugin runs
 
 - **No scripts or programs.** The plugin is instructions and data only: a skill
@@ -168,8 +188,9 @@ and share only the files described in
 - **Your own connectors, only when you ask.** For a Tax folder in Google Drive or
   OneDrive, Claude uses the Google Drive or Microsoft 365 connector you have already
   connected, to find the parent folder, create folders, upload the organizer, and list
-  file names. It does not delete, share, or change permissions on files, and it asks
-  before moving any. The plugin does not include or install connectors.
+  file names. It does not delete files, asks before moving any, and shares the Tax
+  folder only when you ask to share with your preparer or add a helper, after you
+  confirm the email address. The plugin does not include or install connectors.
 - **No hooks, MCP servers, or background processes.** Nothing runs unless you ask
   Claude for an organizer or a folder check.
 - **No network access of its own.** The plugin sends, uploads, or fetches nothing
@@ -193,6 +214,10 @@ Full policy: [Privacy](PRIVACY.md).
   that service's own privacy terms. The plugin keeps no copy.
 - **Sharing with a preparer happens only when you ask.** Claude shows you the summary
   file before saving it and asks before sharing a folder. It never emails documents.
+- **Helpers are added only when you ask**, and only after you confirm each email
+  address. Their names and emails go on your organizer's Start Here sheet; Files
+  Received shows the name (never the email) of who added each file. Claude never sends
+  the invite email; you do.
 - It is not intended for people under 18.
 - It collects information for your preparer; it does not calculate tax or give tax
   advice.

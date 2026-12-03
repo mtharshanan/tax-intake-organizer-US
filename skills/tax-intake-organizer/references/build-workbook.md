@@ -222,8 +222,8 @@ its meaning and position; H is added after it.
 Always built (the checklist's `Files` formula points at it), even with no Tax folder.
 Title "Files Received". Intro: "One row per file found in your Tax folder, with a link
 to open it. Updated each time Claude checks the folder. The Notes column is yours."
-Header (row 4): `Checklist document | File | Folder | Date added | Notes`. Data rows
-start at row 5:
+Header (row 4): `Checklist document | File | Folder | Date added | Notes | Added by`.
+Data rows start at row 5:
 
 - A: the matched checklist document's name, exactly as in Document Checklist column A
   (so the `Files` count finds it), or `Not on checklist` for a file that matched no
@@ -248,9 +248,16 @@ start at row 5:
   problem, always appended after any text already there, as `[Claude: ...]`:
   `[Claude: checklist suggests 03 Investments]` when C differs from that document's
   Document Checklist folder (column G), and `[Claude: possible duplicate of <file>]`.
+- F: who added the file, when the storage listing says (Google Drive: the file's
+  owner or creator display name; OneDrive: `createdBy` display name). If the email
+  matches a row on the Start Here Helpers list, use that row's name. Blank when the
+  listing doesn't say (a local folder never does). Names only, never email addresses.
+  F comes after Notes so that organizers built before 0.11 keep Notes in E: when a
+  folder check finds a Files Received sheet with no `Added by` header, write it in F4
+  (help style) and fill F from then on.
 
-No input fill on A-D (help style, bordered); E is an input cell. Widths A 42, B 50,
-C 28, D 12, E 40. Freeze at A5. With no files yet, leave one help-style row: "No files
+No input fill on A-D and F (help style, bordered); E is an input cell. Widths A 42, B 50,
+C 28, D 12, E 40, F 18. Freeze at A5. With no files yet, leave one help-style row: "No files
 checked yet. Ask Claude to check your Tax folder."
 
 Built and refreshed from file names, folder paths, URLs and created dates only (see
@@ -282,8 +289,18 @@ for this year": the federal `notes` and each state's `notes` (placeholders fille
      (indented) Using a Tax folder? Save each document in the numbered folder shown in the checklist's last column, then ask Claude to "check my tax folder" to see what's received and what's still missing.
   4. Write anything you're unsure about on Questions for Preparer.
   5. When you're done, say "share with my preparer" in Claude. Claude writes a one-page summary for your preparer and helps you share the Tax folder or upload it to their secure portal.
+  (indented, under 5) Someone helping you gather documents? Say "add a helper" in Claude to share the Tax folder with them.
 - "Privacy": Don't type full Social Security numbers, bank account numbers, or passwords
   into this file. Give those to your preparer through a secure channel.
+- "Helpers" heading, then a header row `Name | Email, access and date` (bold) and one
+  row per helper from `references/helpers.md`: A the name; B
+  `<email>  ·  Can edit since <mm/dd/yyyy>`, or `<email>  ·  Removed <mm/dd/yyyy>` for
+  a removed helper (help style, grey font). Help style, bordered. With no helpers, one
+  help-style row in A: "Nobody yet. Say "add a helper" in Claude to share your Tax
+  folder with someone helping you gather documents." Define the name `HELPERS` on the
+  A:B range of these rows (header excluded) so later updates can find it. When a helper
+  is added to a built workbook, insert a row at the end of this range (replacing the
+  "Nobody yet" row) and extend `HELPERS`. The preparer is never listed here.
 - "Color key": three rows, a swatch in A and the meaning in B (yellow input, green
   calculated, grey label).
 - "Progress" (formula cells in B): Screening questions answered
@@ -336,7 +353,10 @@ Save as `<household_name> <year> Tax Organizer.xlsx` (or `Blank Tax Organizer
   once per document for a consolidated form, with a link that opens it; each checklist
   `Files` count equals the number of Files Received rows naming that document; and
   Files Received is on Start Here's list of sheets. With no Tax folder: the sheet has
-  only its header and the "No files checked yet" row, and every count is 0.
+  only its header and the "No files checked yet" row, and every count is 0. Its header
+  ends with `Added by` in F.
+- Start Here has a Helpers section: every helper from the old workbook (after a rebuild)
+  or from this conversation, or the "Nobody yet" row, and `HELPERS` covers those rows.
 - After a rebuild (section 7): the number of typed cells carried over matches the old
   workbook, sheet by sheet, except for sheets reported as changed, and every Screening
   answer, count and checklist row either carried over or was reported.
@@ -384,6 +404,10 @@ anything by row number or position**. Match by text, as below.
    `document-folder.md` Step D.4 and report new and missing files.
 7. **Preparer items.** Keep the `Questions from Preparer` sheet and any `Preparer:` cell
    comments as they are (see `file-contract.md`).
+   **Helpers.** Carry every row of the Start Here Helpers list (the `HELPERS` range,
+   or the rows under the "Helpers" heading) by email, removed ones included, so the
+   list of who has access survives the rebuild. Files Received's `Added by` carries
+   with its row.
 8. **Report** to the person: answers, counts and typed cells carried (per sheet);
    sheets skipped because their layout changed, with what changed; **new questions that
    weren't in the old workbook** (ask them to answer these); old questions with no match.

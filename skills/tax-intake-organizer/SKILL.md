@@ -1,6 +1,6 @@
 ---
 name: tax-intake-organizer
-description: Build a personalized tax organizer (intake workbook) in Excel that collects everything a tax preparer needs from a taxpayer: filing status, dependents, W-2s, 1099s, self-employment, LLCs and partnerships, rentals, home and mortgage, charity, investments, retirement and HSA, education, childcare, estimated payments, prior-year info, plus a document checklist. Can also set up a Tax-<year> folder in Google Drive, OneDrive, or a local folder, save the organizer there, and crosscheck the documents the person uploads against the checklist (received, missing, misplaced, duplicates), and share everything with a tax preparer with a one-page summary. Use whenever someone wants a "tax organizer," "tax intake form," "tax checklist," "what do I need for my tax preparer/CPA," a spreadsheet to gather tax documents for federal and state returns, or says "share with my preparer."
+description: Build a personalized tax organizer (intake workbook) in Excel that collects everything a tax preparer needs from a taxpayer: filing status, dependents, W-2s, 1099s, self-employment, LLCs and partnerships, rentals, home and mortgage, charity, investments, retirement and HSA, education, childcare, estimated payments, prior-year info, plus a document checklist. Can also set up a Tax-<year> folder in Google Drive, OneDrive, or a local folder, save the organizer there, and crosscheck the documents the person uploads against the checklist (received, missing, misplaced, duplicates), share everything with a tax preparer with a one-page summary, and share the folder with family helpers. Use whenever someone wants a "tax organizer," "tax intake form," "tax checklist," "what do I need for my tax preparer/CPA," a spreadsheet to gather tax documents for federal and state returns, or says "share with my preparer," "add a helper," or "open our tax folder."
 ---
 
 # Tax Intake Organizer
@@ -25,6 +25,11 @@ Claude builds the workbook itself with the built-in `xlsx` skill, following
   `config/states/no_income_tax/<year>.json`: they get no state sheet, only a note.
 
 ## Step 1 — Interview briefly
+
+**Joining an existing folder?** If the person says "open our tax folder", says they're
+helping someone with their taxes, or pastes a link to a `Tax-<year>` folder that already
+has an organizer, skip the interview and follow `references/helpers.md` ("Open our tax
+folder"). The organizer in the folder is the profile.
 
 Ask these together in one message, not one at a time:
 
@@ -128,7 +133,8 @@ Tell the person:
   preparer's name if known: "share with Pat"). I'll write a one-page summary for them
   and help you send everything.
 
-Then offer the folder setup in one line (Step 5).
+Then offer the folder setup in one line (Step 5). Once there's a folder, mention once
+that they can say "add a helper" if someone else helps gather documents.
 
 ## Step 5 — Offer a Tax folder and crosscheck documents (optional)
 
@@ -175,6 +181,18 @@ If the folder has a `00 TO-DO from your preparer.xlsx` or the organizer has a
 they check their folder and lead with the open items. Keep that sheet and any
 `Preparer:` comments when rebuilding the organizer (`build-workbook.md` section 7).
 
+## Step 7 — Helpers (optional)
+
+When the person says "add a helper" (or wants a spouse or family member to help gather
+documents), follow `references/helpers.md`: confirm each email by reading it back,
+share the `Tax-<year>` folder with edit access, write `00 For helpers.txt`, draft an
+invite email for the person to send (never send it), and add the helper to the Helpers
+list on Start Here. There is no limit on the number of helpers. "Remove a helper" takes
+that person's access away and marks them removed on the list. Only the folder's owner
+adds or removes helpers; a helper can do everything else, including folder checks and
+"share with my preparer". Before writing to the organizer in a shared folder, follow
+"Working on the same organizer" in `helpers.md` so nobody's changes are overwritten.
+
 ## Updating for a new tax year
 
 See `references/annual-update.md`. In short: copy the latest
@@ -193,6 +211,8 @@ touches the year file.
 - `references/state-modules.md` — how to add a state.
 - `references/document-folder.md` — Tax folder setup, storage targets, privacy rules,
   and the document crosscheck.
+- `references/helpers.md` — adding and removing helpers, the invite email, joining an
+  existing folder, and working on the same organizer at once.
 - `references/preparer-handoff.md` — sharing with a preparer, the For your preparer
   summary, and reading the preparer's To-Do list and questions.
 - `references/file-contract.md` — the files shared with the optional

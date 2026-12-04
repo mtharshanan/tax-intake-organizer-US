@@ -40,8 +40,8 @@
       "label": "PA 529 / ABLE deduction per beneficiary, per taxpayer",
       "value": 19000,
       "fmt": "currency",
-      "status": "verify",
-      "source": "72 P.S. §7303(a.7); equals the federal annual gift exclusion ($19,000 for 2026)"
+      "status": "verified",
+      "source": "72 P.S. §7303(a.7); federal gift exclusion $19,000 for 2026 (Rev. Proc. 2025-32)"
     },
     {
       "key": "pa_wptc_pct",
@@ -56,8 +56,8 @@
       "label": "PA child and dependent care credit (share of federal credit)",
       "value": 1.0,
       "fmt": "percent",
-      "status": "verify",
-      "source": "72 P.S. §7314.1; 100% of the federal credit since 2022"
+      "status": "verified",
+      "source": "PA DOR: state credit equals 100 percent of the federal credit"
     },
     {
       "key": "pa_lst_max",

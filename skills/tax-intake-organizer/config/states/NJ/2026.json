@@ -121,16 +121,16 @@
       "label": "NJ Child Tax Credit per child under 6 (maximum)",
       "value": 1000,
       "fmt": "currency",
-      "status": "verify",
-      "source": "N.J.S.A. 54A:4-17.1; check for 2026 changes"
+      "status": "statutory",
+      "source": "N.J.S.A. 54A:4-17.1; NJ Treasury Child Tax Credit page (2025 table, no 2026 change announced)"
     },
     {
       "key": "nj_ctc_income",
       "label": "NJ Child Tax Credit income limit",
       "value": 80000,
       "fmt": "currency",
-      "status": "verify",
-      "source": "N.J.S.A. 54A:4-17.1"
+      "status": "statutory",
+      "source": "N.J.S.A. 54A:4-17.1; taxable income $80,000 or less"
     },
     {
       "key": "nj_medical_floor",

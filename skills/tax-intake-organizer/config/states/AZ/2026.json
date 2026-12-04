@@ -15,7 +15,7 @@
       "key": "az_std_ded",
       "label": "Arizona standard deduction",
       "value": "Same as federal",
-      "status": "verify",
+      "status": "statutory",
       "source": "A.R.S. 43-1041 (follows the federal amount)"
     },
     {
@@ -23,16 +23,16 @@
       "label": "Arizona 529 contribution subtraction: single",
       "value": 2000,
       "fmt": "currency",
-      "status": "verify",
-      "source": "A.R.S. 43-1022 (any state's 529 plan)"
+      "status": "verified",
+      "source": "A.R.S. 43-1022; AZ State Treasurer (May 2026): $2,000 single / head of household, per beneficiary"
     },
     {
       "key": "az_529_joint",
       "label": "Arizona 529 contribution subtraction: joint",
       "value": 4000,
       "fmt": "currency",
-      "status": "verify",
-      "source": "A.R.S. 43-1022"
+      "status": "verified",
+      "source": "A.R.S. 43-1022; AZ State Treasurer (May 2026)"
     },
     {
       "key": "az_dep_credit_young",

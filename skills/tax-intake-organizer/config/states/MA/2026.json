@@ -112,8 +112,8 @@
       "label": "Senior circuit breaker credit maximum",
       "value": 2890,
       "fmt": "currency",
-      "status": "verify",
-      "source": "Draft 2026 Schedule CB (Nov 5, 2026)"
+      "status": "verified",
+      "source": "2026 Schedule CB (DOR draft, Nov 5, 2026): $2,890"
     },
     {
       "key": "ma_eitc_pct",

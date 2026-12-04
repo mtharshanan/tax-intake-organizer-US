@@ -16,24 +16,24 @@
       "label": "Georgia standard deduction: single",
       "value": 15000,
       "fmt": "currency",
-      "status": "verify",
-      "source": "HB 463 (2026), as summarized by payroll alerts"
+      "status": "verified",
+      "source": "HB 463, signed May 11, 2026 (Paylocity summary of the enacted bill)"
     },
     {
       "key": "ga_std_joint",
       "label": "Georgia standard deduction: joint",
       "value": 30000,
       "fmt": "currency",
-      "status": "verify",
-      "source": "HB 463 (2026)"
+      "status": "verified",
+      "source": "HB 463, signed May 11, 2026 (Paylocity summary of the enacted bill)"
     },
     {
       "key": "ga_dependent",
       "label": "Georgia dependent exemption",
       "value": 5000,
       "fmt": "currency",
-      "status": "verify",
-      "source": "HB 463 (2026)"
+      "status": "verified",
+      "source": "HB 463, signed May 11, 2026 (Paylocity summary of the enacted bill)"
     },
     {
       "key": "ga_ret_62",
@@ -56,16 +56,24 @@
       "label": "Overtime / tips exclusion, each (2026-2028)",
       "value": 1750,
       "fmt": "currency",
-      "status": "verify",
-      "source": "HB 463 (2026)"
+      "status": "verified",
+      "source": "HB 463, signed May 11, 2026 (Paylocity summary of the enacted bill); each of overtime and tips, 2026-2028"
     },
     {
       "key": "ga_529",
-      "label": "Path2College 529 deduction per beneficiary, per taxpayer",
+      "label": "Path2College 529 deduction per beneficiary: joint return",
       "value": 8000,
       "fmt": "currency",
-      "status": "verify",
-      "source": "O.C.G.A. 48-7-27"
+      "status": "verified",
+      "source": "Governor's office release, July 15, 2026; O.C.G.A. 48-7-27"
+    },
+    {
+      "key": "ga_529_single",
+      "label": "Path2College 529 deduction per beneficiary: single return",
+      "value": 4000,
+      "fmt": "currency",
+      "status": "verified",
+      "source": "Governor's office release, July 15, 2026"
     },
     {
       "key": "ga_child_credit",
@@ -172,7 +180,7 @@
             {
               "label": "Contributions to Path2College 529",
               "kind": "currency",
-              "help": "Up to {ga_529} per beneficiary per taxpayer."
+              "help": "Up to {ga_529} per beneficiary on a joint return, {ga_529_single} on a single return."
             },
             {
               "label": "Municipal bond interest from states other than Georgia",

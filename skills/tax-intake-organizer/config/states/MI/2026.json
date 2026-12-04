@@ -16,8 +16,8 @@
       "label": "Michigan personal exemption, per person",
       "value": 5900,
       "fmt": "currency",
-      "status": "verify",
-      "source": "MCL 206.30(2); $5,800 for 2025, indexed"
+      "status": "verified",
+      "source": "Michigan 2026 withholding guide: $5,900 (up from $5,800)"
     },
     {
       "key": "mi_special_exemption",

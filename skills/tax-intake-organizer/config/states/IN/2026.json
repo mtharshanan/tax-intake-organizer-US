@@ -1,0 +1,393 @@
+{
+  "state": "IN",
+  "name": "Indiana",
+  "tax_year": 2026,
+  "values": [
+    {
+      "key": "in_rate",
+      "label": "Indiana income tax rate (flat)",
+      "value": 0.0295,
+      "fmt": "percent",
+      "status": "verified",
+      "source": "Indiana DOR rates page (2.90% in 2027)"
+    },
+    {
+      "key": "in_exemption",
+      "label": "Indiana exemption per person (you, spouse, each dependent)",
+      "value": 1000,
+      "fmt": "currency",
+      "status": "statutory",
+      "source": "IC 6-3-1-3.5(a)(3)"
+    },
+    {
+      "key": "in_child_exemption",
+      "label": "Additional exemption per dependent child",
+      "value": 1500,
+      "fmt": "currency",
+      "status": "statutory",
+      "source": "IC 6-3-1-3.5(a)(5)"
+    },
+    {
+      "key": "in_age65_blind",
+      "label": "Additional exemption for age 65+ or blind, per person",
+      "value": 1000,
+      "fmt": "currency",
+      "status": "statutory",
+      "source": "IC 6-3-1-3.5(a)(4)"
+    },
+    {
+      "key": "in_renter_max",
+      "label": "Renter's deduction maximum",
+      "value": 3000,
+      "fmt": "currency",
+      "status": "statutory",
+      "source": "IC 6-3-2-6"
+    },
+    {
+      "key": "in_homeowner_max",
+      "label": "Homeowner's residential property tax deduction maximum",
+      "value": 2500,
+      "fmt": "currency",
+      "status": "statutory",
+      "source": "IC 6-3-1-3.5(a)(17)"
+    },
+    {
+      "key": "in_529_credit_pct",
+      "label": "CollegeChoice 529 credit (share of contributions)",
+      "value": 0.2,
+      "fmt": "percent",
+      "status": "statutory",
+      "source": "IC 6-3-3-12"
+    },
+    {
+      "key": "in_529_credit_max",
+      "label": "CollegeChoice 529 credit maximum per return",
+      "value": 1500,
+      "fmt": "currency",
+      "status": "statutory",
+      "source": "IC 6-3-3-12"
+    },
+    {
+      "key": "in_eitc_pct",
+      "label": "Indiana EITC (share of federal EITC)",
+      "value": 0.1,
+      "fmt": "percent",
+      "status": "statutory",
+      "source": "IC 6-3.1-21-6"
+    }
+  ],
+  "notes": [
+    "Indiana: flat {in_rate} state rate plus a county income tax in all 92 counties. Social Security isn't taxed, and military retirement is fully deductible.",
+    "County tax is set by where you lived on January 1, {tax_year}, for the whole year, even if you moved later. If you lived outside Indiana on January 1, it's the county where you worked on that date. County rates change on January 1 and October 1 and are listed in the IT-40 instructions (Departmental Notice #1).",
+    "Energy: Indiana has no state income tax credit for home solar in {tax_year} (verify). Utility rebates generally follow the federal treatment."
+  ],
+  "screening": [
+    {
+      "id": "in_residency",
+      "q": "Were you an Indiana resident for only part of {tax_year}, or did you earn Indiana income while living in another state?",
+      "sheet": "in",
+      "help": "Indiana has reciprocity with KY, MI, OH, PA and WI for wages only."
+    },
+    {
+      "id": "in_county",
+      "q": "Did you live or work in Indiana on January 1, {tax_year}, or move to a different county during the year?",
+      "sheet": "in",
+      "help": "Your county income tax depends on where you lived (or worked) on January 1."
+    },
+    {
+      "id": "in_income_adjust",
+      "q": "Did you rent your Indiana home, pay property tax on your Indiana home, have military pay or a military pension, U.S. government bond interest, or contribute to a CollegeChoice 529?",
+      "sheet": "in",
+      "help": "Indiana deductions and the 529 credit."
+    },
+    {
+      "id": "in_use_tax",
+      "q": "Did you buy items online or out of state without paying Indiana sales tax?",
+      "sheet": "in",
+      "help": "Indiana use tax is reported on the IT-40."
+    }
+  ],
+  "sheets": [
+    {
+      "id": "in",
+      "tab": "Indiana",
+      "title": "Indiana State and County Information",
+      "intro": "Only what Indiana treats differently from federal, plus county tax. IN wages and withholding are on the W-2 sheet; Indiana estimated payments go in the State columns on Payments & Prior Year.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Residency"
+        },
+        {
+          "type": "fields",
+          "both": true,
+          "rows": [
+            {
+              "label": "Indiana residency in {tax_year}",
+              "kind": "choice",
+              "options": [
+                "Full-year resident",
+                "Part-year resident",
+                "Nonresident with Indiana income"
+              ]
+            },
+            {
+              "label": "Date you became a Indiana resident (if during {tax_year})",
+              "kind": "date"
+            },
+            {
+              "label": "Date you stopped being a Indiana resident (if during {tax_year})",
+              "kind": "date"
+            },
+            {
+              "label": "Indiana-source income while not a resident (wages, rental, business)",
+              "kind": "currency"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Part-year residents file Form IT-40PNR; nonresidents with Indiana income file IT-40PNR too. Residents of Kentucky, Michigan, Ohio, Pennsylvania and Wisconsin don't pay Indiana state tax on wages earned there (reciprocity), but may still owe Indiana county tax. Bring any other state's return."
+        },
+        {
+          "type": "heading",
+          "text": "County tax (based on January 1)"
+        },
+        {
+          "type": "fields",
+          "both": true,
+          "rows": [
+            {
+              "label": "Indiana county you lived in on January 1, {tax_year}",
+              "kind": "text",
+              "help": "This county's rate applies all year, even if you moved later."
+            },
+            {
+              "label": "If you lived outside Indiana on January 1: Indiana county where you worked on January 1",
+              "kind": "text"
+            },
+            {
+              "label": "Moved to a different county during {tax_year}? New county and date",
+              "kind": "text",
+              "help": "Doesn't change {tax_year} county tax, but your employer should update withholding."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "County tax on your W-2s (Boxes 18 to 20, one row per job)"
+        },
+        {
+          "type": "table",
+          "id": "in_county_w2",
+          "rows": 4,
+          "total": true,
+          "columns": [
+            {
+              "name": "Person",
+              "kind": "choice",
+              "width": 10,
+              "options": [
+                "You",
+                "Spouse"
+              ]
+            },
+            {
+              "name": "Employer",
+              "kind": "text",
+              "width": 22
+            },
+            {
+              "name": "Box 20 County",
+              "kind": "text",
+              "width": 26
+            },
+            {
+              "name": "Box 18 Local wages",
+              "kind": "currency"
+            },
+            {
+              "name": "Box 19 Local tax withheld",
+              "kind": "currency"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "If an employer withheld for the wrong county (common after a move), the preparer still uses your January 1 county and you get a refund or owe the difference."
+        },
+        {
+          "type": "heading",
+          "text": "Deductions Indiana allows"
+        },
+        {
+          "type": "fields",
+          "both": true,
+          "rows": [
+            {
+              "label": "Rent paid on your Indiana main home (landlord pays property tax)",
+              "kind": "currency",
+              "help": "Renter's deduction up to {in_renter_max}. Note the landlord's name and address."
+            },
+            {
+              "label": "Property tax paid on your Indiana main home in {tax_year}",
+              "kind": "currency",
+              "help": "Homeowner's deduction up to {in_homeowner_max}. The bill is on Home & Vehicles."
+            },
+            {
+              "label": "Military pay (active duty, Guard, reserves) and military retirement",
+              "kind": "currency",
+              "help": "Deductible in Indiana."
+            },
+            {
+              "label": "Interest from U.S. Treasury bonds or savings bonds",
+              "kind": "currency",
+              "help": "Not taxed by Indiana."
+            },
+            {
+              "label": "Federally tax-exempt interest from bonds of other states",
+              "kind": "currency",
+              "help": "Added back by Indiana for bonds bought after 2011."
+            },
+            {
+              "label": "Contributions to an Indiana CollegeChoice 529 plan",
+              "kind": "currency",
+              "help": "Credit of {in_529_credit_pct} of contributions, up to {in_529_credit_max} per return."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Exemptions and credits"
+        },
+        {
+          "type": "fields",
+          "rows": [
+            {
+              "label": "Dependent children (for the extra {in_child_exemption} exemption each)",
+              "kind": "number"
+            },
+            {
+              "label": "People 65 or older or blind at the end of {tax_year}",
+              "kind": "number",
+              "help": "Extra {in_age65_blind} each."
+            },
+            {
+              "label": "Does anyone qualify for the federal EITC? (Indiana EITC)",
+              "kind": "yesno",
+              "help": "Indiana adds {in_eitc_pct} of the federal EITC."
+            },
+            {
+              "label": "Did you pay county tax to another Indiana county or tax to another state?",
+              "kind": "yesno",
+              "help": "Credit for local or other-state taxes paid."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Other Indiana items"
+        },
+        {
+          "type": "fields",
+          "rows": [
+            {
+              "label": "Online or out-of-state purchases with no Indiana sales tax (total price)",
+              "kind": "currency",
+              "help": "Indiana use tax."
+            },
+            {
+              "label": "Did any partnership or S corporation you own elect the Indiana pass-through entity tax?",
+              "kind": "yesno",
+              "help": "Your K-1 or a separate statement shows your credit."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "doc": "Other state's tax return",
+      "what": "Return filed with any other state you lived in or earned income in",
+      "from": "You / prior preparer",
+      "needs": [
+        "in_residency"
+      ],
+      "folder": "personal",
+      "match": [
+        "other state return",
+        "nonresident return",
+        "resident return"
+      ]
+    },
+    {
+      "doc": "Final pay stub of the year (local tax detail)",
+      "what": "Shows the county withheld for if the W-2 doesn't",
+      "from": "Employer",
+      "needs": [
+        "in_county"
+      ],
+      "folder": "income",
+      "match": [
+        "pay stub",
+        "paystub",
+        "final stub",
+        "earnings statement"
+      ]
+    },
+    {
+      "doc": "Rent receipts / lease",
+      "what": "Rent paid and landlord name and address, for state credits for renters",
+      "from": "Landlord",
+      "needs": [
+        "in_income_adjust"
+      ],
+      "folder": "personal",
+      "match": [
+        "rent receipt",
+        "lease agreement",
+        "landlord"
+      ]
+    },
+    {
+      "doc": "529 plan year-end statements",
+      "what": "Contributions and withdrawals for the year (for the state 529 deduction)",
+      "from": "529 plan",
+      "needs": [
+        "in_income_adjust"
+      ],
+      "folder": "education",
+      "match": [
+        "529"
+      ]
+    },
+    {
+      "doc": "Military pay and retirement statements",
+      "what": "LES or W-2 for military pay and 1099-R for military retirement",
+      "from": "DFAS",
+      "needs": [
+        "in_income_adjust"
+      ],
+      "folder": "income",
+      "match": [
+        "dfas",
+        "military",
+        "les"
+      ]
+    },
+    {
+      "doc": "Out-of-state purchase receipts",
+      "what": "Items bought online or out of state with no sales tax (use tax)",
+      "from": "You",
+      "needs": [
+        "in_use_tax"
+      ],
+      "folder": "personal",
+      "match": [
+        "use tax",
+        "out of state purchase"
+      ]
+    }
+  ]
+}

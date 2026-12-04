@@ -1,3 +1,3 @@
 State modules go here as `<ST>/<year>.json`. See `../../references/state-modules.md`.
-Available for 2026: CA, NY, NJ, CT, AZ, CO, GA, IL, NC, and WA (capital gains tax only).
+Available for 2026: CA, NY, NJ, CT, AZ, CO, GA, IL, NC, PA, MI, MA, IN, and WA (capital gains tax only).
 no_income_tax/<year>.json lists states with no income tax (no sheet, only a note).

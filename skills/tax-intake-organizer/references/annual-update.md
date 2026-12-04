@@ -30,7 +30,12 @@ Each tax year is one JSON file. A routine update needs no code changes.
    credit. Also review `no_income_tax/<year>.json`
    (states that add or repeal an income tax), and the flat-tax states' rates: Colorado's
    can drop when TABOR triggers, Georgia's steps down each January, North Carolina's
-   follows a statutory schedule and Washington's capital gains standard
+   follows a statutory schedule, Indiana's steps down by statute (2.95% for 2026, 2.90% for
+   2027) and Michigan's is set each spring by Treasury. Also check Michigan's indexed
+   personal exemption, retirement subtraction and homestead credit limits; the
+   Massachusetts surtax threshold (DOR, indexed) and circuit breaker maximum; the
+   Philadelphia Wage Tax rates (change each July 1) and PA 529 deduction (follows the
+   federal gift exclusion); and Washington's capital gains standard
    deduction (DOR, indexed yearly; its 9.9% income tax on income over $1M starts 2028).
 7. Build a blank organizer with every sheet (following `build-workbook.md`), recalculate,
    and check `total_errors: 0`.

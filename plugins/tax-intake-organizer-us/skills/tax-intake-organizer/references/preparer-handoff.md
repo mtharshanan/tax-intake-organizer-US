@@ -32,6 +32,9 @@ organizer), but nothing here needs it. The files involved are defined in
    - **OneDrive, shared folder**: give the steps (right-click `Tax-<year>` > Share >
      enter the preparer's email > "Can edit" > Send). Don't change permissions through a
      connector unless the connector has a share tool and the person says yes.
+   - **Dropbox, Box or iCloud Drive, shared folder**: give that service's steps (as in
+     `helpers.md` step 4) with the preparer's email and edit access, and ask them to say
+     when it's done. Nothing is shared from here.
    - **Portal or zip**: tell them which files to upload (the whole `Tax-<year>` folder).
      For a zip on a computer: right-click the folder > Compress (Mac) or Send to >
      Compressed folder (Windows). Remind them not to email a zip of tax documents

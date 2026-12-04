@@ -9,18 +9,16 @@ There is no limit on the number of helpers. Each one gets edit access to the
 `Tax-<year>` folder and a row in the Helpers list on the organizer's Start Here sheet.
 
 The **owner** is the person who set up the folder (on Google Drive, the folder's owner;
-on OneDrive, the person whose OneDrive holds it). Only the owner adds or removes
+on OneDrive, Dropbox, Box or iCloud Drive, the person whose account holds it). Only the owner adds or removes
 helpers. If a helper asks to add someone, say: "Ask <owner name> to add them. They own
 the folder."
 
 ## "Add a helper"
 
-1. **Check there's a Tax folder in Google Drive or OneDrive.** No folder yet: offer to
-   set one up first (SKILL.md Step 5). A **local folder** on one computer can't be
-   shared from here. If it sits inside a Drive-, OneDrive-, Dropbox- or iCloud-synced
-   folder, give the person that service's steps to share it (right-click the folder >
-   Share, add the email, allow editing). Otherwise suggest moving the folder to Google
-   Drive or OneDrive, and stop.
+1. **Check there's a Tax folder in Google Drive, OneDrive, Dropbox, Box or iCloud
+   Drive** (a synced one counts). No folder yet: offer to set one up first (SKILL.md
+   Step 5). A **local folder** that no service syncs can't be shared: suggest moving it
+   into one, and stop.
 2. **Ask who**, in one message: the helper's name (first name is enough) and email, and
    whether there's anyone else to add. Accept several at once.
 3. **Confirm each email before sharing.** Tax documents are sensitive, so read each
@@ -39,6 +37,12 @@ the folder."
    - **OneDrive**: the Microsoft 365 connector has no share tool, so give the steps:
      right-click `Tax-<year>` > Share, enter the email, "Can edit", Send. Ask the person
      to tell you when it's done.
+   - **Dropbox, Box or iCloud Drive** (synced folder): nothing is shared from here, so
+     give the steps and ask them to say when it's done. Dropbox: right-click
+     `Tax-<year>` > Share > enter the email > "Can edit" > Share. Box: right-click >
+     Share (or box.com > Share > Invite) > email > Editor > Send. iCloud Drive (Mac):
+     right-click > Share > Collaborate, "Only invited people", "Can make changes", add
+     the email; the helper needs an Apple Account.
    - The organizer sits in the folder, so sharing the folder shares the organizer too.
      Don't share files one by one.
 5. **Write or refresh `00 For helpers.txt`** in the `Tax-<year>` root, using
@@ -114,7 +118,8 @@ file. (It is disclosed in the plugin's README.)
    permissions listing) and remove it if the connector can. Otherwise give the steps:
    right-click `Tax-<year>` > Share, find the helper's email, choose Remove access, Save.
    **OneDrive**: give the steps: open `Tax-<year>` > Share > Manage access, find the helper's
-   email, Stop sharing.
+   email, Stop sharing. **Dropbox, Box, iCloud Drive**: give the steps: right-click
+   `Tax-<year>` > Share (iCloud: Manage Shared Folder), find the email, Remove.
    Never remove the owner, the preparer, or anyone not on the Helpers list this way.
 3. On the Helpers list, set that row's Status to `Removed <mm/dd/yyyy>`. Don't delete the
    row.
@@ -134,6 +139,8 @@ owner on a new device). Don't run the setup interview.
 
 1. **Find the folder** from the link with the Google Drive or Microsoft 365 connector.
    If the connector isn't connected, say which one they need and suggest connecting it.
+   A Dropbox, Box or iCloud Drive folder: once they accept the share it syncs to their
+   computer; ask for access to their copy and use it as a local folder.
    If the folder can't be opened, they probably haven't been given access yet: "Ask
    <owner> to share the folder with your email, then try again."
 2. **Read the organizer** in the root (`00 START HERE ...xlsx`; older folders may have

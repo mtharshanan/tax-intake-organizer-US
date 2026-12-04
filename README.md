@@ -44,8 +44,8 @@ Ask Claude for a tax organizer and it will:
 2. Build a workbook with only the sheets that apply to you
 3. Generate a document checklist that updates as you change your answers
 4. Show the year's key limits (IRA, HSA, 401(k), SALT cap, and more) with sources
-5. Optionally, set up a **Tax-2026 folder** in Google Drive, OneDrive, or a folder on
-   your computer, with subfolders for each kind of document (Income, Investments,
+5. Optionally, set up a **Tax-2026 folder** in Google Drive, OneDrive, Dropbox, Box,
+   iCloud Drive, or a folder on your computer, with subfolders for each kind of document (Income, Investments,
    Business, Home & Property, Deductions & Health, Education & Childcare, Gifts, ...),
    save your organizer there, and **crosscheck** the documents you add: what's received,
    what's missing, what's in the wrong folder, and what looks like a duplicate
@@ -171,7 +171,8 @@ Your old file is kept.
 
 > "Set up a Tax-2026 folder in my Google Drive and tell me which documents I'm still missing."
 
-Claude asks where (Google Drive, OneDrive, or a local folder), creates the folders, and
+Claude asks where (Google Drive, OneDrive, Dropbox, Box, iCloud Drive, or a local
+folder), creates the folders, and
 puts two files at the top of `Tax-2026`: **00 READ ME FIRST - How to use this folder**
 (four steps: fill in the organizer, add documents to the numbered folders, ask Claude to
 check, send to your preparer) and **00 START HERE - Tax Organizer 2026**, the workbook.
@@ -180,6 +181,11 @@ Received** sheet with a link to open it (links work only for people who have acc
 the folder). Google Drive needs the
 Google Drive connector and OneDrive needs the Microsoft 365 connector; without them,
 use a local folder (a Drive- or OneDrive-synced folder on your computer works too).
+**Dropbox, Box and iCloud Drive** work through their synced folder on your computer, so
+they need Claude on that computer (the desktop app or Claude Code), not on the web or a
+phone. Documents you add from the phone app or website sync to the folder and get
+checked like any other. Claude gives you the short steps to share these folders
+yourself.
 
 ### Share with your preparer
 
@@ -200,7 +206,8 @@ and share only the files described in
 > "Add a helper: my wife Priya."
 
 Claude reads the email address back for you to confirm, shares your `Tax-<year>` folder
-with edit access (Google Drive; for OneDrive it gives you the two-click steps), adds a
+with edit access (Google Drive; for OneDrive, Dropbox, Box and iCloud Drive it gives
+you the short steps), adds a
 **00 For helpers.txt** guide to the folder, and drafts an invite email for you to send
 yourself. Your helper can add documents and fill in the organizer, and if they use
 Claude with this organizer, say **"open our tax folder"** with the link: no setup
@@ -255,7 +262,8 @@ Full policy: [Privacy](PRIVACY.md).
   so only if you say yes. Because the content would pass through Claude, renaming the
   file is suggested first. Claude reports only which checklist item the file looks like
   and never copies amounts, names, SSNs, or account numbers out of a document.
-- Documents you upload stay in your own Google Drive, OneDrive, or local folder, under
+- Documents you upload stay in your own Google Drive, OneDrive, Dropbox, Box, iCloud
+  Drive or local folder, under
   that service's own privacy terms. The plugin keeps no copy.
 - **Sharing with a preparer happens only when you ask.** Claude shows you the summary
   file before saving it and asks before sharing a folder. It never emails documents.

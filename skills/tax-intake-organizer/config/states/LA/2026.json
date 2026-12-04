@@ -1,0 +1,348 @@
+{
+  "state": "LA",
+  "name": "Louisiana",
+  "tax_year": 2026,
+  "values": [
+    {
+      "key": "la_rate",
+      "label": "Louisiana income tax rate (flat)",
+      "value": 0.03,
+      "fmt": "percent",
+      "status": "statutory",
+      "source": "La. R.S. 47:32 (Act 11 of the 2024 Third Extraordinary Session, from 2025)"
+    },
+    {
+      "key": "la_std_single",
+      "label": "Louisiana standard deduction (single or married filing separately)",
+      "value": 12875,
+      "fmt": "currency",
+      "status": "verify",
+      "source": "La. R.S. 47:293, indexed from 2026; figure from LDR 2026 withholding formula as reported by secondary sources"
+    },
+    {
+      "key": "la_std_joint",
+      "label": "Louisiana standard deduction (joint, head of household, surviving spouse)",
+      "value": 25750,
+      "fmt": "currency",
+      "status": "verify",
+      "source": "La. R.S. 47:293, indexed from 2026; secondary source"
+    },
+    {
+      "key": "la_retire_65",
+      "label": "Retirement income exclusion per person 65 or older",
+      "value": 12324,
+      "fmt": "currency",
+      "status": "verify",
+      "source": "La. R.S. 47:44.1 ($12,000 for 2025, indexed); 2026 figure from secondary sources citing an LDR rule"
+    },
+    {
+      "key": "la_529_single",
+      "label": "START 529 deduction per beneficiary (single)",
+      "value": 2400,
+      "fmt": "currency",
+      "status": "verify",
+      "source": "La. R.S. 47:293(9)(a)(iv) / 17:3098; unused amounts carry forward"
+    },
+    {
+      "key": "la_529_joint",
+      "label": "START 529 deduction per beneficiary (joint)",
+      "value": 4800,
+      "fmt": "currency",
+      "status": "verify",
+      "source": "La. R.S. 47:293 / 17:3098"
+    },
+    {
+      "key": "la_due_date",
+      "label": "Louisiana return due date",
+      "value": "May 15, 2027",
+      "status": "statutory",
+      "source": "La. R.S. 47:103 (15th day of the fifth month)"
+    }
+  ],
+  "notes": [
+    "Louisiana: flat {la_rate} rate since 2025. The standard deduction is {la_std_single} single or {la_std_joint} joint, head of household or surviving spouse (indexed from 2026); it replaced the personal and dependent exemptions, and the federal income tax deduction is gone. Form IT-540 (IT-540B for part-year residents and nonresidents) is due {la_due_date}, a month after the federal return.",
+    "Retirement: Social Security, military retirement, federal civil service and most Louisiana state and local government pensions (LASERS, TRSL and others) aren't taxed. People 65 or older exclude up to {la_retire_65} each of other retirement income (pension, IRA, 401(k), annuity); each spouse's exclusion is limited to their own retirement income.",
+    "Louisiana has no local income tax. START 529 contributions are deductible up to {la_529_single} per beneficiary ({la_529_joint} joint), with unused amounts carried forward. Louisiana's treatment of the federal deductions for tips, overtime and car loan interest: verify for {tax_year}.",
+    "Energy: Louisiana's solar tax credit ended for systems bought after 2015. Bring any prior-year credit papers only if a carryforward is shown on last year's return."
+  ],
+  "screening": [
+    {
+      "id": "la_residency",
+      "q": "Were you a Louisiana resident for only part of {tax_year}, or did you earn Louisiana income while living in another state?",
+      "sheet": "la",
+      "help": "Part-year residents and nonresidents file Form IT-540B."
+    },
+    {
+      "id": "la_retirement",
+      "q": "Were you 65 or older, or did you receive a pension, IRA, 401(k), annuity or military retirement?",
+      "sheet": "la",
+      "help": "Government and military pensions aren't taxed; 65+ excludes up to {la_retire_65} of other retirement income."
+    },
+    {
+      "id": "la_deductions",
+      "q": "Did you contribute to a START 529 plan, pay school tuition or childcare, or donate to a Louisiana school tuition organization?",
+      "sheet": "la",
+      "help": "529 deduction up to {la_529_single} per beneficiary; school readiness, childcare and tuition donation items."
+    },
+    {
+      "id": "la_use_tax",
+      "q": "Did you buy items online or out of state without paying Louisiana sales tax?",
+      "sheet": "la",
+      "help": "Louisiana consumer use tax is reported on Form IT-540."
+    }
+  ],
+  "sheets": [
+    {
+      "id": "la",
+      "tab": "Louisiana",
+      "title": "Louisiana Information",
+      "intro": "Only what Louisiana treats differently from federal. Louisiana wages and withholding are on the W-2 sheet; Louisiana estimated payments go in the State columns on Payments & Prior Year.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Residency"
+        },
+        {
+          "type": "fields",
+          "both": true,
+          "rows": [
+            {
+              "label": "Louisiana residency in {tax_year}",
+              "kind": "choice",
+              "options": [
+                "Full-year resident",
+                "Part-year resident",
+                "Nonresident with Louisiana income"
+              ]
+            },
+            {
+              "label": "Date you became a Louisiana resident (if during {tax_year})",
+              "kind": "date"
+            },
+            {
+              "label": "Date you stopped being a Louisiana resident (if during {tax_year})",
+              "kind": "date"
+            },
+            {
+              "label": "Louisiana-source income while not a resident (wages, rental, business, oil and gas royalties)",
+              "kind": "currency"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Bring any other state's return. Louisiana residents get a credit for income tax paid to another state on the same income."
+        },
+        {
+          "type": "heading",
+          "text": "Retirement and income Louisiana treats differently"
+        },
+        {
+          "type": "fields",
+          "both": true,
+          "rows": [
+            {
+              "label": "Federal civil service or military retirement (including Survivor Benefit Plan)",
+              "kind": "currency",
+              "help": "Not taxed by Louisiana."
+            },
+            {
+              "label": "Louisiana state or local government pension (LASERS, TRSL, LSERS, municipal or parochial plans)",
+              "kind": "currency",
+              "help": "Most are exempt; name the plan."
+            },
+            {
+              "label": "Other pension, IRA, 401(k) or annuity income",
+              "kind": "currency",
+              "help": "Each person 65 or older excludes up to {la_retire_65}."
+            },
+            {
+              "label": "Active-duty military pay earned outside Louisiana",
+              "kind": "currency",
+              "help": "Partly or fully exempt in Louisiana."
+            },
+            {
+              "label": "Interest from U.S. Treasury bonds or savings bonds",
+              "kind": "currency",
+              "help": "Not taxed by Louisiana."
+            },
+            {
+              "label": "Interest from other states' municipal bonds",
+              "kind": "currency",
+              "help": "Taxed by Louisiana (added back)."
+            },
+            {
+              "label": "Did you claim the federal deductions for tips, overtime or car loan interest?",
+              "kind": "yesno",
+              "help": "Louisiana's treatment for {tax_year}: verify."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "START 529 and ABLE contributions"
+        },
+        {
+          "type": "table",
+          "id": "la_529",
+          "rows": 3,
+          "total": true,
+          "columns": [
+            {
+              "name": "Contributor",
+              "kind": "choice",
+              "width": 12,
+              "options": [
+                "You",
+                "Spouse",
+                "Joint"
+              ]
+            },
+            {
+              "name": "Beneficiary",
+              "kind": "text",
+              "width": 22
+            },
+            {
+              "name": "Plan (START, LA ABLE)",
+              "kind": "text",
+              "width": 22
+            },
+            {
+              "name": "Contributed in {tax_year}",
+              "kind": "currency"
+            },
+            {
+              "name": "Withdrawals not used for school",
+              "kind": "currency",
+              "width": 18
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Deduction up to {la_529_single} per beneficiary ({la_529_joint} joint). Larger contributions carry forward to later years; bring last year's carryforward if any."
+        },
+        {
+          "type": "heading",
+          "text": "Credits and deductions"
+        },
+        {
+          "type": "fields",
+          "rows": [
+            {
+              "label": "Childcare costs claimed federally (Form 2441); provider's Louisiana quality star rating if known",
+              "kind": "text",
+              "help": "Louisiana's childcare and school readiness credits depend on income and the center's rating."
+            },
+            {
+              "label": "Private or parochial K-12 tuition, fees and uniforms paid",
+              "kind": "currency",
+              "help": "Louisiana's elementary and secondary tuition deduction (verify for {tax_year})."
+            },
+            {
+              "label": "Donations to a Louisiana school tuition organization",
+              "kind": "currency",
+              "help": "Deductible on the Louisiana return."
+            },
+            {
+              "label": "Other Louisiana credits (credit for taxes paid to other states, inventory tax, angel investor)",
+              "kind": "text",
+              "help": "Bring the credit certificate."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Other Louisiana items"
+        },
+        {
+          "type": "fields",
+          "rows": [
+            {
+              "label": "Online or out-of-state purchases with no Louisiana sales tax (total price)",
+              "kind": "currency",
+              "help": "Consumer use tax is reported on Form IT-540."
+            },
+            {
+              "label": "Did you receive a refund of an earlier year's Louisiana tax?",
+              "kind": "yesno"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "doc": "Other state's tax return",
+      "what": "Return filed with any other state you lived in or earned income in",
+      "from": "You / prior preparer",
+      "needs": [
+        "la_residency"
+      ],
+      "folder": "personal",
+      "match": [
+        "other state return",
+        "nonresident return",
+        "resident return"
+      ]
+    },
+    {
+      "doc": "Military retirement statement (1099-R from DFAS)",
+      "what": "Military retirement or Survivor Benefit Plan income for the state subtraction",
+      "from": "DFAS",
+      "needs": [
+        "la_retirement"
+      ],
+      "folder": "income",
+      "match": [
+        "dfas",
+        "military retirement",
+        "survivor benefit"
+      ]
+    },
+    {
+      "doc": "529 plan year-end statements",
+      "what": "Contributions and withdrawals for the year (for the Louisiana START 529 deduction)",
+      "from": "529 plan",
+      "needs": [
+        "la_deductions"
+      ],
+      "folder": "education",
+      "match": [
+        "529",
+        "start 529",
+        "louisiana start",
+        "la able"
+      ]
+    },
+    {
+      "doc": "Private school tuition receipts",
+      "what": "Tuition, fees, uniforms and books paid for K-12 students",
+      "from": "School",
+      "needs": [
+        "la_deductions"
+      ],
+      "folder": "education",
+      "match": [
+        "tuition receipt",
+        "school tuition",
+        "uniform"
+      ]
+    },
+    {
+      "doc": "Out-of-state purchase receipts",
+      "what": "Items bought online or out of state with no sales tax (use tax)",
+      "from": "You",
+      "needs": [
+        "la_use_tax"
+      ],
+      "folder": "personal",
+      "match": [
+        "use tax",
+        "out of state purchase"
+      ]
+    }
+  ]
+}

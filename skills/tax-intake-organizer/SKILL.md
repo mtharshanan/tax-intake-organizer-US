@@ -23,11 +23,13 @@ Claude builds the workbook itself with the built-in `xlsx` skill, following
   (`GA`), Illinois (`IL`), North Carolina (`NC`), Pennsylvania (`PA`), Michigan (`MI`),
   Massachusetts (`MA`), Indiana (`IN`), Virginia (`VA`), Ohio (`OH`), Maryland (`MD`),
   Minnesota (`MN`), Wisconsin (`WI`), Missouri (`MO`), Utah (`UT`), Kentucky (`KY`),
-  Idaho (`ID`), Mississippi (`MS`), Iowa (`IA`) and Washington
-  (`WA`, capital gains tax) are available for 2026. PA, MI, IN, OH, MD, MO and KY sheets also collect
+  Idaho (`ID`), Mississippi (`MS`), Iowa (`IA`), Oregon (`OR`), South Carolina (`SC`),
+  Alabama (`AL`), Louisiana (`LA`), the District of Columbia (`DC`) and Washington
+  (`WA`, capital gains tax) are available for 2026. PA, MI, IN, OH, MD, MO, KY, OR and AL sheets also collect
   local tax (PA local earned income tax and Philadelphia Wage Tax, Michigan city tax,
   Indiana county tax, Ohio city and school district tax, Maryland county tax, Kansas City
-  and St. Louis earnings tax, Kentucky city and county occupational license tax). States with no income tax are listed in
+  and St. Louis earnings tax, Kentucky city and county occupational license tax, Portland
+  Metro and Multnomah County taxes, Alabama city occupational tax). States with no income tax are listed in
   `config/states/no_income_tax/<year>.json`: they get no state sheet, only a note.
 
 ## Step 1 — Interview briefly

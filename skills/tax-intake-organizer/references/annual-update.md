@@ -52,7 +52,16 @@ Each tax year is one JSON file. A routine update needs no code changes.
    and grocery credit, and the retirement benefits deduction maximum (Form 39R);
    Mississippi's rate (H.B. 1 schedule: 3.75% for 2027), 529 limit and charitable credits;
    Iowa's 529 deduction (Treasurer announces it each January) and the school district
-   surtax table; and Washington's capital gains standard
+   surtax table; Oregon's indexed brackets, standard deduction, exemption credit and
+   federal tax subtraction (OR-ESTIMATE each fall), the 529 credit, the Metro SHS
+   thresholds (indexed from 2026; PFA thresholds are not) and whether an odd-year kicker
+   applies; South Carolina's rate (the 5.21% top rate steps down when the Board of Economic
+   Advisors projects 5% revenue growth, set by February 15), the SC Income Adjusted
+   Deduction and phase-outs, and the dependent exemption; Alabama's overtime deduction
+   (2026 to 2028) and city occupational tax rates; Louisiana's indexed standard deduction
+   and retirement exclusion; DC's standard deduction (set by DC for 2026 to 2029), EITC
+   share, Schedule H and Keeping Child Care Affordable credit amounts (OTR notices each
+   fall); and Washington's capital gains standard
    deduction (DOR, indexed yearly; its 9.9% income tax on income over $1M starts 2028).
 7. Build a blank organizer with every sheet (following `build-workbook.md`), recalculate,
    and check `total_errors: 0`. Maintainers working from the repository can run

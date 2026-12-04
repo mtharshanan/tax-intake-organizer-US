@@ -9,6 +9,9 @@
 >   New York (NYC and Yonkers taxes, a workday log for commuters and remote workers),
 >   New Jersey and Connecticut have fuller sheets for the tri-state commute.
 >   Arizona, Colorado, Illinois, Georgia and North Carolina have short state sheets.
+>   Pennsylvania (local earned income tax, Local Services Tax, Philadelphia Wage Tax),
+>   Michigan (city income tax such as Detroit's), Massachusetts (4% surtax, health
+>   coverage) and Indiana (county tax) have state sheets with their local taxes.
 >   States with no income tax (AK, FL, NV, NH, SD, TN, TX, WY) need no state sheet;
 >   Washington gets a capital gains tax sheet only when it applies. If you moved during the
 >   year, the organizer includes each state. Other states get a placeholder sheet.
@@ -64,6 +67,9 @@ solar and geothermal credit (Form IT-255), and Colorado's heat pump and EV credi
 - Federal: tax year 2026
 - States: California; New York, New Jersey and Connecticut (see below); Arizona, Colorado, Georgia, Illinois and North Carolina (short
   sheets: residency, income the state treats differently, state credits, use tax);
+  Pennsylvania, Michigan, Massachusetts and Indiana (the same, plus PA local earned income
+  tax, Local Services Tax and Philadelphia Wage Tax; Michigan city income tax; the
+  Massachusetts 4% surtax and health coverage; Indiana county tax by January 1 residence);
   Washington (capital gains tax); no-income-tax states Alaska,
   Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas and Wyoming (no state
   sheet, just a note). Other states get a placeholder sheet.

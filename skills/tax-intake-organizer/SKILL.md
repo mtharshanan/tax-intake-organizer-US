@@ -21,10 +21,12 @@ Claude builds the workbook itself with the built-in `xlsx` skill, following
   adds a placeholder state sheet; say so. California (`CA`), New York (`NY`), New Jersey
   (`NJ`), Connecticut (`CT`), Arizona (`AZ`), Colorado (`CO`), Georgia
   (`GA`), Illinois (`IL`), North Carolina (`NC`), Pennsylvania (`PA`), Michigan (`MI`),
-  Massachusetts (`MA`), Indiana (`IN`), Virginia (`VA`), Ohio (`OH`) and Washington
-  (`WA`, capital gains tax) are available for 2026. PA, MI, IN and OH sheets also collect
+  Massachusetts (`MA`), Indiana (`IN`), Virginia (`VA`), Ohio (`OH`), Maryland (`MD`),
+  Minnesota (`MN`), Wisconsin (`WI`), Missouri (`MO`) and Washington
+  (`WA`, capital gains tax) are available for 2026. PA, MI, IN, OH, MD and MO sheets also collect
   local tax (PA local earned income tax and Philadelphia Wage Tax, Michigan city tax,
-  Indiana county tax, Ohio city and school district tax). States with no income tax are listed in
+  Indiana county tax, Ohio city and school district tax, Maryland county tax, Kansas City
+  and St. Louis earnings tax). States with no income tax are listed in
   `config/states/no_income_tax/<year>.json`: they get no state sheet, only a note.
 
 ## Step 1 — Interview briefly

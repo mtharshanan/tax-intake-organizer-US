@@ -37,7 +37,13 @@ Each tax year is one JSON file. A routine update needs no code changes.
    Philadelphia Wage Tax rates (change each July 1) and PA 529 deduction (follows the
    federal gift exclusion); Virginia's standard deduction (set in the budget each
    session) and 529 deduction; Ohio's rate, zero bracket and personal exemptions (HB 96
-   froze indexing for 2025-2026) and the example city rates; and Washington's capital gains standard
+   froze indexing for 2025-2026) and the example city rates; Maryland's county rate table
+   (Withholding Tax Facts, each January), pension exclusion maximum and 529 subtraction;
+   Minnesota's indexed amounts (DOR "inflation-adjusted amounts" each December: brackets,
+   Social Security and public pension thresholds, Child Tax Credit, renter's credit);
+   Wisconsin's indexed brackets, Edvest subtraction and homestead income limit; Missouri's
+   rate (steps down by revenue trigger), public pension maximum (follows the maximum Social
+   Security benefit) and the Kansas City and St. Louis earnings tax rates; and Washington's capital gains standard
    deduction (DOR, indexed yearly; its 9.9% income tax on income over $1M starts 2028).
 7. Build a blank organizer with every sheet (following `build-workbook.md`), recalculate,
    and check `total_errors: 0`. Maintainers working from the repository can run

@@ -554,6 +554,8 @@ def build_start(wb, ws, fed, mods, profile, year, scr_rng, order_tabs, not_inc_t
     a2 = f"Prepared for: {hh}"
     if (profile or {}).get("preparer"):
         a2 += f"   |   Preparer: {profile['preparer']}"
+    if (profile or {}).get("preparer_portal"):
+        a2 += f"   |   Portal: {profile['preparer_portal']}"
     ws["A2"] = a2
     ws["A2"].font = F_BOLD
     if mods:

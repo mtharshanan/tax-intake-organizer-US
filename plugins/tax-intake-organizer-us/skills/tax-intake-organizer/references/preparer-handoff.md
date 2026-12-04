@@ -12,7 +12,8 @@ organizer), but nothing here needs it. The files involved are defined in
    to step 4 and share just the organizer.
 2. **Ask who and how**, in one message: the preparer's name and email (skip what the
    profile or the Start Here sheet already has; just confirm it), and how they want the
-   files (shared folder, their secure portal, or a zip file).
+   files (shared folder, their secure portal, or a zip file). A portal named in the
+   profile, on Start Here (`Portal:`) or in an existing upload list answers "how".
 3. **Write `00 For your preparer.txt`** in the `Tax-<year>` root using the template in
    `structure/folders.json` (`for_preparer_template`). Fill in the household name, year,
    contract version, organizer file name, today's date, received and needed counts, the
@@ -35,15 +36,16 @@ organizer), but nothing here needs it. The files involved are defined in
    - **Dropbox, Box or iCloud Drive, shared folder**: give that service's steps (as in
      `helpers.md` step 4) with the preparer's email and edit access, and ask them to say
      when it's done. Nothing is shared from here.
-   - **Portal or zip**: tell them which files to upload (the whole `Tax-<year>` folder).
-     For a zip on a computer: right-click the folder > Compress (Mac) or Send to >
+   - **Portal**: follow "Uploading to a portal" below.
+   - **Zip**: on a computer, right-click `Tax-<year>` > Compress (Mac) or Send to >
      Compressed folder (Windows). Remind them not to email a zip of tax documents
-     unless the preparer says email is their secure channel. The Files Received links
-     won't open from a zip or portal upload; the preparer uses the files themselves.
+     unless the preparer says email is their secure channel.
+   - The Files Received links won't open from a zip or portal upload; the preparer uses
+     the files themselves.
    - With a shared folder, the Files Received links open each file for the preparer.
      They don't work for anyone the folder isn't shared with.
 5. **Offer a short note to the preparer** (shown, never sent automatically): who they
-   are, the folder link or "uploaded to your portal", and "see 00 For your preparer.txt
+   are, the folder link or "uploaded <n> files to your portal", and "see 00 For your preparer.txt
    at the top of the folder". No document details in the email.
 6. **Helpers** (`helpers.md`) can run this step too. A helper who isn't the folder's
    owner may not be able to share it; if the share fails, give the steps for the owner
@@ -51,6 +53,55 @@ organizer), but nothing here needs it. The files involved are defined in
    here, and the preparer is never added to the Helpers list.
 7. Remember the preparer's name and email for this conversation only; don't write them
    anywhere except the For your preparer file and the note.
+
+## Uploading to a portal
+
+For a preparer with a client portal. Nothing connects to the portal from here: Claude
+prepares the list and the steps, and the person uploads.
+
+1. **Tidy names first.** Uploads usually lose their folders, so from the fresh folder
+   check flag: unrecognised names (`scan001.pdf`), the same name in two folders, and
+   names with an amount, SSN or account number. Offer new names in the
+   `<Form> - <Sender> - <Person>` pattern (`document-folder.md` Step C). With a yes,
+   rename local files; for a cloud folder, give the names to change. Never rename
+   without a yes.
+2. **Write `00 Upload list for your preparer.txt`** in the `Tax-<year>` root, show it,
+   then save (replace the old one but keep its "Uploaded earlier" lines):
+   ```
+   UPLOAD LIST FOR YOUR PREPARER: <Name>, tax year <year>
+   Portal: <portal> <link if given>
+   Made: <date>
+
+   To upload (<n> files, new since <last date> | all files):
+   Summary and organizer
+     00 For your preparer.txt
+     <organizer file name>
+   Income
+     W-2 - Acme - Alex.pdf
+   ...
+   Uploaded earlier:
+     <date>: <n> files
+       Income/W-2 - Acme - Alex.pdf
+   ```
+   Group by subfolder name without its number, in folder order. List one copy of a
+   possible duplicate. Leave out files already under "Uploaded earlier" (same folder and
+   name), but always list the summary and organizer: they change. File names only, never
+   amounts or numbers.
+3. **Steps** (short; skip the portal lines that don't apply):
+   - Any portal: open the preparer's link or invite email, sign in, go to Documents
+     (or Files, or their open request), choose Upload, add the files on the list.
+   - TaxDome: Documents > Upload (or the TaxDome app's Documents); if the preparer sent
+     a request or organizer there, upload into it.
+   - SmartVault: open the folder or document request the preparer shared > Upload.
+   - ShareFile: open the preparer's request link, or sign in > shared folder > Upload.
+   - Canopy: client portal > Files > Upload, or answer the file request.
+   - Tax-software portal (Drake, Intuit Link, Onvio and similar): sign in from the
+     preparer's invite and use its upload or document request page.
+4. **Record it.** When the person says the upload is done, move the "To upload" lines
+   under "Uploaded earlier" with today's date and save. Not confirmed: leave it; the
+   next share lists those files again.
+5. **Next time**, "share with my preparer" lists only files not uploaded yet. Nothing
+   new: say "Nothing new since <date>; upload just the updated summary and organizer."
 
 ## Preparer's To-Do and questions
 

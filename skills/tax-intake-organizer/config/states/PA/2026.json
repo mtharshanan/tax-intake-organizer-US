@@ -405,7 +405,7 @@
             {
               "label": "Childcare costs claimed federally (PA childcare credit)",
               "kind": "yesno",
-              "help": "Pennsylvania's credit is {pa_dep_care_pct} of the federal childcare credit (verify)."
+              "help": "Pennsylvania's credit is {pa_dep_care_pct} of the federal childcare credit."
             },
             {
               "label": "Age 65+, widow(er) 50+, or disabled and want the Property Tax/Rent Rebate (PA-1000)?",

@@ -35,7 +35,9 @@ Each tax year is one JSON file. A routine update needs no code changes.
    personal exemption, retirement subtraction and homestead credit limits; the
    Massachusetts surtax threshold (DOR, indexed) and circuit breaker maximum; the
    Philadelphia Wage Tax rates (change each July 1) and PA 529 deduction (follows the
-   federal gift exclusion); and Washington's capital gains standard
+   federal gift exclusion); Virginia's standard deduction (set in the budget each
+   session) and 529 deduction; Ohio's rate, zero bracket and personal exemptions (HB 96
+   froze indexing for 2025-2026) and the example city rates; and Washington's capital gains standard
    deduction (DOR, indexed yearly; its 9.9% income tax on income over $1M starts 2028).
 7. Build a blank organizer with every sheet (following `build-workbook.md`), recalculate,
    and check `total_errors: 0`. Maintainers working from the repository can run

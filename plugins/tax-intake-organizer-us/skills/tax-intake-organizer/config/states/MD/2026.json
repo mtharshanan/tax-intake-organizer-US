@@ -1,0 +1,134 @@
+{
+"state":"MD",
+"name":"Maryland",
+"tax_year":2026,
+"values":[
+{"key":"md_top_rate","label":"Maryland top state rate (2% to 6.5%; 6.25% over $500,000 single / $600,000 joint, 6.5% over $1,000,000 / $1,200,000)","value":0.065,"fmt":"percent","status":"verified","source":"Comptroller, 2026 estimated tax worksheet (Form PV); Chapter 604, Acts of 2025"},
+{"key":"md_std_single","label":"Maryland standard deduction: single / married filing separately","value":3350,"fmt":"currency","status":"verified","source":"Comptroller, 2026 estimated tax worksheet (Form PV)"},
+{"key":"md_std_joint","label":"Maryland standard deduction: married filing jointly / head of household","value":6700,"fmt":"currency","status":"verified","source":"Comptroller, 2026 estimated tax worksheet (Form PV)"},
+{"key":"md_exemption","label":"Personal exemption, per person (phased out above $100,000 single / $150,000 joint federal AGI)","value":3200,"fmt":"currency","status":"verified","source":"Comptroller, 2026 estimated tax worksheet (Form PV)"},
+{"key":"md_cg_surtax","label":"Capital gains surtax on net capital gain (Form 502CG)","value":0.02,"fmt":"percent","status":"verified","source":"Comptroller Tax Alert, 2025 legislative session (Chapter 604); Comptroller, 2026 estimated tax worksheet (Form PV)"},
+{"key":"md_cg_agi","label":"Capital gains surtax applies when federal AGI is over","value":350000,"fmt":"currency","status":"verified","source":"Comptroller Tax Alert, 2025 legislative session; Comptroller, 2026 estimated tax worksheet (Form PV)"},
+{"key":"md_itemized_phaseout","label":"Itemized deductions reduced by 7.5% of federal AGI over this amount ($100,000 married filing separately)","value":200000,"fmt":"currency","status":"verified","source":"Comptroller Tax Alert, 2025 legislative session"},
+{"key":"md_local_high","label":"Highest county income tax rate (Dorchester, Kent)","value":0.033,"fmt":"percent","status":"verified","source":"Comptroller, Withholding Tax Facts 2026 and 2026 State and Local Withholding memo (Feb 4, 2026)"},
+{"key":"md_local_low","label":"Lowest county income tax rate (Worcester)","value":0.0225,"fmt":"percent","status":"verified","source":"Comptroller, Withholding Tax Facts 2026 and 2026 State and Local Withholding memo (Feb 4, 2026)"},
+{"key":"md_nonres_rate","label":"Special nonresident tax rate (Form 505), charged instead of county tax","value":0.0225,"fmt":"percent","status":"verified","source":"Comptroller, 2026 estimated tax worksheet (Form PV) (Line 11: nonresidents use .0225)"},
+{"key":"md_pension_max","label":"Pension exclusion maximum per person (age 65+ or totally disabled), reduced by Social Security received","value":41200,"fmt":"currency","status":"verify","source":"Comptroller, 2025 Form 502 instructions, Worksheet 13A; the 2026 amount is indexed"},
+{"key":"md_military_sub","label":"Military retirement subtraction, per person ($20,000 at age 55+)","value":12500,"fmt":"currency","status":"verify","source":"Md. Tax-General 10-207(q); check the 2026 Form 502 instructions"},
+{"key":"md_childcare_sub","label":"Child and dependent care expense subtraction (two or more dependents: $6,000)","value":3000,"fmt":"currency","status":"verified","source":"Comptroller, 2025 Form 502 instructions, Line 9"},
+{"key":"md_529_sub","label":"Maryland 529 contribution subtraction, per account holder per beneficiary (excess carries forward 10 years)","value":2500,"fmt":"currency","status":"verify","source":"Md. Tax-General 10-208(o); check the 2026 Form 502 instructions"},
+{"key":"md_senior_credit","label":"Senior tax credit (age 65+, federal AGI up to $100,000; $1,750 for a joint return with both 65+, AGI up to $150,000)","value":1000,"fmt":"currency","status":"verify","source":"Md. Tax-General 10-754; the 2025 BRFA added a reduction in weak revenue years"},
+{"key":"md_due_date","label":"Maryland return due date (Form 502, 505)","value":"April 15, 2027","status":"statutory","source":"Md. Tax-General 10-822; automatic 6-month filing extension, but tax is due by April 15"}
+],
+"notes":["Maryland: state rates from 2% to {md_top_rate}, plus a county (local) income tax set by the county you lived in on December 31, from {md_local_low} to {md_local_high} in {tax_year}. Anne Arundel and Frederick use graduated county rates. Allegany rose to 3.20% and Kent to 3.30% for {tax_year}; other counties are unchanged from 2025. The return (Form 502; Form 505 for nonresidents) is due {md_due_date}.","Nonresidents with Maryland wages or business income pay no county tax; they pay the special nonresident tax of {md_nonres_rate} instead. Residents of Pennsylvania, Virginia, West Virginia and DC who commute to work in Maryland generally owe Maryland no tax on wages (reciprocity), and Maryland residents who work there pay only Maryland and county tax on those wages.","From 2025: a flat standard deduction ({md_std_single} single, {md_std_joint} joint), itemized deductions reduced by 7.5% of federal AGI over {md_itemized_phaseout}, and a {md_cg_surtax} surtax on net capital gains when federal AGI is over {md_cg_agi} (primary home sold for under $1.5 million and retirement accounts are excluded).","Social Security and railroad retirement are not taxed by Maryland. The pension exclusion (up to {md_pension_max} at 65+, less Social Security) applies to employer pensions and 401(k)/403(b)/457(b) plans, not IRAs.","Homeowners' and Renters' Property Tax Credits are applied for separately with the State Department of Assessments and Taxation (SDAT), not on the income tax return.","Energy: Maryland's Residential Clean Energy Grant is a grant, not an income tax credit (verify). Utility rebates generally follow the federal treatment."],
+"screening":[
+{"id":"md_residency","q":"Were you a Maryland resident for only part of {tax_year}, did you move between Maryland counties, or did you earn Maryland income while living in another state?","sheet":"md","help":"County tax follows the county you lived in on December 31. Nonresidents pay the {md_nonres_rate} special nonresident tax instead."},
+{"id":"md_income_adjust","q":"Were you (or your spouse) 65 or older or disabled, or did you have a pension, military retirement, large capital gains, or Maryland 529 or ABLE contributions?","sheet":"md","help":"Pension exclusion up to {md_pension_max}, military retirement subtraction, capital gains surtax above {md_cg_agi} of federal AGI, 529 subtraction up to {md_529_sub} per beneficiary."},
+{"id":"md_credits","q":"Did you qualify for the federal earned income credit, have young children, pay childcare or student loans, or were you 65 or older?","sheet":"md","help":"Maryland earned income credit, child tax credit, senior tax credit, Student Loan Debt Relief Tax Credit (apply to MHEC by September 15)."},
+{"id":"md_use_tax","q":"Did you buy items online or out of state without paying Maryland sales tax?","sheet":"md","help":"Maryland use tax is paid separately (Form 548P or online)."}
+],
+"sheets":[
+{
+"id":"md",
+"tab":"Maryland",
+"title":"Maryland Information",
+"intro":"Only what Maryland treats differently from federal. Maryland wages and withholding (state and county together) are on the W-2 sheet; Maryland estimated payments go in the State columns on Payments & Prior Year.",
+"blocks":[
+{"type":"heading","text":"Residency"},
+{
+"type":"fields",
+"both":true,
+"rows":[
+{"label":"Maryland residency in {tax_year}","kind":"choice","options":["Full-year resident","Part-year resident","Nonresident with Maryland income"]},
+{"label":"Date you became a Maryland resident (if during {tax_year})","kind":"date"},
+{"label":"Date you stopped being a Maryland resident (if during {tax_year})","kind":"date"},
+{"label":"Maryland-source income while not a resident (wages, rental, business)","kind":"currency","help":"Nonresidents pay the state tax plus the special nonresident tax of {md_nonres_rate} on this income (Form 505)."},
+{"label":"Did you live in Pennsylvania, Virginia, West Virginia or DC and work in Maryland (or the reverse)?","kind":"yesno","help":"Reciprocity: wages are taxed only by the home state."},
+{"label":"Nonresident: did you keep a home in Maryland and spend more than 183 days there?","kind":"yesno","help":"If so, Maryland can treat you as a resident (statutory resident)."}
+]
+},
+{"type":"note","text":"Bring any other state's return. Maryland residents get a credit for state income tax paid to another state on the same income (Form 502CR), which can also reduce county tax."},
+{"type":"heading","text":"County income tax"},
+{
+"type":"fields",
+"rows":[
+{"label":"Maryland county (or Baltimore City) you lived in on December 31","kind":"choice","options":["Allegany","Anne Arundel","Baltimore City","Baltimore County","Calvert","Caroline","Carroll","Cecil","Charles","Dorchester","Frederick","Garrett","Harford","Howard","Kent","Montgomery","Prince George's","Queen Anne's","St. Mary's","Somerset","Talbot","Washington","Wicomico","Worcester"],"help":"County tax rates run from {md_local_low} to {md_local_high}. The December 31 county applies to the whole year's income, even if you moved during the year."},
+{"label":"City, town or taxing area within the county (if any)","help":"Form 502 asks for the four-digit political subdivision code; incorporated towns are listed separately."},
+{"label":"Moved between Maryland counties during {tax_year}? Previous county"},
+{"label":"Did you work in Delaware, or in a state or city that taxed your wages?","kind":"yesno","help":"Tax paid to another state can reduce Maryland county tax too (Form 502LC for local taxes paid elsewhere)."}
+]
+},
+{"type":"note","text":"Maryland W-2s usually combine state and county withholding in Box 17; there is no separate local line to enter. Anne Arundel ({tax_year}: 2.70% / 2.94% / 3.20%) and Frederick (2.25% to 3.20%) tax by income brackets; the other counties use one rate."},
+{"type":"heading","text":"Income Maryland treats differently"},
+{
+"type":"fields",
+"both":true,
+"rows":[
+{"label":"Date of birth, if 65 or older at the end of {tax_year}","kind":"date","help":"Extra $1,000 exemption at 65+; pension exclusion and senior tax credit start at 65."},
+{"label":"Totally disabled? (physician's certification needed for the pension exclusion)","kind":"yesno"},
+{"label":"Pension and 401(k), 403(b) or 457(b) distributions (not IRAs)","kind":"currency","help":"Pension exclusion up to {md_pension_max}, reduced by Social Security received."},
+{"label":"Military retirement income","kind":"currency","help":"Subtraction up to {md_military_sub} ($20,000 at 55+)."},
+{"label":"Retirement from police, fire, rescue or correctional service","kind":"currency","help":"A separate subtraction may apply."},
+{"label":"Interest from U.S. Treasury bonds or savings bonds","kind":"currency","help":"Not taxed by Maryland."},
+{"label":"Interest from other states' municipal bonds","kind":"currency","help":"Taxed by Maryland (added back)."},
+{"label":"Childcare costs paid so you could work","kind":"currency","help":"Subtraction up to {md_childcare_sub} ($6,000 for two or more dependents)."}
+]
+},
+{"type":"heading","text":"Capital gains surtax (federal AGI over {md_cg_agi})"},
+{
+"type":"fields",
+"rows":[
+{"label":"Expect federal adjusted gross income over {md_cg_agi}?","kind":"yesno","help":"Maryland adds a {md_cg_surtax} surtax on net capital gain (Form 502CG)."},
+{"label":"Sold your main home in {tax_year}? Sale price","kind":"currency","help":"A main home sold for less than $1.5 million is excluded from the surtax."},
+{"label":"Capital gains passed through from partnerships, S corporations or trusts (K-1)","kind":"currency"}
+]
+},
+{"type":"heading","text":"Maryland 529 and ABLE contributions (one row per account)"},
+{
+"type":"table",
+"id":"md_529",
+"rows":3,
+"total":true,
+"columns":[
+{"name":"Account holder","kind":"choice","width":12,"options":["You","Spouse"]},
+{"name":"Beneficiary","width":22},
+{"name":"Plan (Maryland 529 Investment, Prepaid, ABLE)","width":24},
+{"name":"Contributed in {tax_year}","kind":"currency"},
+{"name":"Unused subtraction carried forward from earlier years","kind":"currency","width":18}
+]
+},
+{"type":"note","text":"Maryland subtracts up to {md_529_sub} per account holder per beneficiary each year for Maryland 529 plans, and carries the rest forward up to 10 years. Refunds not used for school are added back."},
+{"type":"heading","text":"Credits"},
+{
+"type":"fields",
+"rows":[
+{"label":"Does anyone qualify for the federal earned income credit?","kind":"yesno","help":"Maryland's earned income credit has a state and a county part, and is partly refundable."},
+{"label":"Number of children under 6 (or under 17 with a disability)","kind":"number","help":"Maryland child tax credit for lower incomes."},
+{"label":"Student Loan Debt Relief Tax Credit certificate from MHEC","kind":"yesno","help":"Apply to the Maryland Higher Education Commission by September 15; the credit must then go to the loan within two years."},
+{"label":"Long-term care insurance premiums paid (first-time policy)","kind":"currency"},
+{"label":"Household income at or below the poverty level? (poverty level credit)","kind":"yesno"},
+{"label":"Maryland credit certificates (heritage, endow Maryland, solar or other)","kind":"yesno","help":"Bring the certificate (Form 502CR or 500CR)."}
+]
+},
+{"type":"heading","text":"Other Maryland items"},
+{
+"type":"fields",
+"rows":[
+{"label":"Online or out-of-state purchases with no Maryland sales tax (total price)","kind":"currency","help":"Consumer use tax, filed separately."},
+{"label":"Did any partnership or S corporation you own pay Maryland pass-through entity tax for you?","kind":"yesno","help":"Shown on the Maryland Schedule K-1 (510/511); you claim a credit for it."},
+{"label":"Did you apply for the Homeowners' or Renters' Property Tax Credit (SDAT)?","kind":"yesno","help":"Separate from the income tax return; renters apply by October 1."},
+{"label":"Did you receive a refund of an earlier year's Maryland tax?","kind":"yesno"}
+]
+}
+]
+}
+],
+"documents":[
+{"std":"other_state_return","needs":["md_residency"]},
+{"std":"military_retirement","needs":["md_income_adjust"]},
+{"doc":"Physician's certification of total disability","what":"Needed for the Maryland pension exclusion under age 65","from":"Physician","needs":["md_income_adjust"],"folder":"deductions","match":["disability certification","physician certification","total disability"]},
+{"doc":"529 plan year-end statements","what":"Contributions and withdrawals for the year (for the state 529 deduction)","from":"529 plan","needs":["md_income_adjust"],"folder":"education","match":["529","maryland 529","able account"]},
+{"doc":"Student Loan Debt Relief Tax Credit certificate","what":"Award letter from the Maryland Higher Education Commission","from":"MHEC","needs":["md_credits"],"folder":"education","match":["mhec","student loan debt relief","debt relief certificate"]},
+{"std":"use_tax_receipts","needs":["md_use_tax"]}
+]
+}

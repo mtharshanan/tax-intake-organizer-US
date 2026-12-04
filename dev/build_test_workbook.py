@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Developer test harness: builds an organizer exactly as
-skills/tax-intake-organizer/references/build-workbook.md describes.
+plugins/tax-intake-organizer-us/skills/tax-intake-organizer/references/build-workbook.md describes.
 
 The shipped plugin is script-free (Claude follows build-workbook.md). This file is
 only for testing changes to the data files before release: it reads the same
@@ -30,7 +30,7 @@ from openpyxl.worksheet.datavalidation import DataValidation
 from openpyxl.worksheet.hyperlink import Hyperlink
 from openpyxl.utils import get_column_letter as L
 
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "skills", "tax-intake-organizer")
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "plugins", "tax-intake-organizer-us", "skills", "tax-intake-organizer")
 
 NAVY = "1F3864"
 thin = Side(style="thin", color="BFBFBF")
@@ -58,13 +58,27 @@ def load(rel):
 
 
 # ---------------------------------------------------------------- 1. load and merge
+def expand_std_docs(m):
+    """build-workbook.md section 1 step 5: {"std": id, ...} takes the shared document's fields."""
+    std = load("structure/state-documents.json")["documents"]
+    docs = []
+    for d in m.get("documents", []):
+        if "std" in d:
+            e = dict(std[d["std"]])
+            e.update({k: v for k, v in d.items() if k != "std"})
+            d = e
+        docs.append(d)
+    m["documents"] = docs
+    return m
+
+
 def load_modules(year, codes):
     nit = load(f"config/states/no_income_tax/{year}.json")
     mods, warnings = [], []
     for st in codes:
         p = os.path.join(ROOT, f"config/states/{st}/{year}.json")
         if os.path.exists(p):
-            mods.append(load(f"config/states/{st}/{year}.json"))
+            mods.append(expand_std_docs(load(f"config/states/{st}/{year}.json")))
         elif st in nit["states"]:
             mods.append({"state": st, "name": nit["states"][st], "no_income_tax": True,
                          "notes": [nit["note"].replace("{state_name}", nit["states"][st])]})

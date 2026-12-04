@@ -38,7 +38,9 @@ Each tax year is one JSON file. A routine update needs no code changes.
    federal gift exclusion); and Washington's capital gains standard
    deduction (DOR, indexed yearly; its 9.9% income tax on income over $1M starts 2028).
 7. Build a blank organizer with every sheet (following `build-workbook.md`), recalculate,
-   and check `total_errors: 0`.
+   and check `total_errors: 0`. Maintainers working from the repository can run
+   `python3 dev/run_tests.py`, which lints every state file and builds and checks a
+   workbook for each state (the `dev/` folder is a test harness, not part of the skill).
 8. Bump the plugin version in `.claude-plugin/plugin.json`.
 
 If a value is referenced in a help text placeholder (`{key}`) or a formula (`Y_key`),

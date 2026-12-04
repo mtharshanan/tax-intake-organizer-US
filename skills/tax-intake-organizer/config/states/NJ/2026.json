@@ -323,7 +323,7 @@
               "options": [
                 "Owned",
                 "Rented",
-                "Owned part of the year, rented part",
+                "Owned part of the year and rented part",
                 "Neither"
               ]
             },

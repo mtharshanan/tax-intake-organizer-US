@@ -199,6 +199,8 @@ install **tax-intake-organizer-us**. It is never added on its own, and the
   confirm the email address. The plugin does not include or install connectors.
 - **No hooks, MCP servers, or background processes.** Nothing runs unless you ask
   Claude for an organizer or a folder check.
+- **The `dev/` folder is for maintainers.** It holds a test harness that checks the
+  data files before a release. The skill never reads or runs it.
 - **No network access of its own.** The plugin sends, uploads, or fetches nothing
   except through the connectors above when you ask.
 

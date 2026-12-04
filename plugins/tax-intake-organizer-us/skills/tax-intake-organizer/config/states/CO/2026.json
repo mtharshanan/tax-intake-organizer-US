@@ -1,0 +1,69 @@
+{
+"state":"CO",
+"name":"Colorado",
+"tax_year":2026,
+"values":[
+{"key":"co_rate","label":"Colorado income tax rate (flat)","value":0.044,"fmt":"percent","status":"verify","source":"C.R.S. 39-22-104: 4.4% flat. A TABOR temporary cut for 2026 is set only after the fiscal year closes; Colorado moves to graduated brackets from 2027"},
+{"key":"co_pension_55","label":"Pension / annuity subtraction, age 55-64","value":20000,"fmt":"currency","status":"statutory","source":"C.R.S. 39-22-104(4)(f)"},
+{"key":"co_pension_65","label":"Pension / annuity subtraction, age 65+","value":24000,"fmt":"currency","status":"statutory","source":"C.R.S. 39-22-104(4)(f); Social Security fully subtracted at 65+"},
+{"key":"co_childcare_agi","label":"Colorado child care expenses credit: federal AGI limit","value":60000,"fmt":"currency","status":"verify","source":"C.R.S. 39-22-119"}
+],
+"notes":["Colorado: flat {co_rate} rate starting from federal taxable income, so most federal deductions carry over. Your preparer handles any required add-backs.","Denver and Aurora charge an occupational privilege tax on wages earned there; it shows on your pay stub or W-2.","Energy: Colorado credits for heat pumps, e-bikes and electric vehicles are still available for {tax_year} (verify amounts on the Colorado credits list). Utility rebates (for example from Xcel) generally follow the federal treatment and reduce the cost you count for the state credit."],
+"screening":[
+{"id":"co_residency","q":"Were you a Colorado resident for only part of {tax_year}, or did you earn Colorado income while living in another state?","sheet":"co"},
+{"id":"co_income_adjust","q":"Did you have U.S. government bond interest, pension or Social Security income (age 55+), military retirement, or contribute to a CollegeInvest 529 plan?","sheet":"co","help":"Colorado subtracts these from income."},
+{"id":"co_credits","q":"Do you have children under 17 with a modest household income, pay for childcare, or buy an electric vehicle or heat pump?","sheet":"co","help":"Colorado Child Tax Credit, Family Affordability Tax Credit, Colorado EITC, child care credits, and energy credits."}
+],
+"sheets":[
+{
+"id":"co",
+"tab":"Colorado",
+"title":"Colorado State Information",
+"intro":"Only what Colorado treats differently from federal. CO wages and withholding are already on the W-2 sheet; Colorado estimated payments go in the State columns on Payments & Prior Year.",
+"blocks":[
+{"type":"heading","text":"Residency"},
+{
+"type":"fields",
+"both":true,
+"rows":[
+{"label":"Colorado residency in {tax_year}","kind":"choice","options":["Full-year resident","Part-year resident","Nonresident with Colorado income"]},
+{"label":"Date you became a Colorado resident (if during {tax_year})","kind":"date"},
+{"label":"Date you stopped being a Colorado resident (if during {tax_year})","kind":"date"},
+{"label":"Colorado-source income while not a resident (wages, rental, business)","kind":"currency"}
+]
+},
+{"type":"note","text":"Part-year residents and nonresidents file Form DR 0104PN. If another state also taxed the same income, bring that state's return; your preparer may claim a credit for tax paid to the other state."},
+{"type":"heading","text":"Income Colorado treats differently"},
+{
+"type":"fields",
+"both":true,
+"rows":[
+{"label":"Interest from U.S. Treasury bonds or savings bonds","kind":"currency","help":"Not taxed by Colorado."},
+{"label":"Pension, annuity, IRA distributions and Social Security (if 55 or older)","kind":"currency","help":"Subtraction up to {co_pension_55} (55-64) or {co_pension_65} (65+); Social Security is fully subtracted at 65+."},
+{"label":"Military retirement pay","kind":"currency"},
+{"label":"Contributions to a CollegeInvest (Colorado) 529 plan","kind":"currency","help":"Deductible in Colorado up to a yearly cap per beneficiary."},
+{"label":"Municipal bond interest from states other than Colorado","kind":"currency","help":"Taxed by Colorado."}
+]
+},
+{"type":"heading","text":"Colorado credits"},
+{
+"type":"table",
+"id":"co_credits",
+"rows":0,
+"columns":[
+{"name":"Does this apply to you?","kind":"label","width":60},
+{"name":"Yes / No","kind":"yesno","width":10},
+{"name":"Amount","kind":"currency"},
+{"name":"Details","width":30}
+],
+"labels":["Children under 6 (Colorado Child Tax Credit, income-based)","Children under 17 (Family Affordability Tax Credit, income-based)","Childcare costs for a child under 13 with federal AGI of {co_childcare_agi} or less","Bought or leased a new electric vehicle (innovative motor vehicle credit)","Installed a heat pump or other qualifying energy equipment","Donated to a Colorado enterprise zone project or child care contribution credit"]
+},
+{"type":"note","text":"Colorado estimated payments follow the federal quarterly dates. If Colorado has a TABOR surplus refund, it is claimed on the return automatically."}
+]
+}
+],
+"documents":[
+{"std":"other_state_return","needs":["co_residency"]},
+{"doc":"Colorado energy credit documents","what":"EV purchase or lease contract, heat pump invoice, utility rebate letters, any credit certificate","from":"Dealer / contractor","needs":["co_credits","energy"],"folder":"property","match":["ev purchase","ev lease","heat pump","dr 0617"]}
+]
+}

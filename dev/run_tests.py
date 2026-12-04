@@ -52,6 +52,11 @@ def state_codes():
 # ---------------------------------------------------------------- 1. lint
 def lint(st, fed_keys, fed_sheet_ids, folder_ids, fed_qids):
     d = B.load(f"config/states/{st}/{YEAR}.json")
+    std = B.load("structure/state-documents.json")["documents"]
+    for doc in d.get("documents", []):
+        if "std" in doc and doc["std"] not in std:
+            fail(f"{st}: document uses unknown std {doc['std']!r}")
+    d = B.expand_std_docs(d)
     pre = st.lower() + "_"
     for k in ("state", "name", "values", "screening", "sheets", "documents"):
         if k not in d:
@@ -220,6 +225,39 @@ def check(path, label, do_recalc=True):
     return nerr
 
 
+PLUGIN = os.path.join(HERE, "..", "plugins", "tax-intake-organizer-us")
+IMAGE_EXT = (".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico")
+TEXT_EXT = (".md", ".txt", ".json", ".yaml", ".yml") + IMAGE_EXT
+SIZE_LIMIT = 500 * 1024
+
+
+def lint_package():
+    """Plugin directory policy for non-verified orgs: only text/JSON/YAML/images, and the
+    files other than images at most 500 KiB together."""
+    total = 0
+    for dp, _, fs in os.walk(PLUGIN):
+        for f in fs:
+            p = os.path.join(dp, f)
+            rel = os.path.relpath(p, PLUGIN)
+            low = f.lower()
+            if not low.endswith(TEXT_EXT) and f != "LICENSE":
+                fail(f"package: {rel} is not an accepted file type")
+            with open(p, "rb") as fh:
+                if fh.read(2) == b"#!":
+                    fail(f"package: {rel} starts with #!")
+            if not low.endswith(IMAGE_EXT):
+                total += os.path.getsize(p)
+    print(f"  plugin size (non-image): {total / 1024:.1f} KiB of {SIZE_LIMIT // 1024} KiB")
+    if total > SIZE_LIMIT:
+        fail(f"package: non-image files total {total / 1024:.1f} KiB, over 500 KiB")
+    import format_json
+    for p in format_json.files():
+        with open(p, encoding="utf-8") as fh:
+            s = fh.read()
+        if s != format_json.fmt(json.loads(s)):
+            fail(f"package: {os.path.relpath(p, PLUGIN)} needs dev/format_json.py")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--states")
@@ -236,6 +274,7 @@ def main():
     states = a.states.split(",") if a.states else state_codes()
 
     print("Lint")
+    lint_package()
     lint_federal(fed_keys)
     for st in states:
         lint(st, fed_keys, fed_sheet_ids, folder_ids, fed_qids)

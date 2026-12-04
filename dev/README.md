@@ -1,7 +1,7 @@
-# Developer tests (not part of the skill)
+# Developer tests (not part of the plugin)
 
 The plugin is script-free: Claude builds each organizer by following
-`skills/tax-intake-organizer/references/build-workbook.md` and the JSON data files.
+`plugins/tax-intake-organizer-us/skills/tax-intake-organizer/references/build-workbook.md` and the JSON data files.
 This folder holds a test harness for people changing those files. Nothing in the skill
 reads or runs it, and it is never used for a taxpayer's organizer.
 
@@ -24,3 +24,8 @@ Needs Python 3 with openpyxl, and LibreOffice (`soffice`) for the recalc step.
 
 Run it before every release, and whenever a state module is added or changed. A new
 check in section 6 of `build-workbook.md` belongs in `run_tests.py` too.
+
+The installed plugin is only `plugins/tax-intake-organizer-us/`. The plugin directory
+refuses scripts from non-verified organizations and caps the plugin's non-image files at
+500 KiB, so this folder and `docs/` stay outside it. `run_tests.py` checks both rules and
+the JSON layout; after editing JSON, run `python3 dev/format_json.py`.

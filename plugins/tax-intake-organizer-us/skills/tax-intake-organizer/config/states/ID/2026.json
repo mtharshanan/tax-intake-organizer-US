@@ -1,0 +1,118 @@
+{
+"state":"ID",
+"name":"Idaho",
+"tax_year":2026,
+"values":[
+{"key":"id_rate","label":"Idaho income tax rate (flat, above the zero-rate amount)","value":0.053,"fmt":"percent","status":"verified","source":"Idaho Code 63-3024 as amended by H.B. 40 (2025); Form 40 instructions; no 2026 rate change enacted"},
+{"key":"id_zero_single","label":"Idaho zero-rate amount (income not taxed): single / married filing separately","value":4811,"fmt":"currency","status":"verify","source":"2025 Form 40 instructions ($4,811 for 2025; indexed yearly, check the 2026 Form 40)"},
+{"key":"id_zero_joint","label":"Idaho zero-rate amount: married filing jointly / head of household","value":9622,"fmt":"currency","status":"verify","source":"2025 Form 40 instructions"},
+{"key":"id_grocery","label":"Grocery (food tax) credit per person","value":155,"fmt":"currency","status":"verified","source":"Idaho Tax Commission, Idaho Food Tax Credit; H.B. 231 (2025)"},
+{"key":"id_ctc","label":"Idaho child tax credit per qualifying child (age 16 or under)","value":205,"fmt":"currency","status":"statutory","source":"Idaho Code 63-3029L; Form 40 instructions"},
+{"key":"id_529_single","label":"IDeal 529 deduction maximum (single / head of household)","value":6000,"fmt":"currency","status":"statutory","source":"Idaho Code 63-3022G; Tax Commission IDeal page"},
+{"key":"id_529_joint","label":"IDeal 529 deduction maximum (married filing jointly)","value":12000,"fmt":"currency","status":"statutory","source":"Idaho Code 63-3022G"},
+{"key":"id_retire_single","label":"Retirement benefits deduction maximum (single), less Social Security received","value":48216,"fmt":"currency","status":"verify","source":"Form 39R (2025 figure, tied to the maximum Social Security benefit; check the 2026 Form 39R)"},
+{"key":"id_retire_joint","label":"Retirement benefits deduction maximum (married filing jointly), less Social Security received","value":72324,"fmt":"currency","status":"verify","source":"Form 39R (2025 figure)"},
+{"key":"id_pbf","label":"Permanent Building Fund tax per return","value":10,"fmt":"currency","status":"statutory","source":"Idaho Code 63-3082"},
+{"key":"id_due_date","label":"Idaho return due date","value":"April 15, 2027","status":"statutory","source":"Idaho Code 63-3032"}
+],
+"notes":["Idaho: flat {id_rate} on Idaho taxable income above {id_zero_single} single or {id_zero_joint} joint. Idaho follows the federal standard deduction. Social Security isn't taxed by Idaho. The return (Form 40, or Form 43 for part-year residents and nonresidents) is due {id_due_date}, plus a {id_pbf} Permanent Building Fund tax for most filers.","Grocery credit: {id_grocery} for each person in the household who lived in Idaho (prorated by month; none for months on SNAP). People 65 or older who don't need to file can claim it on Form 24. It's refundable.","IDeal 529: deduction for contributions up to {id_529_single} ({id_529_joint} joint), made by December 31. Nonqualified withdrawals and rollovers to other states' plans are added back.","Retirement benefits deduction (Form 39R): for federal civil service (CSRS, not FERS), military retirement, and Idaho firefighter and police pensions, age 65 or older (62 if disabled; military has its own rules), up to {id_retire_single} single / {id_retire_joint} joint, less Social Security received.","Energy: Idaho allows a deduction for residential solar, wind or geothermal devices (40% the first year and 20% for three more years, up to $5,000 a year and $20,000 total) and for insulation added to homes built before 2000 (verify)."],
+"screening":[
+{"id":"id_residency","q":"Were you an Idaho resident for only part of {tax_year}, or did you earn Idaho income while living in another state?","sheet":"idaho","help":"Part-year residents and nonresidents file Form 43."},
+{"id":"id_retirement","q":"Did you (or your spouse) receive a federal civil service (CSRS), military, or Idaho police or firefighter pension?","sheet":"idaho","help":"Retirement benefits deduction up to {id_retire_single} single / {id_retire_joint} joint (Form 39R)."},
+{"id":"id_529","q":"Did you contribute to an IDeal 529 or Idaho ABLE account in {tax_year}?","sheet":"idaho","help":"Deduction up to {id_529_single} ({id_529_joint} joint)."},
+{"id":"id_credits","q":"Did you install solar or add insulation, have Idaho credit donations, or months on SNAP or away from Idaho?","sheet":"idaho","help":"Energy deductions, education donation credit, and months that reduce the grocery credit."},
+{"id":"id_use_tax","q":"Did you buy items online or out of state without paying Idaho sales tax?","sheet":"idaho","help":"Idaho use tax is reported on Form 40."}
+],
+"sheets":[
+{
+"id":"idaho",
+"tab":"Idaho",
+"title":"Idaho Information",
+"intro":"Only what Idaho treats differently from federal. Idaho wages and withholding are on the W-2 sheet; Idaho estimated payments go in the State columns on Payments & Prior Year.",
+"blocks":[
+{"type":"heading","text":"Residency"},
+{
+"type":"fields",
+"both":true,
+"rows":[
+{"label":"Idaho residency in {tax_year}","kind":"choice","options":["Full-year resident","Part-year resident","Nonresident with Idaho income"]},
+{"label":"Date you became a Idaho resident (if during {tax_year})","kind":"date"},
+{"label":"Date you stopped being a Idaho resident (if during {tax_year})","kind":"date"},
+{"label":"Idaho-source income while not a resident (wages, rental, business)","kind":"currency"},
+{"label":"Nonresident: did you keep a home in Idaho and spend more than 270 days there?","kind":"yesno","help":"If so, Idaho can treat you as a resident."},
+{"label":"Military: is your home of record Idaho while stationed elsewhere (or the reverse)?","kind":"yesno","help":"Military pay of nonresident service members isn't taxed by Idaho."}
+]
+},
+{"type":"note","text":"Bring any other state's return. Idaho residents get a credit for income tax paid to another state (Form 39R). Idaho has no reciprocity agreements."},
+{"type":"heading","text":"Grocery credit"},
+{
+"type":"fields",
+"both":true,
+"rows":[
+{"label":"Months you lived in Idaho in {tax_year}","kind":"number","help":"The {id_grocery} grocery credit is prorated by month of Idaho residence."},
+{"label":"Months anyone in the household received SNAP (food stamp) benefits","kind":"number","help":"No grocery credit for those months."},
+{"label":"Months anyone in the household was incarcerated","kind":"number"}
+]
+},
+{"type":"note","text":"Everyone in the household gets the grocery credit, including dependents. Someone who can be claimed as a dependent by another person can't claim it themselves."},
+{"type":"heading","text":"Retirement and income Idaho treats differently"},
+{
+"type":"fields",
+"both":true,
+"rows":[
+{"label":"Federal civil service pension (CSRS or Foreign Service; not FERS)","kind":"currency","help":"Retirement benefits deduction at 65 or older (62 if disabled); married couples must file jointly."},
+{"label":"Military retirement pay","kind":"currency","help":"Deductible if disabled, 62 or older, or (under 62) working and filing a federal return."},
+{"label":"Idaho firefighter or city police pension (PERSI)","kind":"currency","help":"Deductible at 65 or older (62 if disabled)."},
+{"label":"Social Security benefits (SSA-1099 Box 5)","kind":"currency","help":"Not taxed by Idaho, but it reduces the retirement benefits deduction."},
+{"label":"Interest from U.S. Treasury bonds or savings bonds","kind":"currency","help":"Not taxed by Idaho."},
+{"label":"Interest from other states' municipal bonds","kind":"currency","help":"Taxed by Idaho (added back)."},
+{"label":"Gains from sales of gold or silver bullion","kind":"currency","help":"Idaho subtracts capital gains from precious metal bullion from 2025."}
+]
+},
+{"type":"heading","text":"IDeal 529 and Idaho ABLE contributions (one row per account)"},
+{
+"type":"table",
+"id":"id_529",
+"rows":3,
+"total":true,
+"columns":[
+{"name":"Contributor","kind":"choice","width":12,"options":["You","Spouse","Joint"]},
+{"name":"Beneficiary","width":22},
+{"name":"Plan (IDeal, Idaho ABLE, other)","width":24},
+{"name":"Contributed in {tax_year}","kind":"currency"},
+{"name":"Withdrawals not used for school","kind":"currency","width":18}
+]
+},
+{"type":"note","text":"Idaho deducts up to {id_529_single} ({id_529_joint} joint) of contributions made by December 31 to IDeal or Idaho ABLE. Contributions to other states' plans get no deduction."},
+{"type":"heading","text":"Credits and deductions"},
+{
+"type":"fields",
+"rows":[
+{"label":"Number of children 16 or under at the end of {tax_year}","kind":"number","help":"Idaho child tax credit of {id_ctc} per child."},
+{"label":"Residential solar, wind or geothermal installed (cost and year)","help":"Deduction of 40% the first year and 20% for three more years; bring the invoice."},
+{"label":"Insulation added to a home built before 2000 (cost)","kind":"currency"},
+{"label":"Donations to Idaho schools, colleges, libraries or youth and rehabilitation facilities","kind":"currency","help":"Credit for contributions to Idaho educational entities (Form 39R)."},
+{"label":"Did you work for a business that offers the Idaho long-term care or medical savings account deduction?","kind":"yesno","help":"Idaho medical savings account and long-term care premiums have their own deductions."}
+]
+},
+{"type":"heading","text":"Other Idaho items"},
+{
+"type":"fields",
+"rows":[
+{"label":"Online or out-of-state purchases with no Idaho sales tax (total price)","kind":"currency","help":"Use tax is reported on Form 40."},
+{"label":"Did any partnership or S corporation you own pay Idaho pass-through entity tax for you?","kind":"yesno","help":"Shown on the Idaho K-1; you claim a credit for it."},
+{"label":"Did you receive a refund of an earlier year's Idaho tax?","kind":"yesno"}
+]
+}
+]
+}
+],
+"documents":[
+{"std":"other_state_return","needs":["id_residency"]},
+{"std":"military_retirement_sbp","needs":["id_retirement"]},
+{"doc":"Civil service annuity statement (CSA 1099-R from OPM)","what":"Federal civil service pension for the Idaho retirement benefits deduction","from":"OPM","needs":["id_retirement"],"folder":"income","match":["csa 1099","opm","civil service"]},
+{"doc":"529 plan year-end statements","what":"Contributions and withdrawals for the year (for the state 529 deduction or credit)","from":"529 plan","needs":["id_529"],"folder":"education","match":["529","ideal","idaho able"]},
+{"doc":"Solar or insulation invoice","what":"Cost and install date for the Idaho energy deductions","from":"Installer","needs":["id_credits"],"folder":"property","match":["solar","insulation","geothermal"]},
+{"std":"use_tax_receipts","needs":["id_use_tax"]}
+]
+}

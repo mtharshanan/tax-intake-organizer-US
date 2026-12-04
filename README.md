@@ -135,11 +135,13 @@ including car tax), state credits, NJ health coverage, CT Paid Leave and use tax
 Jersey or Connecticut resident who works in New York gives `state: NJ` (or CT) and
 `other_states: ["NY"]` to get both sheets.
 
-Each year's numbers live in one JSON file (`skills/tax-intake-organizer/config/federal/<year>.json`),
+Each year's numbers live in one JSON file (`plugins/tax-intake-organizer-us/skills/tax-intake-organizer/config/federal/<year>.json`),
 so a new year is a data update, not a code change. See
-`skills/tax-intake-organizer/references/annual-update.md`.
+[docs/annual-update.md](docs/annual-update.md).
 
 ## Installation
+
+The plugin is in the `plugins/tax-intake-organizer-us/` folder of this repository.
 
 ```
 /plugin marketplace add mtharshanan/tax-intake-organizer-US
@@ -190,7 +192,7 @@ preparer can use it. Preparers who use the companion
 plugin can leave a **00 TO-DO from your preparer** file and questions in your
 organizer; Claude reads them when you check your folder. The two plugins are separate
 and share only the files described in
-[file-contract.md](skills/tax-intake-organizer/references/file-contract.md).
+[file-contract.md](plugins/tax-intake-organizer-us/skills/tax-intake-organizer/references/file-contract.md).
 
 
 ### Helpers: gather documents together
@@ -232,8 +234,10 @@ install **tax-intake-organizer-us**. It is never added on its own, and the
   confirm the email address. The plugin does not include or install connectors.
 - **No hooks, MCP servers, or background processes.** Nothing runs unless you ask
   Claude for an organizer or a folder check.
-- **The `dev/` folder is for maintainers.** It holds a test harness that checks the
-  data files before a release. The skill never reads or runs it.
+- **The plugin itself is only Markdown and JSON.** It lives in
+  `plugins/tax-intake-organizer-us/`. The `dev/` and `docs/` folders at the repository
+  root are for maintainers (a test harness and how-to notes for new years and states);
+  they are not part of the installed plugin, and the skill never reads or runs them.
 - **No network access of its own.** The plugin sends, uploads, or fetches nothing
   except through the connectors above when you ask.
 

@@ -1,0 +1,78 @@
+{
+"state":"AZ",
+"name":"Arizona",
+"tax_year":2026,
+"values":[
+{"key":"az_rate","label":"Arizona income tax rate (flat)","value":0.025,"fmt":"percent","status":"statutory","source":"A.R.S. 43-1011"},
+{"key":"az_std_ded","label":"Arizona standard deduction","value":"Same as federal","status":"statutory","source":"A.R.S. 43-1041 (follows the federal amount)"},
+{"key":"az_529_single","label":"Arizona 529 contribution subtraction: single","value":2000,"fmt":"currency","status":"verified","source":"A.R.S. 43-1022; AZ State Treasurer (May 2026): $2,000 single / head of household, per beneficiary"},
+{"key":"az_529_joint","label":"Arizona 529 contribution subtraction: joint","value":4000,"fmt":"currency","status":"verified","source":"A.R.S. 43-1022; AZ State Treasurer (May 2026)"},
+{"key":"az_dep_credit_young","label":"Arizona dependent credit, under 17","value":100,"fmt":"currency","status":"statutory","source":"A.R.S. 43-1073.01 (phases out at high income)"},
+{"key":"az_dep_credit_other","label":"Arizona dependent credit, 17 and older","value":25,"fmt":"currency","status":"statutory","source":"A.R.S. 43-1073.01"},
+{"key":"az_gov_pension_excl","label":"Arizona exclusion for government pensions, per person","value":2500,"fmt":"currency","status":"statutory","source":"A.R.S. 43-1022 (military retirement fully exempt)"},
+{"key":"az_public_school_single","label":"Public school tax credit: single","value":200,"fmt":"currency","status":"statutory","source":"A.R.S. 43-1089.01"},
+{"key":"az_public_school_joint","label":"Public school tax credit: joint","value":400,"fmt":"currency","status":"statutory","source":"A.R.S. 43-1089.01"},
+{"key":"az_est_threshold_single","label":"Arizona estimates required if AZ gross income over (single)","value":75000,"fmt":"currency","status":"statutory","source":"A.R.S. 43-581"},
+{"key":"az_est_threshold_joint","label":"Arizona estimates required if AZ gross income over (joint)","value":150000,"fmt":"currency","status":"statutory","source":"A.R.S. 43-581"}
+],
+"notes":["Arizona: flat {az_rate} rate starting from federal adjusted gross income. Social Security isn't taxed by Arizona.","Arizona's charitable tax credits (QCO, foster care, public school, private school tuition organizations) are dollar-for-dollar; amounts are indexed each year, so check the ADOR credit page.","Energy: Arizona's Residential Solar Energy Devices credit (Form 310) is 25% of the cost of a solar or wind system on your Arizona home, up to $1,000 total per residence, and unused credit carries forward up to 5 years (verify). Utility rebates generally follow the federal treatment."],
+"screening":[
+{"id":"az_residency","q":"Were you a Arizona resident for only part of {tax_year}, or did you earn Arizona income while living in another state?","sheet":"az"},
+{"id":"az_income_adjust","q":"Did you have U.S. government bond interest, a military or government pension, or contribute to any 529 plan?","sheet":"az","help":"Arizona subtracts these from income."},
+{"id":"az_charity_credits","q":"Did you give to an Arizona Qualifying Charitable Organization, foster care organization, public school, or private school tuition organization?","sheet":"az","help":"These are Arizona tax credits, not just deductions. Gifts made by the filing deadline can count for {tax_year}."}
+],
+"sheets":[
+{
+"id":"az",
+"tab":"Arizona",
+"title":"Arizona State Information",
+"intro":"Only what Arizona treats differently from federal. AZ wages and withholding are already on the W-2 sheet; Arizona estimated payments go in the State columns on Payments & Prior Year.",
+"blocks":[
+{"type":"heading","text":"Residency"},
+{
+"type":"fields",
+"both":true,
+"rows":[
+{"label":"Arizona residency in {tax_year}","kind":"choice","options":["Full-year resident","Part-year resident","Nonresident with Arizona income"]},
+{"label":"Date you became a Arizona resident (if during {tax_year})","kind":"date"},
+{"label":"Date you stopped being a Arizona resident (if during {tax_year})","kind":"date"},
+{"label":"Arizona-source income while not a resident (wages, rental, business)","kind":"currency"}
+]
+},
+{"type":"note","text":"Part-year residents and nonresidents file Form 140PY (part-year) or 140NR (nonresident). If another state also taxed the same income, bring that state's return; your preparer may claim a credit for tax paid to the other state."},
+{"type":"heading","text":"Income Arizona treats differently"},
+{
+"type":"fields",
+"both":true,
+"rows":[
+{"label":"Interest from U.S. Treasury bonds or savings bonds","kind":"currency","help":"Not taxed by Arizona."},
+{"label":"Military retirement pay","kind":"currency","help":"Fully exempt in Arizona."},
+{"label":"Federal, Arizona state or local government pension","kind":"currency","help":"Up to {az_gov_pension_excl} per person is excluded."},
+{"label":"Contributions to any state's 529 plan","kind":"currency","help":"Subtraction up to {az_529_single} single / {az_529_joint} joint."},
+{"label":"Municipal bond interest from states other than Arizona","kind":"currency","help":"Taxed by Arizona."}
+]
+},
+{"type":"heading","text":"Arizona tax credit donations (bring receipts)"},
+{
+"type":"table",
+"id":"az_credits",
+"rows":0,
+"columns":[
+{"name":"Does this apply to you?","kind":"label","width":60},
+{"name":"Yes / No","kind":"yesno","width":10},
+{"name":"Amount","kind":"currency"},
+{"name":"Details","width":30}
+],
+"labels":["Qualifying Charitable Organization (QCO) donations","Qualifying Foster Care Organization donations","Public school extracurricular / character education fees (up to {az_public_school_single} single, {az_public_school_joint} joint)","Private school tuition organization (STO) donations","Arizona military family relief fund donations","Installed a solar or wind energy system on your Arizona home, or have unused Arizona solar credit from earlier years (Form 310)"]
+},
+{"type":"note","text":"Arizona also gives a dependent credit of {az_dep_credit_young} per child under 17 and {az_dep_credit_other} per other dependent, figured from the Dependents sheet."},
+{"type":"note","text":"Arizona estimated payments are required if Arizona gross income is over {az_est_threshold_single} (single) or {az_est_threshold_joint} (joint), on the federal quarterly dates."}
+]
+}
+],
+"documents":[
+{"std":"other_state_return","needs":["az_residency"]},
+{"doc":"Arizona tax credit donation receipts","what":"Receipts from QCOs, foster care organizations, public schools and school tuition organizations","from":"Charity / school","needs":["az_charity_credits"],"folder":"deductions","match":["qco","qfco","school tax credit","tuition organization","sto receipt"]},
+{"doc":"Arizona solar credit records (Form 310)","what":"Solar or wind system invoice, rebates received, and last year's Form 310 if credit carried forward","from":"Contractor / last year's return","needs":["energy"],"folder":"property","match":["form 310","az solar","arizona solar"]}
+]
+}

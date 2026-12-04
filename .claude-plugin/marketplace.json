@@ -6,7 +6,7 @@
   "plugins": [
     {
       "name": "tax-intake-organizer-us",
-      "source": "./",
+      "source": "./plugins/tax-intake-organizer-us",
       "description": "Build a personalized Excel tax organizer with a document checklist, for federal and state returns.",
       "category": "productivity",
       "author": {"name": "mtharshanan", "url": "https://github.com/mtharshanan"},

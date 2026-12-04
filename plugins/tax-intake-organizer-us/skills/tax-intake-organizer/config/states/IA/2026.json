@@ -1,0 +1,120 @@
+{
+"state":"IA",
+"name":"Iowa",
+"tax_year":2026,
+"values":[
+{"key":"ia_rate","label":"Iowa income tax rate (flat)","value":0.038,"fmt":"percent","status":"verified","source":"Iowa Department of Revenue, IDR announces 2026 individual income tax and interest rates (S.F. 2442, 2024)"},
+{"key":"ia_529","label":"ISave 529 / Iowa Advisor 529 / IAble deduction per beneficiary account","value":6100,"fmt":"currency","status":"verified","source":"Treasurer of Iowa, ISave 529 page: $6,100 for 2026 ($5,800 for 2025)"},
+{"key":"ia_ex_credit","label":"Personal exemption credit (per person and per dependent)","value":40,"fmt":"currency","status":"statutory","source":"Iowa Code 422.12; IA 1040 instructions"},
+{"key":"ia_ex_extra","label":"Additional exemption credit for age 65 or older, or blind (each)","value":20,"fmt":"currency","status":"statutory","source":"Iowa Code 422.12"},
+{"key":"ia_eitc_pct","label":"Iowa earned income tax credit (share of the federal credit, refundable)","value":0.15,"fmt":"percent","status":"statutory","source":"Iowa Code 422.12B"},
+{"key":"ia_tuition_max","label":"Tuition and textbook credit maximum per K-12 dependent (25% of the first $2,000)","value":500,"fmt":"currency","status":"verify","source":"Iowa Code 422.12(2)(b); 2025 IA 1040 instructions"},
+{"key":"ia_care_income","label":"Child and dependent care credit: Iowa taxable income must be under","value":90000,"fmt":"currency","status":"statutory","source":"Iowa Code 422.12C"},
+{"key":"ia_due_date","label":"Iowa return due date","value":"April 30, 2027","status":"statutory","source":"Iowa Code 422.21 (last day of April)"}
+],
+"notes":["Iowa: flat {ia_rate} rate for {tax_year} on Iowa taxable income, which starts from federal taxable income (so Iowa uses the federal standard or itemized deduction). Social Security isn't taxed. The return (IA 1040, with IA 126 for part-year residents and nonresidents) is due {ia_due_date}.","Retirement income exclusion: people 55 or older, disabled, or a surviving spouse receiving a deceased person's retirement income exclude pensions, IRA, 401(k), 403(b), 457 and annuity income entirely. Military retirement is excluded at any age.","School district surtax: most Iowa school districts add a surtax, a percentage of your Iowa income tax, set by the district you lived in on December 31 (the IDR surtax table lists each district's rate). Some counties add an emergency medical services (EMS) surtax.","529 and ABLE: deduction up to {ia_529} per beneficiary account for ISave 529, Iowa Advisor 529 and IAble contributions (contributions made by April 30 can count for the prior year).","Energy: Iowa's solar energy system credit ended for systems installed after 2021 (verify); geothermal credits have also ended. Unused credits may carry forward; bring last year's IA 148."],
+"screening":[
+{"id":"ia_residency","q":"Were you an Iowa resident for only part of {tax_year}, or did you earn Iowa income while living in another state?","sheet":"ia","help":"Part-year residents and nonresidents file IA 126. Iowa has reciprocity with Illinois for wages."},
+{"id":"ia_retirement","q":"Were you (or your spouse) 55 or older, disabled, or a surviving spouse, and did you receive a pension, IRA, 401(k) or annuity, or military retirement?","sheet":"ia","help":"Iowa excludes all retirement income at 55 or older; military retirement at any age."},
+{"id":"ia_529","q":"Did you contribute to an Iowa 529 plan (ISave 529, Iowa Advisor 529) or an IAble account in {tax_year}?","sheet":"ia","help":"Deduction up to {ia_529} per beneficiary account."},
+{"id":"ia_credits","q":"Did you pay K-12 tuition or textbooks, childcare, or qualify for the federal earned income credit?","sheet":"ia","help":"Tuition and textbook credit up to {ia_tuition_max} per child, childcare credit, Iowa earned income credit ({ia_eitc_pct} of federal)."},
+{"id":"ia_use_tax","q":"Did you buy items online or out of state without paying Iowa sales tax?","sheet":"ia","help":"Iowa use tax is reported on the IA 1040."}
+],
+"sheets":[
+{
+"id":"ia",
+"tab":"Iowa",
+"title":"Iowa Information",
+"intro":"Only what Iowa treats differently from federal. Iowa wages and withholding are on the W-2 sheet; Iowa estimated payments go in the State columns on Payments & Prior Year.",
+"blocks":[
+{"type":"heading","text":"Residency"},
+{
+"type":"fields",
+"both":true,
+"rows":[
+{"label":"Iowa residency in {tax_year}","kind":"choice","options":["Full-year resident","Part-year resident","Nonresident with Iowa income"]},
+{"label":"Date you became a Iowa resident (if during {tax_year})","kind":"date"},
+{"label":"Date you stopped being a Iowa resident (if during {tax_year})","kind":"date"},
+{"label":"Iowa-source income while not a resident (wages, rental, business)","kind":"currency"},
+{"label":"Illinois resident working in Iowa (reciprocity)?","kind":"yesno","help":"Wages are taxed only by Illinois; give your employer Form 44-016."}
+]
+},
+{"type":"note","text":"Bring any other state's return. Iowa residents get a credit for income tax paid to another state (IA 130)."},
+{"type":"heading","text":"School district surtax"},
+{
+"type":"fields",
+"rows":[
+{"label":"Iowa school district you lived in on December 31, {tax_year} (name or 4-digit number)","help":"The district sets the surtax rate. Find it with the IDR school district lookup by address."},
+{"label":"County you lived in on December 31, {tax_year}","help":"Some counties add an EMS surtax."}
+]
+},
+{"type":"heading","text":"Retirement income"},
+{
+"type":"fields",
+"both":true,
+"rows":[
+{"label":"Date of birth (age 55 by December 31 qualifies)","kind":"date"},
+{"label":"Disabled, or a surviving spouse receiving a deceased person's retirement income?","kind":"yesno","help":"These also qualify for the exclusion before 55."},
+{"label":"Pension, IRA, 401(k), 403(b), 457 or annuity income","kind":"currency","help":"Fully excluded at 55 or older (nonqualified annuities and nonqualified deferred compensation don't count)."},
+{"label":"Military retirement or Survivor Benefit Plan income","kind":"currency","help":"Fully excluded in Iowa."},
+{"label":"Retired farmer: farm lease income or farm capital gains (55 or older)","kind":"currency","help":"Iowa has a separate exclusion for retired farmers."}
+]
+},
+{"type":"heading","text":"Other income Iowa treats differently"},
+{
+"type":"fields",
+"both":true,
+"rows":[
+{"label":"Interest from U.S. Treasury bonds or savings bonds","kind":"currency","help":"Not taxed by Iowa."},
+{"label":"Interest from other states' municipal bonds (and most Iowa municipal bonds)","kind":"currency","help":"Generally taxed by Iowa."},
+{"label":"Gain on sale of employer stock received as an employee-owner (ESOP)","kind":"currency","help":"Iowa excludes it from 2025."},
+{"label":"Active-duty or National Guard pay","kind":"currency","help":"Iowa excludes active-duty military pay."}
+]
+},
+{"type":"heading","text":"ISave 529, Iowa Advisor 529 and IAble contributions (one row per account)"},
+{
+"type":"table",
+"id":"ia_529",
+"rows":3,
+"total":true,
+"columns":[
+{"name":"Contributor","kind":"choice","width":12,"options":["You","Spouse","Joint"]},
+{"name":"Beneficiary","width":22},
+{"name":"Plan (ISave 529, Iowa Advisor, IAble)","width":24},
+{"name":"Contributed in {tax_year}","kind":"currency"},
+{"name":"Withdrawals not used for school","kind":"currency","width":18}
+]
+},
+{"type":"note","text":"Iowa deducts up to {ia_529} per beneficiary account. Contributions made by April 30 can be claimed for the prior year; note which year you want them to count. Contributions to other states' plans get no deduction."},
+{"type":"heading","text":"Credits"},
+{
+"type":"fields",
+"rows":[
+{"label":"Age 65 or older, or blind (you / spouse)","help":"Extra exemption credit of {ia_ex_extra} each."},
+{"label":"K-12 tuition and textbooks paid per child (school name)","help":"Credit of 25% of the first $2,000 per child, up to {ia_tuition_max}; includes homeschool textbooks and some activity fees."},
+{"label":"Childcare costs claimed federally (Form 2441)","kind":"yesno","help":"Iowa credit is a percentage of the federal credit when Iowa taxable income is under {ia_care_income}."},
+{"label":"Does anyone qualify for the federal earned income credit?","kind":"yesno","help":"Iowa earned income credit is {ia_eitc_pct} of the federal credit."},
+{"label":"Unused Iowa credits carried forward (solar, historic, other)","kind":"currency","help":"Bring last year's IA 148."}
+]
+},
+{"type":"heading","text":"Other Iowa items"},
+{
+"type":"fields",
+"rows":[
+{"label":"Online or out-of-state purchases with no Iowa sales tax (total price)","kind":"currency","help":"Use tax is reported on the IA 1040."},
+{"label":"Did any partnership or S corporation you own pay Iowa pass-through entity tax for you?","kind":"yesno","help":"Shown on the Iowa K-1; you claim a credit for it."},
+{"label":"Did you receive a refund of an earlier year's Iowa tax?","kind":"yesno"}
+]
+}
+]
+}
+],
+"documents":[
+{"std":"other_state_return","needs":["ia_residency"]},
+{"std":"military_retirement_sbp","needs":["ia_retirement"]},
+{"doc":"529 plan year-end statements","what":"Contributions and withdrawals for the year (for the state 529 deduction or credit)","from":"529 plan","needs":["ia_529"],"folder":"education","match":["529","isave","iowa advisor","iable"]},
+{"doc":"K-12 tuition and textbook receipts","what":"Tuition and textbook costs per child for the Iowa tuition and textbook credit","from":"School","needs":["ia_credits"],"folder":"education","match":["tuition","textbook"]},
+{"doc":"Prior-year Iowa tax credits schedule (IA 148)","what":"Last year's credit schedule, for carryforwards","from":"You / prior preparer","needs":["ia_credits"],"folder":"personal","match":["ia 148","ia148"]},
+{"std":"use_tax_receipts","needs":["ia_use_tax"]}
+]
+}

@@ -3,7 +3,7 @@
 Available for 2026: California (`CA/2026.json`), New York, New Jersey,
 Connecticut (`NY`, `NJ`, `CT`), Arizona, Colorado, Georgia, Illinois,
 North Carolina (`AZ`, `CO`, `GA`, `IL`, `NC`), Pennsylvania, Michigan, Massachusetts,
-Indiana (`PA`, `MI`, `MA`, `IN`), and Washington capital gains tax
+Indiana, Ohio (`PA`, `MI`, `MA`, `IN`, `OH`), Virginia (`VA`), and Washington capital gains tax
 (`WA/2026.json`). States with no income tax are listed in `no_income_tax/<year>.json`
 (code → name, plus one note); they get no sheet. The organizer takes a home `state`
 plus `other_states`, and adds each one's module in that order (see `build-workbook.md`).
@@ -52,9 +52,10 @@ Rules:
 - State values appear in their own group on the Limits sheet and get `Y_<key>` names.
 - `{placeholders}` in text can use any federal or state value key, plus `{tax_year}` and
   `{state_name}`.
-- Local income taxes (PA local EIT, Michigan cities, Indiana counties, NYC and Yonkers) go
+- Local income taxes (PA local EIT, Michigan cities, Indiana counties, Ohio cities and
+  school districts, NYC and Yonkers) go
   on the state's own sheet. The W-2 sheet has no local boxes, so a state with a local wage
-  tax adds a table for W-2 Boxes 18 to 20 (see `pa_local_w2`, `mi_city_w2`, `in_county_w2`).
+  tax adds a table for W-2 Boxes 18 to 20 (see `pa_local_w2`, `mi_city_w2`, `in_county_w2`, `oh_local_w2`).
 - A `choice` list's options, joined with commas, must stay under 255 characters (Excel's
   limit for a list validation). For a longer list, offer the common answers plus
   "Another ...", and list the rest in `help`.

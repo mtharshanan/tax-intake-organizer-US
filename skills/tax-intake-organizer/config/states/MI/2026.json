@@ -16,8 +16,8 @@
       "label": "Michigan personal exemption, per person",
       "value": 5900,
       "fmt": "currency",
-      "status": "verify",
-      "source": "MCL 206.30(2); $5,800 for 2025, indexed"
+      "status": "verified",
+      "source": "Michigan 2026 withholding guide: $5,900 (up from $5,800)"
     },
     {
       "key": "mi_special_exemption",
@@ -108,7 +108,7 @@
       "source": "City Income Tax Act"
     },
     {
-      "key": "detroit_res",
+      "key": "mi_detroit_res",
       "label": "Detroit income tax: residents",
       "value": 0.024,
       "fmt": "percent",
@@ -116,7 +116,7 @@
       "source": "University of Michigan 2026 withholding guide"
     },
     {
-      "key": "detroit_nonres",
+      "key": "mi_detroit_nonres",
       "label": "Detroit income tax: nonresidents",
       "value": 0.012,
       "fmt": "percent",
@@ -124,7 +124,7 @@
       "source": "University of Michigan 2026 withholding guide"
     },
     {
-      "key": "grand_rapids_res",
+      "key": "mi_grand_rapids_res",
       "label": "Grand Rapids income tax: residents",
       "value": 0.015,
       "fmt": "percent",
@@ -132,7 +132,7 @@
       "source": "University of Michigan 2026 withholding guide"
     },
     {
-      "key": "grand_rapids_nonres",
+      "key": "mi_grand_rapids_nonres",
       "label": "Grand Rapids income tax: nonresidents",
       "value": 0.0075,
       "fmt": "percent",
@@ -150,7 +150,7 @@
   ],
   "notes": [
     "Michigan: flat {mi_rate} starting from federal AGI, minus {mi_exemption} per person (verify). Social Security isn't taxed, and for {tax_year} the retirement and pension subtraction is fully phased in for everyone ({mi_retirement_single} single, {mi_retirement_joint} joint; verify).",
-    "City income tax: 24 Michigan cities tax residents and people who work there. Most charge {mi_city_res} for residents and {mi_city_nonres} for nonresidents; Detroit charges {detroit_res} / {detroit_nonres}, Grand Rapids {grand_rapids_res} / {grand_rapids_nonres}, and Highland Park and Saginaw are also higher (verify). The Detroit return is filed with the state; other cities have their own returns, often due April 30.",
+    "City income tax: 24 Michigan cities tax residents and people who work there. Most charge {mi_city_res} for residents and {mi_city_nonres} for nonresidents; Detroit charges {mi_detroit_res} / {mi_detroit_nonres}, Grand Rapids {mi_grand_rapids_res} / {mi_grand_rapids_nonres}, and Highland Park and Saginaw are also higher (verify). The Detroit return is filed with the state; other cities have their own returns, often due April 30.",
     "Energy: Michigan has no state income tax credit for home solar in {tax_year} (verify). Utility rebates generally follow the federal treatment."
   ],
   "screening": [

@@ -8,10 +8,10 @@
     {
       "key": "wa_cg_deduction",
       "label": "WA capital gains tax standard deduction (per return)",
-      "value": 278000,
+      "value": 290000,
       "fmt": "currency",
-      "status": "verify",
-      "source": "WA DOR capital gains tax page (2025 amount; 2026 inflation-adjusted amount not yet confirmed)"
+      "status": "verified",
+      "source": "WA DOR \"Do you owe capital gains tax?\" yearly table, 2026"
     },
     {
       "key": "wa_cg_rate",
@@ -26,32 +26,32 @@
       "label": "WA additional capital gains tax on gains over the tier threshold",
       "value": 0.029,
       "fmt": "percent",
-      "status": "verify",
-      "source": "SB 5813 (2025), from tax year 2025"
+      "status": "verified",
+      "source": "WA DOR special notice (June 2025): 7% plus 2.9% on gains over $1 million, from tax year 2025"
     },
     {
       "key": "wa_cg_tier_threshold",
       "label": "WA capital gains tier threshold (taxable gains over)",
       "value": 1000000,
       "fmt": "currency",
-      "status": "verify",
-      "source": "SB 5813 (2025)"
+      "status": "verified",
+      "source": "WA DOR special notice (June 2025)"
     },
     {
       "key": "wa_cg_charity_threshold",
       "label": "WA charitable deduction: donations above this amount count",
-      "value": 278000,
+      "value": 290000,
       "fmt": "currency",
-      "status": "verify",
-      "source": "WA DOR capital gains tax page (2025 amount; 2026 inflation-adjusted amount not yet confirmed)"
+      "status": "verified",
+      "source": "WA DOR \"Do you owe capital gains tax?\" yearly table, 2026"
     },
     {
       "key": "wa_cg_charity_cap",
       "label": "WA charitable deduction cap",
-      "value": 111000,
+      "value": 116000,
       "fmt": "currency",
-      "status": "verify",
-      "source": "WA DOR capital gains tax page (2025 amount; 2026 inflation-adjusted amount not yet confirmed)"
+      "status": "verified",
+      "source": "WA DOR \"Do you owe capital gains tax?\" yearly table, 2026"
     }
   ],
   "notes": [

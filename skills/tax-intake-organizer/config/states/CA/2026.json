@@ -89,8 +89,8 @@
       "label": "CA SDI / PFL employee rate (no wage cap since 2024)",
       "value": 0.013,
       "fmt": "percent",
-      "status": "verify",
-      "source": "EDD 2026 rates (reported Oct 2025); SB 951 removed the wage cap"
+      "status": "verified",
+      "source": "EDD Rates and Withholding: 1.3% for 2026, no wage limit (SB 951)"
     },
     {
       "key": "ca_mortgage_debt_limit",
@@ -150,11 +150,11 @@
     },
     {
       "key": "ca_pte_min_june",
-      "label": "CA pass-through entity (PTE) elective tax: minimum June 15 payment",
+      "label": "CA pass-through entity (PTE) elective tax: June 15 payment, at least the greater of $1,000 or 50% of last year's elective tax",
       "value": 1000,
       "fmt": "currency",
-      "status": "verify",
-      "source": "R&TC 19904; SB 132 (2025) extended the PTE tax through 2030"
+      "status": "verified",
+      "source": "FTB Tax News Flash, May 2026; R&TC 19904"
     },
     {
       "key": "ca_est_pct_q1",

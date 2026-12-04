@@ -40,8 +40,8 @@
       "label": "PA 529 / ABLE deduction per beneficiary, per taxpayer",
       "value": 19000,
       "fmt": "currency",
-      "status": "verify",
-      "source": "72 P.S. §7303(a.7); equals the federal annual gift exclusion ($19,000 for 2026)"
+      "status": "verified",
+      "source": "72 P.S. §7303(a.7); federal gift exclusion $19,000 for 2026 (Rev. Proc. 2025-32)"
     },
     {
       "key": "pa_wptc_pct",
@@ -56,8 +56,8 @@
       "label": "PA child and dependent care credit (share of federal credit)",
       "value": 1.0,
       "fmt": "percent",
-      "status": "verify",
-      "source": "72 P.S. §7314.1; 100% of the federal credit since 2022"
+      "status": "verified",
+      "source": "PA DOR: state credit equals 100 percent of the federal credit"
     },
     {
       "key": "pa_lst_max",
@@ -76,7 +76,7 @@
       "source": "53 P.S. §6924.301.1(f)"
     },
     {
-      "key": "phl_wage_res",
+      "key": "pa_phl_wage_res",
       "label": "Philadelphia Wage / Earnings Tax: residents (from July 1, 2026)",
       "value": 0.03735,
       "fmt": "percent",
@@ -84,7 +84,7 @@
       "source": "City of Philadelphia, Earnings Tax page"
     },
     {
-      "key": "phl_wage_nonres",
+      "key": "pa_phl_wage_nonres",
       "label": "Philadelphia Wage / Earnings Tax: nonresidents (from July 1, 2026)",
       "value": 0.03425,
       "fmt": "percent",
@@ -92,7 +92,7 @@
       "source": "City of Philadelphia, Earnings Tax page"
     },
     {
-      "key": "phl_wage_res_h1",
+      "key": "pa_phl_wage_res_h1",
       "label": "Philadelphia Wage Tax: residents (January to June 2026)",
       "value": 0.0374,
       "fmt": "percent",
@@ -100,7 +100,7 @@
       "source": "City of Philadelphia, rate table (from July 1, 2025)"
     },
     {
-      "key": "phl_wage_nonres_h1",
+      "key": "pa_phl_wage_nonres_h1",
       "label": "Philadelphia Wage Tax: nonresidents (January to June 2026)",
       "value": 0.0343,
       "fmt": "percent",
@@ -110,7 +110,7 @@
   ],
   "notes": [
     "Pennsylvania: flat {pa_rate} on eight classes of income. There is no standard deduction or personal exemption, a loss in one class can't offset income in another, and employee 401(k) and 403(b) deferrals are taxed when earned (W-2 Box 16 usually shows this). Social Security and retirement income received after retirement age aren't taxed.",
-    "Local earned income tax (EIT): almost every Pennsylvania municipality and school district taxes wages and net profits. The employer withholds using the PSD codes for where you live and where you work, and every resident with earned income files a local return with the local tax collector, usually by April 15. Philadelphia has its own Wage / Earnings Tax ({phl_wage_res} residents, {phl_wage_nonres} nonresidents from July 1, 2026) and School Income Tax on residents' investment income.",
+    "Local earned income tax (EIT): almost every Pennsylvania municipality and school district taxes wages and net profits. The employer withholds using the PSD codes for where you live and where you work, and every resident with earned income files a local return with the local tax collector, usually by April 15. Philadelphia has its own Wage / Earnings Tax ({pa_phl_wage_res} residents, {pa_phl_wage_nonres} nonresidents from July 1, 2026) and School Income Tax on residents' investment income.",
     "Local Services Tax: up to {pa_lst_max} a year, usually withheld by the employer where you work; people earning under {pa_lst_exempt} at that location can claim a refund or exemption.",
     "Energy: Pennsylvania has no state income tax credit for home solar in {tax_year} (verify). Utility and state rebates generally follow the federal treatment."
   ],
@@ -405,7 +405,7 @@
             {
               "label": "Childcare costs claimed federally (PA childcare credit)",
               "kind": "yesno",
-              "help": "Pennsylvania's credit is {pa_dep_care_pct} of the federal childcare credit (verify)."
+              "help": "Pennsylvania's credit is {pa_dep_care_pct} of the federal childcare credit."
             },
             {
               "label": "Age 65+, widow(er) 50+, or disabled and want the Property Tax/Rent Rebate (PA-1000)?",

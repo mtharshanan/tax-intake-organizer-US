@@ -81,16 +81,16 @@
       "label": "Empire State Child Credit per child under 4",
       "value": 1000,
       "fmt": "currency",
-      "status": "verify",
-      "source": "FY2026 budget; confirm 2026 amounts on Form IT-213"
+      "status": "verified",
+      "source": "NYS Tax Dept Empire State Child Credit page (2026: $1,000 under 4)"
     },
     {
       "key": "ny_esc_4to16",
       "label": "Empire State Child Credit per child age 4-16",
       "value": 500,
       "fmt": "currency",
-      "status": "verify",
-      "source": "FY2026 budget ($330 for 2025); confirm on Form IT-213"
+      "status": "verified",
+      "source": "NYS Tax Dept Empire State Child Credit page (2026: $500 age 4-16)"
     },
     {
       "key": "ny_eitc_pct",

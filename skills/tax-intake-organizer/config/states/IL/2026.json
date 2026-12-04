@@ -80,8 +80,8 @@
       "label": "Illinois Child Tax Credit (share of Illinois EITC)",
       "value": 0.4,
       "fmt": "percent",
-      "status": "verify",
-      "source": "35 ILCS 5/212.1; 40% for 2025"
+      "status": "verified",
+      "source": "35 ILCS 5/244 (40% for tax years from 2025); IDOR Bulletin FY 2026-15"
     }
   ],
   "notes": [

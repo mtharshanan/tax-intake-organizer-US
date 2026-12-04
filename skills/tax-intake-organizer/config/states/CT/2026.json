@@ -22,19 +22,35 @@
     },
     {
       "key": "ct_retire_agi_single",
-      "label": "Pension, IRA and Social Security fully exempt if AGI under (single / MFS / HoH)",
-      "value": 75000,
+      "label": "Pension, annuity and IRA income fully exempt if AGI under (single / MFS / HoH)",
+      "value": 100000,
       "fmt": "currency",
-      "status": "verify",
-      "source": "Conn. Gen. Stat. §12-701(a)(20)(B); phase-out above, check 2026"
+      "status": "verified",
+      "source": "CT DRS Tax Tips for Senior Citizens; Conn. Gen. Stat. §12-701(a)(20)(B)"
     },
     {
       "key": "ct_retire_agi_joint",
-      "label": "Pension, IRA and Social Security fully exempt if AGI under (joint)",
+      "label": "Pension, annuity and IRA income fully exempt if AGI under (joint)",
+      "value": 150000,
+      "fmt": "currency",
+      "status": "verified",
+      "source": "CT DRS Tax Tips for Senior Citizens"
+    },
+    {
+      "key": "ct_ss_agi_single",
+      "label": "Social Security fully exempt if AGI under (single / MFS)",
+      "value": 75000,
+      "fmt": "currency",
+      "status": "verified",
+      "source": "CT DRS Tax Tips for Senior Citizens"
+    },
+    {
+      "key": "ct_ss_agi_joint",
+      "label": "Social Security fully exempt if AGI under (joint / HoH / QSS)",
       "value": 100000,
       "fmt": "currency",
-      "status": "verify",
-      "source": "Conn. Gen. Stat. §12-701(a)(20)(B)"
+      "status": "verified",
+      "source": "CT DRS Tax Tips for Senior Citizens"
     },
     {
       "key": "ct_ira_pct",
@@ -57,8 +73,8 @@
       "label": "Property tax credit maximum (home and car tax)",
       "value": 300,
       "fmt": "currency",
-      "status": "verify",
-      "source": "Conn. Gen. Stat. §12-704c; check 2026 amount and eligibility"
+      "status": "verified",
+      "source": "CT DRS Tax Tips for Senior Citizens: $300 per return; Conn. Gen. Stat. §12-704c"
     },
     {
       "key": "ct_eitc_pct",
@@ -96,7 +112,7 @@
   "notes": [
     "Connecticut: residents file CT-1040; nonresidents and part-year residents file CT-1040NR/PY. Connecticut doesn't allow itemized deductions; its property tax credit covers home and car tax.",
     "Connecticut residents who work in New York get a credit for the New York tax (Schedule 2). Connecticut applies its own convenience of the employer rule to residents of states that have one, so New York residents working from home for a Connecticut employer can owe Connecticut tax.",
-    "Retirement income: pensions, annuities and IRA withdrawals ({ct_ira_pct} for {tax_year}) and Social Security are fully exempt below {ct_retire_agi_single} single / {ct_retire_agi_joint} joint AGI, with a phase-out above. Military retirement is fully exempt.",
+    "Retirement income: pensions, annuities and IRA withdrawals ({ct_ira_pct} for {tax_year}) are fully exempt below {ct_retire_agi_single} single / {ct_retire_agi_joint} joint AGI, and Social Security below {ct_ss_agi_single} single / {ct_ss_agi_joint} joint, with a phase-out above. Military retirement is fully exempt.",
     "Energy: Connecticut has no state income tax credit for home solar in {tax_year} (verify). Energize CT, Connecticut Green Bank and CHEAPR EV rebates generally follow the federal treatment. Solar systems are exempt from Connecticut property tax and sales tax."
   ],
   "screening": [
@@ -221,7 +237,7 @@
             {
               "label": "Pension and annuity income (not teacher or military)",
               "kind": "currency",
-              "help": "Exempt below {ct_retire_agi_single} single / {ct_retire_agi_joint} joint AGI (already on Retirement Income)."
+              "help": "Fully exempt below {ct_retire_agi_single} single / {ct_retire_agi_joint} joint AGI (already on Retirement Income)."
             },
             {
               "label": "IRA withdrawals",

@@ -247,16 +247,16 @@
       "label": "HSA limit, self-only coverage",
       "value": 4400,
       "fmt": "currency",
-      "status": "verify",
-      "source": "Rev. Proc. 2025-19 (from memory, confirm)"
+      "status": "verified",
+      "source": "Rev. Proc. 2025-19"
     },
     {
       "key": "hsa_family",
       "label": "HSA limit, family coverage",
       "value": 8750,
       "fmt": "currency",
-      "status": "verify",
-      "source": "Rev. Proc. 2025-19 (from memory, confirm)"
+      "status": "verified",
+      "source": "Rev. Proc. 2025-19"
     },
     {
       "key": "hsa_catchup",
@@ -268,7 +268,7 @@
     },
     {
       "key": "qcd_limit",
-      "label": "Qualified charitable distribution (QCD) limit, age 70\u00bd+",
+      "label": "Qualified charitable distribution (QCD) limit, age 70½+",
       "value": 111000,
       "fmt": "currency",
       "status": "verified",
@@ -285,10 +285,10 @@
     {
       "key": "educator_expense_max",
       "label": "Educator expense deduction max (per educator)",
-      "value": 300,
+      "value": 350,
       "fmt": "currency",
-      "status": "verify",
-      "source": "Indexed; $300 for 2022-2025"
+      "status": "verified",
+      "source": "Rev. Proc. 2025-32 sec. 4.12 (up from $300)"
     },
     {
       "key": "gift_exclusion",
@@ -327,8 +327,8 @@
       "label": "Child's unearned income before kiddie tax",
       "value": 2700,
       "fmt": "currency",
-      "status": "verify",
-      "source": "2 x $1,350 (Rev. Proc. 2025-32)"
+      "status": "verified",
+      "source": "Rev. Proc. 2025-32 sec. 4.02: 2 x $1,350"
     },
     {
       "key": "form_1099k_threshold",
@@ -343,14 +343,14 @@
       "label": "Social Security wage base",
       "value": 184500,
       "fmt": "currency",
-      "status": "verify",
-      "source": "SSA 2026 COLA release (from memory, confirm)"
+      "status": "verified",
+      "source": "SSA 2026 COLA fact sheet (Oct 2025)"
     },
     {
       "key": "energy_credits_status",
       "label": "Home energy credits (25C and 25D)",
       "value": "Ended for property placed in service after Dec 31, 2025; unused 25D credit from earlier years still carries forward",
-      "status": "verify",
+      "status": "statutory",
       "source": "OBBBA (P.L. 119-21) secs. 70505-70506; IRC 25D(c) carryforward"
     }
   ],

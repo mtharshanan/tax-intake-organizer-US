@@ -11,7 +11,8 @@
 >   Arizona, Colorado, Illinois, Georgia and North Carolina have short state sheets.
 >   Pennsylvania (local earned income tax, Local Services Tax, Philadelphia Wage Tax),
 >   Michigan (city income tax such as Detroit's), Massachusetts (4% surtax, health
->   coverage) and Indiana (county tax) have state sheets with their local taxes.
+>   coverage), Indiana (county tax) and Ohio (city and school district income tax) have
+>   state sheets with their local taxes. Virginia has a short state sheet.
 >   States with no income tax (AK, FL, NV, NH, SD, TN, TX, WY) need no state sheet;
 >   Washington gets a capital gains tax sheet only when it applies. If you moved during the
 >   year, the organizer includes each state. Other states get a placeholder sheet.
@@ -65,11 +66,12 @@ solar and geothermal credit (Form IT-255), and Colorado's heat pump and EV credi
 ## Supported years and states
 
 - Federal: tax year 2026
-- States: California; New York, New Jersey and Connecticut (see below); Arizona, Colorado, Georgia, Illinois and North Carolina (short
+- States: California; New York, New Jersey and Connecticut (see below); Arizona, Colorado, Georgia, Illinois, North Carolina and Virginia (short
   sheets: residency, income the state treats differently, state credits, use tax);
-  Pennsylvania, Michigan, Massachusetts and Indiana (the same, plus PA local earned income
+  Pennsylvania, Michigan, Massachusetts, Indiana and Ohio (the same, plus PA local earned income
   tax, Local Services Tax and Philadelphia Wage Tax; Michigan city income tax; the
-  Massachusetts 4% surtax and health coverage; Indiana county tax by January 1 residence);
+  Massachusetts 4% surtax and health coverage; Indiana county tax by January 1 residence;
+  Ohio city income tax (RITA, CCA or the city) and school district income tax, SD 100);
   Washington (capital gains tax); no-income-tax states Alaska,
   Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas and Wyoming (no state
   sheet, just a note). Other states get a placeholder sheet.
@@ -199,6 +201,8 @@ install **tax-intake-organizer-us**. It is never added on its own, and the
   confirm the email address. The plugin does not include or install connectors.
 - **No hooks, MCP servers, or background processes.** Nothing runs unless you ask
   Claude for an organizer or a folder check.
+- **The `dev/` folder is for maintainers.** It holds a test harness that checks the
+  data files before a release. The skill never reads or runs it.
 - **No network access of its own.** The plugin sends, uploads, or fetches nothing
   except through the connectors above when you ask.
 

@@ -11,8 +11,10 @@
 >   Arizona, Colorado, Illinois, Georgia and North Carolina have short state sheets.
 >   Pennsylvania (local earned income tax, Local Services Tax, Philadelphia Wage Tax),
 >   Michigan (city income tax such as Detroit's), Massachusetts (4% surtax, health
->   coverage), Indiana (county tax) and Ohio (city and school district income tax) have
->   state sheets with their local taxes. Virginia has a short state sheet.
+>   coverage), Indiana (county tax), Ohio (city and school district income tax), Maryland
+>   (county tax) and Missouri (Kansas City and St. Louis earnings tax) have state sheets
+>   with their local taxes. Virginia has a short state sheet; Minnesota (renter's credit)
+>   and Wisconsin (homestead credit, retirement subtraction) have state sheets too.
 >   States with no income tax (AK, FL, NV, NH, SD, TN, TX, WY) need no state sheet;
 >   Washington gets a capital gains tax sheet only when it applies. If you moved during the
 >   year, the organizer includes each state. Other states get a placeholder sheet.
@@ -72,6 +74,11 @@ solar and geothermal credit (Form IT-255), and Colorado's heat pump and EV credi
   tax, Local Services Tax and Philadelphia Wage Tax; Michigan city income tax; the
   Massachusetts 4% surtax and health coverage; Indiana county tax by January 1 residence;
   Ohio city income tax (RITA, CCA or the city) and school district income tax, SD 100);
+  Maryland (county tax by December 31 county, nonresident special tax, capital gains
+  surtax), Minnesota (renter's credit with the Certificate of Rent Paid, Social Security
+  and public pension subtractions, Child Tax Credit), Wisconsin (homestead credit, age 67
+  retirement subtraction) and Missouri (Kansas City and St. Louis earnings tax, pension and
+  Social Security subtractions, property tax credit);
   Washington (capital gains tax); no-income-tax states Alaska,
   Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas and Wyoming (no state
   sheet, just a note). Other states get a placeholder sheet.

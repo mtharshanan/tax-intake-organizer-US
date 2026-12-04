@@ -193,7 +193,15 @@ yourself.
 
 Claude refreshes the folder check, writes **00 For your preparer.txt** (shown to you
 first), and helps you share the folder or upload it to your preparer's portal. Any
-preparer can use it. Preparers who use the companion
+preparer can use it.
+
+**Preparer uses a client portal?** Tell Claude which one when it asks about your
+preparer (TaxDome, SmartVault, ShareFile, Canopy, your preparer's tax software portal,
+or another). At "share with my preparer", Claude suggests tidy names for files a portal
+would show badly, writes **00 Upload list for your preparer.txt** (the files to upload,
+grouped by category) and gives short upload steps for that portal. When you say the
+upload is done, it records it, so the next share lists only the new files. Nothing
+connects to the portal; you upload the files yourself. Preparers who use the companion
 [tax-preparer-assistant](https://github.com/mtharshanan/tax-preparer-assistant)
 plugin can leave a **00 TO-DO from your preparer** file and questions in your
 organizer; Claude reads them when you check your folder. The two plugins are separate

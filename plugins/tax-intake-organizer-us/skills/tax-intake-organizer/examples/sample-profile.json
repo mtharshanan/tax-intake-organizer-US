@@ -3,6 +3,7 @@
 "household_name":"Alex & Jordan Sample",
 "preparer":"",
 "preparer_email":"",
+"preparer_portal":"",
 "state":"CA",
 "answers":{"life_events":"No","dependents":"Yes","moved":"No","w2":"Yes","tips_overtime":"No","interest_div":"Yes","sold_investments":"Yes","crypto":"No","stock_comp":"Yes","retirement_dist":"No","social_security":"No","self_employed":"No","rental":"Yes","k1":"No","unemployment":"No","other_income":"No","foreign":"No","household_employee":"No","home":"Yes","home_sale":"No","car_loan":"Not sure","charity":"Yes","medical":"No","marketplace":"No","ira_contrib":"Yes","hsa":"Yes","trump_account":"No","childcare":"Yes","education":"No","educator":"No","estimated":"No","irs_letters":"No","vehicle_reg":"Yes","college_student":"No","plan_529":"Yes","business_entity":"Yes","gifts":"Yes","ca_residency":"No","ca_renter":"No","ca_income_adjust":"Yes","ca_credits":"Yes","ca_withholding":"No","ca_misc_ded":"Not sure","ca_coverage":"No","ca_use_tax":"Not sure","energy":"Not sure"},
 "prefill":{"first_name":["Alex","Jordan"],"last_name":["Sample","Sample"],"filing_status":"Married filing jointly","resident_state":"California"},

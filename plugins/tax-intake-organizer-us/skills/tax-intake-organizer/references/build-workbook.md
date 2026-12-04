@@ -283,7 +283,8 @@ for this year": the federal `notes` and each state's `notes` (placeholders fille
 ### Start Here (first sheet)
 
 - A1 "`<year>` Tax Organizer" (20 bold, 1F3864). A2 "Prepared for: <household_name or
-  'Your household'>" plus "   |   Preparer: <preparer>" if given (bold).
+  'Your household'>" plus "   |   Preparer: <preparer>" and "   |   Portal: <preparer_portal>" if
+  given (bold).
 - A3 (help style), only if there are states: "States: " + each state joined with "; ":
   its name, then ` (<start_label>)` if it has one, else ` (no state income tax return)`
   if `no_income_tax`, else ` (other state)` for any state after the first.
@@ -386,7 +387,8 @@ anything by row number or position**. Match by text, as below.
    0.8.0) would shift every answer after it.
 3. **Counts.** Carry `How many?` the same way, by matched question text.
 4. **Update the profile, then build.** Put the carried answers and counts into the
-   profile (anything the person tells you now wins), then build as usual. Answers and
+   profile (anything the person tells you now wins), with `Preparer:` and `Portal:` from
+   the old Start Here A2, then build as usual. Answers and
    counts decide which sheets are included and how many columns they get, so they must
    be in place before the sheets are drawn.
 5. **Typed input cells, sheet by sheet.** A typed cell is an input-style cell (fill

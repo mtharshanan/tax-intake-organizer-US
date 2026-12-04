@@ -18,14 +18,9 @@ Claude builds the workbook itself with the built-in `xlsx` skill, following
 - **Year-specific numbers** (limits, thresholds, due dates) live in
   `config/federal/<year>.json`. Supported years: whatever files exist there.
 - **State sections** live in `config/states/<ST>/<year>.json`. If the state has no module for that year, the builder
-  adds a placeholder state sheet; say so. California (`CA`), New York (`NY`), New Jersey
-  (`NJ`), Connecticut (`CT`), Arizona (`AZ`), Colorado (`CO`), Georgia
-  (`GA`), Illinois (`IL`), North Carolina (`NC`), Pennsylvania (`PA`), Michigan (`MI`),
-  Massachusetts (`MA`), Indiana (`IN`), Virginia (`VA`), Ohio (`OH`), Maryland (`MD`),
-  Minnesota (`MN`), Wisconsin (`WI`), Missouri (`MO`), Utah (`UT`), Kentucky (`KY`),
-  Idaho (`ID`), Mississippi (`MS`), Iowa (`IA`), Oregon (`OR`), South Carolina (`SC`),
-  Alabama (`AL`), Louisiana (`LA`), the District of Columbia (`DC`) and Washington
-  (`WA`, capital gains tax) are available for 2026. PA, MI, IN, OH, MD, MO, KY, OR and AL sheets also collect
+  adds a placeholder state sheet; say so. 2026 modules: CA, NY, NJ, CT, AZ, CO, GA, IL,
+  NC, PA, MI, MA, IN, VA, OH, MD, MN, WI, MO, UT, KY, ID, MS, IA, OR, SC, AL, LA, DC and
+  WA (capital gains tax only). PA, MI, IN, OH, MD, MO, KY, OR and AL sheets also collect
   local tax (PA local earned income tax and Philadelphia Wage Tax, Michigan city tax,
   Indiana county tax, Ohio city and school district tax, Maryland county tax, Kansas City
   and St. Louis earnings tax, Kentucky city and county occupational license tax, Portland
@@ -61,8 +56,9 @@ Ask these together in one message, not one at a time:
    - Rough numbers of W-2s, dependents and brokerage accounts (blank rows).
 5. **Your preparer** (optional): "Do you work with a tax preparer or CPA? Their name and
    email help me tailor the handoff at the end." A name goes on the Start Here sheet; the
-   email is kept in the profile only, for the share step. "No preparer" or "not yet" is
-   fine; skip it.
+   email is kept in the profile only, for the share step. Also ask: "Do they use a client
+   portal? (TaxDome, SmartVault, ShareFile, Canopy, their tax software's portal, or
+   other; a link if you have one.)" "No preparer" or "not yet" is fine; skip it.
 
 If they just want a blank organizer to hand to clients, skip the interview and build
 with every sheet included and no answers.
@@ -74,7 +70,8 @@ Never carry another person's answers, names, or numbers into a new organizer. Th
 
 Write a profile JSON (same shape as `examples/sample-profile.json`):
 
-- `household_name`, optional `preparer` (name) and `preparer_email`
+- `household_name`, optional `preparer` (name), `preparer_email`, `preparer_portal`
+  (portal name) and `preparer_portal_link`
 - `state`: two-letter code of the home state on Dec 31 (its module's screening ids go in
   `answers` too)
 - `other_states`: list of other states they lived in or earned income from this year
@@ -120,13 +117,9 @@ even if the person offers them. The organizer asks for the last 4 digits only.
 
 ## Step 3 — Verify
 
-Recalculate with the `xlsx` skill and confirm `total_errors: 0`, then run the checks at
-the end of `references/build-workbook.md` (no leftover placeholders, Needed? matches the
-answers, column counts match, every sheet link is in the `location` form and the person
-is asked to click two of them in Google Sheets, Files Received lists every folder file
-once with a working link and the checklist's Files counts match, the Limits sheet built even where `fmt`, `status` or `source` is missing, and
-after a rebuild the carried-over typed cells match the old workbook except for sheets
-reported as changed).
+Recalculate with the `xlsx` skill until `total_errors: 0`, then run every check in
+`references/build-workbook.md` section 6 (it lists them all, including the sheet-link
+form, Files Received counts, Limits values without `fmt` and rebuild carry-over).
 
 ## Step 4 — Hand off
 
@@ -182,7 +175,8 @@ document. Don't delete, share, or change permissions on any file; ask before mov
 
 When the person says "share with my preparer" (or asks how to send everything), follow
 `references/preparer-handoff.md`: refresh the folder check, write
-`00 For your preparer.txt` (show it first), and help them share the folder or upload it.
+`00 For your preparer.txt` (show it first), and help them share the folder or, for a
+portal, upload it from an upload list that later lists only new files.
 Any preparer can use it; no plugin is needed on their side.
 
 If the folder has a `00 TO-DO from your preparer.xlsx` or the organizer has a
@@ -212,15 +206,11 @@ touches the year file.
 
 ## Reference files
 
-- `references/build-workbook.md` — how to build the workbook from the data files: merge
-  rules, styles, internal links, every block type, the fixed sheets, the final checks,
-  and rebuilding a filled-in organizer.
-- `references/workbook-layout.md` — what each sheet collects and how the formulas link.
-- `references/document-folder.md` — Tax folder setup, storage targets, privacy rules,
-  and the document crosscheck.
-- `references/helpers.md` — adding and removing helpers, the invite email, joining an
-  existing folder, and working on the same organizer at once.
-- `references/preparer-handoff.md` — sharing with a preparer, the For your preparer
-  summary, and reading the preparer's To-Do list and questions.
-- `references/file-contract.md` — the files shared with the optional
-  tax-preparer-assistant plugin (identical copy in both repositories).
+- `references/build-workbook.md`: building, checking and rebuilding the workbook.
+- `references/workbook-layout.md`: what each sheet collects and how formulas link.
+- `references/document-folder.md`: Tax folder setup, storage, privacy, crosscheck.
+- `references/helpers.md`: helpers, the invite email, joining a folder, shared editing.
+- `references/preparer-handoff.md`: sharing with a preparer, portal uploads, the summary,
+  and the preparer's To-Do list and questions.
+- `references/file-contract.md`: files shared with the optional tax-preparer-assistant
+  plugin (identical copy in both repositories).

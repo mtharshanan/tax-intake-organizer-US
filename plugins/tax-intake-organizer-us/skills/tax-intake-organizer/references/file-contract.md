@@ -17,6 +17,7 @@ Tax-<year>/
   00 TO-DO from your preparer.xlsx                  written by the preparer plugin
   00 For your preparer.txt                          written by the organizer's share step
   00 For helpers.txt                                written by the organizer's add-a-helper step
+  00 Upload list for your preparer.txt              written by the share step, portal only
   01 Personal & Prior Year/ ... 09 Unsorted/        document subfolders
 ```
 
@@ -42,6 +43,14 @@ Tax-<year>/
   emails, amounts or identifiers. It is not a tax document; readers skip it, as they
   skip the other `00` files. Files in the subfolders may have been added by a helper
   rather than the client.
+- **Portal uploads** (addition within contract version 1, organizer 0.18). When the
+  preparer uses a client portal, the client uploads files there themselves; nothing
+  connects to the portal. The organizer writes `00 Upload list for your preparer.txt`:
+  the files to upload, grouped by subfolder name without its number (`Income`,
+  `Investments` ...), and an `Uploaded earlier:` part with each confirmed upload's date
+  and files, so later uploads hold only new files. File names only, no amounts or
+  identifiers. Uploaded files usually arrive without their subfolders, so readers
+  identify them by name; readers skip this file as a document.
 - **Files the preparer plugin saves** are named `<Form> - <Payer> - <Person>.<ext>`
   (any unknown part dropped), the same pattern the organizer suggests to clients. A
   corrected or amended slip saved next to the original adds ` - corrected`

@@ -117,38 +117,27 @@ and save the organizer in the `Tax-<year>` root under the START HERE name, and a
 `What goes here.txt` in each subfolder. Leave any folder or file that already exists
 alone; never overwrite.
 
-**Google Drive** (Google Drive connector)
+**Google Drive or OneDrive** (Google Drive or Microsoft 365 connector)
 
-1. Find the parent folder by name (search with `mimeType = 'application/vnd.google-apps.folder'`
-   and `title contains '<name>'`), or use My Drive (`root`). Confirm with the person if
-   there's more than one match.
-2. Check whether `Tax-<year>` already exists under that parent; reuse it if so.
-3. Create `Tax-<year>` and each subfolder with mime type
-   `application/vnd.google-apps.folder` and the right parent id. Skip ones that exist.
-4. Upload the organizer `.xlsx` into the `Tax-<year>` folder itself, named
-   the START HERE workbook name (content mime type
-   `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`). Keep it as
-   Excel by default (`disableConversionToGoogleType: true`). If the person prefers a
-   Google Sheet, upload with conversion on and tell them that conditional colors and
-   some data validation may look different. Either way, tell them the Start Here and
-   Screening sheet links jump to tabs only in Excel or in a converted Google Sheet, not in
-   the `.xlsx` opened directly in Google Sheets (`build-workbook.md`, "Internal links").
-   The Files Received links (web addresses) work in both.
-5. Upload the guide into the `Tax-<year>` folder as `start_files.guide` with the
-   guide text as content (`text/plain`,
-   `disableConversionToGoogleType: true`, so it stays a .txt file).
-6. Optionally upload each folder's "What goes here" text as a small text file.
-
-**OneDrive** (Microsoft 365 connector)
-
-1. Find the parent folder by name (folder search), or use the OneDrive root. Note its
-   drive id and item id.
-2. Create `Tax-<year>`, then each subfolder, one level per call, with conflict behavior
-   `fail`; if one already exists, look it up and reuse it.
-3. Upload the organizer `.xlsx` into the `Tax-<year>` folder itself, named
-   the START HERE workbook name, as base64 (it is well under the 1 MB upload limit), and the
-   guide as `start_files.guide` with the guide text as content. Never use `replace` on
-   an existing file without asking.
+1. Find the parent folder by name (Drive: search `mimeType =
+   'application/vnd.google-apps.folder'` and `title contains '<name>'`; OneDrive: folder
+   search, noting drive id and item id), or use the root (`root` in Drive). Confirm with
+   the person if there's more than one match.
+2. Create `Tax-<year>`, then each subfolder, reusing any that exist (Drive: mime type
+   `application/vnd.google-apps.folder` with the parent id; OneDrive: one level per call,
+   conflict behavior `fail`, then look up and reuse).
+3. Upload into the `Tax-<year>` folder itself: the organizer `.xlsx` under the START
+   HERE name, and the guide as `start_files.guide` with the guide text as content (and
+   optionally each "What goes here" text). Drive: content type
+   `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet` for the
+   organizer, `text/plain` for text files, `disableConversionToGoogleType: true`, so
+   both stay Excel and .txt. OneDrive: base64 (well under its 1 MB upload limit); never
+   `replace` an existing file without asking.
+4. Drive only: if the person prefers a Google Sheet, upload the organizer with
+   conversion on and tell them conditional colors and some data validation may look
+   different. Either way, the Start Here and Screening links jump to tabs only in Excel
+   or a converted Google Sheet, not an `.xlsx` opened directly in Google Sheets
+   (`build-workbook.md`, "Internal links"); the Files Received links work in both.
 
 Give the person a link to the new folder and tell them to open the READ ME FIRST guide
 and the START HERE workbook at the top of it.
@@ -181,7 +170,8 @@ each file, only; never download or read content):
 
 Skip: files in `ignore_files` (`folders.json`), names starting with `.` or `~$`, the
 START HERE workbook, the READ ME FIRST guide, `00 For helpers.txt`,
-`00 For your preparer.txt` and `00 TO-DO from your preparer.xlsx` in the root, and anything inside an old
+`00 For your preparer.txt`, `00 Upload list for your preparer.txt` and
+`00 TO-DO from your preparer.xlsx` in the root, and anything inside an old
 `00 Organizer` subfolder.
 
 **2. Recognise each file by its name.** Make a compact form of a text: lower-case it and

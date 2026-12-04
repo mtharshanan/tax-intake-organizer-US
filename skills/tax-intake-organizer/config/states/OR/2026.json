@@ -1,0 +1,662 @@
+{
+  "state": "OR",
+  "name": "Oregon",
+  "tax_year": 2026,
+  "values": [
+    {
+      "key": "or_top_rate",
+      "label": "Oregon top income tax rate (rates are 4.75%, 6.75%, 8.75% and 9.9%)",
+      "value": 0.099,
+      "fmt": "percent",
+      "status": "statutory",
+      "source": "ORS 316.037"
+    },
+    {
+      "key": "or_top_single",
+      "label": "Oregon 9.9% bracket starts at taxable income over (single)",
+      "value": 125000,
+      "fmt": "currency",
+      "status": "statutory",
+      "source": "ORS 316.037 (top bracket not indexed); OR-ESTIMATE 2026 Chart S"
+    },
+    {
+      "key": "or_top_joint",
+      "label": "Oregon 9.9% bracket starts at taxable income over (joint)",
+      "value": 250000,
+      "fmt": "currency",
+      "status": "statutory",
+      "source": "ORS 316.037; OR-ESTIMATE 2026 Chart J"
+    },
+    {
+      "key": "or_std_single",
+      "label": "Oregon standard deduction (single or married filing separately)",
+      "value": 2900,
+      "fmt": "currency",
+      "status": "verify",
+      "source": "OR DOR Publication OR-ESTIMATE 2026 (estimated indexed figures for 2026); confirm in the 2026 Form OR-40 instructions"
+    },
+    {
+      "key": "or_std_joint",
+      "label": "Oregon standard deduction (married filing jointly)",
+      "value": 5800,
+      "fmt": "currency",
+      "status": "verify",
+      "source": "OR DOR Publication OR-ESTIMATE 2026 (estimated indexed figures for 2026); confirm in the 2026 Form OR-40 instructions"
+    },
+    {
+      "key": "or_std_hoh",
+      "label": "Oregon standard deduction (head of household)",
+      "value": 4650,
+      "fmt": "currency",
+      "status": "verify",
+      "source": "OR DOR Publication OR-ESTIMATE 2026 (estimated indexed figures for 2026); confirm in the 2026 Form OR-40 instructions"
+    },
+    {
+      "key": "or_exemption_credit",
+      "label": "Personal exemption credit (per exemption)",
+      "value": 260,
+      "fmt": "currency",
+      "status": "verify",
+      "source": "OR DOR Publication OR-ESTIMATE 2026 (estimated indexed figures for 2026); confirm in the 2026 Form OR-40 instructions"
+    },
+    {
+      "key": "or_exemption_limit_single",
+      "label": "Personal exemption credit: none if federal AGI is over (single)",
+      "value": 100000,
+      "fmt": "currency",
+      "status": "statutory",
+      "source": "ORS 316.085; OR-ESTIMATE 2026"
+    },
+    {
+      "key": "or_exemption_limit_joint",
+      "label": "Personal exemption credit: none if federal AGI is over (joint, head of household)",
+      "value": 200000,
+      "fmt": "currency",
+      "status": "statutory",
+      "source": "ORS 316.085; OR-ESTIMATE 2026"
+    },
+    {
+      "key": "or_fed_tax_sub",
+      "label": "Federal income tax subtraction maximum (phases out with income)",
+      "value": 8750,
+      "fmt": "currency",
+      "status": "verify",
+      "source": "OR DOR Publication OR-ESTIMATE 2026 (estimated indexed figures for 2026); confirm in the 2026 Form OR-40 instructions"
+    },
+    {
+      "key": "or_529_credit",
+      "label": "Oregon 529 college savings or ABLE credit maximum (single)",
+      "value": 190,
+      "fmt": "currency",
+      "status": "verified",
+      "source": "OR DOR, Tax benefits for families: 2026 credit limit $190 ($380 joint)"
+    },
+    {
+      "key": "or_529_credit_joint",
+      "label": "Oregon 529 college savings or ABLE credit maximum (joint)",
+      "value": 380,
+      "fmt": "currency",
+      "status": "verified",
+      "source": "OR DOR, Tax benefits for families"
+    },
+    {
+      "key": "or_kids_credit",
+      "label": "Oregon Kids Credit per child under 6 (up to 5 children)",
+      "value": 1050,
+      "fmt": "currency",
+      "status": "verify",
+      "source": "OR DOR, Tax benefits for families: 2025 figure ($1,050, full credit at modified AGI up to $26,550); 2026 amount indexed"
+    },
+    {
+      "key": "or_transit_rate",
+      "label": "Statewide transit tax withheld from wages",
+      "value": 0.001,
+      "fmt": "percent",
+      "status": "statutory",
+      "source": "ORS 320.550"
+    },
+    {
+      "key": "or_shs_rate",
+      "label": "Metro Supportive Housing Services (SHS) tax rate",
+      "value": 0.01,
+      "fmt": "percent",
+      "status": "verified",
+      "source": "City of Portland Revenue Division, Personal Income Tax Rates and Exemption Thresholds"
+    },
+    {
+      "key": "or_shs_single",
+      "label": "Metro SHS tax: applies to Metro taxable income over (single)",
+      "value": 128000,
+      "fmt": "currency",
+      "status": "verified",
+      "source": "City of Portland Revenue Division, Personal Income Tax Rates and Exemption Thresholds (indexed from 2026)"
+    },
+    {
+      "key": "or_shs_joint",
+      "label": "Metro SHS tax: applies to Metro taxable income over (joint)",
+      "value": 205000,
+      "fmt": "currency",
+      "status": "verified",
+      "source": "City of Portland Revenue Division, Personal Income Tax Rates and Exemption Thresholds (indexed from 2026)"
+    },
+    {
+      "key": "or_pfa_rate",
+      "label": "Multnomah County Preschool for All (PFA) tax rate (plus the same again over the higher threshold)",
+      "value": 0.015,
+      "fmt": "percent",
+      "status": "verified",
+      "source": "City of Portland Revenue Division, Personal Income Tax Rates and Exemption Thresholds"
+    },
+    {
+      "key": "or_pfa_single",
+      "label": "PFA tax: applies to Multnomah County taxable income over (single)",
+      "value": 125000,
+      "fmt": "currency",
+      "status": "verified",
+      "source": "City of Portland Revenue Division, Personal Income Tax Rates and Exemption Thresholds (not indexed)"
+    },
+    {
+      "key": "or_pfa_joint",
+      "label": "PFA tax: applies to Multnomah County taxable income over (joint)",
+      "value": 200000,
+      "fmt": "currency",
+      "status": "verified",
+      "source": "City of Portland Revenue Division, Personal Income Tax Rates and Exemption Thresholds"
+    },
+    {
+      "key": "or_pfa_high_single",
+      "label": "PFA tax: extra 1.5% on income over (single)",
+      "value": 250000,
+      "fmt": "currency",
+      "status": "verified",
+      "source": "City of Portland Revenue Division, Personal Income Tax Rates and Exemption Thresholds"
+    },
+    {
+      "key": "or_pfa_high_joint",
+      "label": "PFA tax: extra 1.5% on income over (joint)",
+      "value": 400000,
+      "fmt": "currency",
+      "status": "verified",
+      "source": "City of Portland Revenue Division, Personal Income Tax Rates and Exemption Thresholds"
+    },
+    {
+      "key": "or_arts_tax",
+      "label": "Portland Arts Tax per adult resident with income",
+      "value": 35,
+      "fmt": "currency",
+      "status": "statutory",
+      "source": "Portland City Code 5.73"
+    },
+    {
+      "key": "or_kicker_pct",
+      "label": "2023-25 kicker credit, claimed on the 2025 return (share of 2024 tax)",
+      "value": 0.09863,
+      "fmt": "percent",
+      "status": "verified",
+      "source": "OR DOR kicker page: 9.863% on 2025 returns; no kicker on even-year returns"
+    },
+    {
+      "key": "or_due_date",
+      "label": "Oregon, Metro SHS and Multnomah PFA returns due",
+      "value": "April 15, 2027",
+      "status": "statutory",
+      "source": "ORS 314.385; Portland Revenue Division"
+    }
+  ],
+  "notes": [
+    "Oregon: rates of 4.75% to 9.9%; the top rate starts at {or_top_single} of taxable income ({or_top_joint} joint). Standard deduction {or_std_single} single, {or_std_joint} joint, {or_std_hoh} head of household, plus a personal exemption credit of {or_exemption_credit} each (none above {or_exemption_limit_single} AGI single, {or_exemption_limit_joint} joint). Oregon lets you subtract part of your federal income tax (up to {or_fed_tax_sub}). Form OR-40 (OR-40-P part-year, OR-40-N nonresident) is due {or_due_date}.",
+    "Kicker: the 2023-25 kicker (9.863% of 2024 tax) was claimed on the 2025 return. There is no kicker on the {tax_year} return. If you itemized on your 2025 federal return, the kicker shows up as a state refund on a {tax_year} Form 1099-G.",
+    "Portland area: Metro SHS tax ({or_shs_rate} over {or_shs_single} single / {or_shs_joint} joint, indexed from 2026) and Multnomah County PFA tax ({or_pfa_rate} over {or_pfa_single} / {or_pfa_joint}, another 1.5% over {or_pfa_high_single} / {or_pfa_high_joint}) are filed with the City of Portland Revenue Division, not on the Oregon return. Nonresidents, including Washington residents, owe them on income from work done inside Metro or the county. Portland residents also pay the {or_arts_tax} Arts Tax.",
+    "Washington residents working in Oregon: there's no reciprocity, so Oregon taxes the wages for days worked in Oregon (Form OR-40-N). Days working from home in Washington aren't Oregon income; keep a work-day log.",
+    "Statewide transit tax: {or_transit_rate} of wages, withheld by employers for Oregon residents (wherever they work) and nonresidents working in Oregon; usually in W-2 Box 14. Self-employed people in the TriMet or Lane Transit districts pay a separate self-employment transit tax.",
+    "Retirement: Oregon doesn't tax Social Security. Federal pensions for service before October 1, 1991 can be partly subtracted, and a retirement income credit helps lower-income retirees. Military retirement is taxed, except for service before October 1991. Oregon has no sales tax, so there's no use tax.",
+    "Energy: Oregon's residential energy tax credit ended in 2017. Oregon Solar + Storage Rebate Program payments and utility (Energy Trust) incentives generally aren't Oregon income; bring the rebate letters (verify)."
+  ],
+  "screening": [
+    {
+      "id": "or_residency",
+      "q": "Were you an Oregon resident for only part of {tax_year}, or did you work in Oregon while living in another state (for example Washington)?",
+      "sheet": "or",
+      "help": "Part-year residents file OR-40-P and nonresidents OR-40-N. Oregon taxes wages for days worked in Oregon; Washington residents commuting to Portland owe Oregon tax."
+    },
+    {
+      "id": "or_local",
+      "q": "Did you live or work in the Portland area (Metro region or Multnomah County) and have income over {or_pfa_single} ({or_pfa_joint} joint), or live in the City of Portland?",
+      "sheet": "or",
+      "help": "Metro SHS and Multnomah PFA taxes apply above these income levels, including to nonresidents who work there. Portland residents pay the {or_arts_tax} Arts Tax."
+    },
+    {
+      "id": "or_retirement",
+      "q": "Did you receive a federal or military pension, other pension or IRA income, or Social Security?",
+      "sheet": "or",
+      "help": "Social Security isn't taxed; federal and military pensions for service before October 1991 can be partly subtracted; retirement income credit for lower incomes."
+    },
+    {
+      "id": "or_credits",
+      "q": "Did you contribute to an Oregon 529 or ABLE account, have children under 6, or pay childcare?",
+      "sheet": "or",
+      "help": "529/ABLE credit up to {or_529_credit} ({or_529_credit_joint} joint), Oregon Kids Credit, Working Family Household and Dependent Care Credit."
+    }
+  ],
+  "sheets": [
+    {
+      "id": "or",
+      "tab": "Oregon",
+      "title": "Oregon Information",
+      "intro": "Only what Oregon treats differently from federal, plus the Portland-area local income taxes. Oregon wages and withholding are on the W-2 sheet; Oregon estimated payments go in the State columns on Payments & Prior Year.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Residency"
+        },
+        {
+          "type": "fields",
+          "both": true,
+          "rows": [
+            {
+              "label": "Oregon residency in {tax_year}",
+              "kind": "choice",
+              "options": [
+                "Full-year resident",
+                "Part-year resident",
+                "Nonresident with Oregon income"
+              ]
+            },
+            {
+              "label": "Date you became an Oregon resident (if during {tax_year})",
+              "kind": "date"
+            },
+            {
+              "label": "Date you stopped being an Oregon resident (if during {tax_year})",
+              "kind": "date"
+            },
+            {
+              "label": "State you lived in while not an Oregon resident",
+              "kind": "text",
+              "help": "Washington residents still owe Oregon tax on work done in Oregon; there's no reciprocity."
+            },
+            {
+              "label": "Nonresident: days worked physically in Oregon in {tax_year}",
+              "kind": "number",
+              "help": "Used to split wages between Oregon and your home state. Days working from home outside Oregon don't count."
+            },
+            {
+              "label": "Nonresident: total days worked in {tax_year}",
+              "kind": "number"
+            },
+            {
+              "label": "Oregon-source income while not a resident (rental, business, sale of Oregon property)",
+              "kind": "currency"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Bring any other state's return. Oregon residents get a credit for tax paid to another state on the same income; Washington has no income tax, so Washington residents pay Oregon tax on Oregon wages with no offset."
+        },
+        {
+          "type": "heading",
+          "text": "Portland-area local income taxes (Metro SHS, Multnomah PFA, Portland Arts Tax)"
+        },
+        {
+          "type": "fields",
+          "both": true,
+          "rows": [
+            {
+              "label": "Did you live inside the Metro district (most of Multnomah, Washington and Clackamas counties) on any day in {tax_year}?",
+              "kind": "choice",
+              "options": [
+                "Yes - all year",
+                "Part of the year",
+                "No",
+                "Not sure"
+              ],
+              "help": "Metro's address lookup tool shows whether an address is inside the district."
+            },
+            {
+              "label": "Did you live in Multnomah County on any day in {tax_year}?",
+              "kind": "choice",
+              "options": [
+                "Yes - all year",
+                "Part of the year",
+                "No"
+              ]
+            },
+            {
+              "label": "Did you live in the City of Portland on April 1, {tax_year} (Arts Tax)?",
+              "kind": "yesno",
+              "help": "Each Portland resident 18 or older with income over $1,000 owes {or_arts_tax}, unless household income is below the federal poverty level."
+            },
+            {
+              "label": "Nonresident of Metro or the county: days worked physically inside Metro / Multnomah County",
+              "kind": "number",
+              "help": "Nonresidents owe SHS and PFA only on income from work done inside the district or county."
+            },
+            {
+              "label": "Self-employment, rental or partnership income from inside Metro or Multnomah County",
+              "kind": "currency"
+            },
+            {
+              "label": "Did your employer withhold SHS or PFA tax?",
+              "kind": "choice",
+              "options": [
+                "Yes",
+                "Partly",
+                "No",
+                "Not sure"
+              ],
+              "help": "Employers must withhold only above $200,000 of wages or if you opted in; otherwise you may need quarterly estimates."
+            },
+            {
+              "label": "Did you make SHS or PFA estimated payments for {tax_year}?",
+              "kind": "currency",
+              "help": "Paid to the City of Portland Revenue Division (Portland Revenue Online)."
+            },
+            {
+              "label": "Did you pay the {tax_year} Portland Arts Tax?",
+              "kind": "yesno"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Oregon and local tax on your W-2s (Box 14 transit tax, Boxes 18 to 20 local tax)"
+        },
+        {
+          "type": "table",
+          "id": "or_local_w2",
+          "rows": 4,
+          "total": true,
+          "columns": [
+            {
+              "name": "Person",
+              "kind": "choice",
+              "width": 10,
+              "options": [
+                "You",
+                "Spouse"
+              ]
+            },
+            {
+              "name": "Employer",
+              "kind": "text",
+              "width": 22
+            },
+            {
+              "name": "Locality (OR STT, METRO SHS, MULTCO PFA)",
+              "kind": "text",
+              "width": 26
+            },
+            {
+              "name": "Box 18 Local wages",
+              "kind": "currency"
+            },
+            {
+              "name": "Box 19 Local tax withheld",
+              "kind": "currency"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "The statewide transit tax ({or_transit_rate}) is usually in W-2 Box 14 as OR STT. SHS and PFA withholding may be in Box 14 or Boxes 18 to 20. Enter each line."
+        },
+        {
+          "type": "heading",
+          "text": "Income Oregon treats differently"
+        },
+        {
+          "type": "fields",
+          "both": true,
+          "rows": [
+            {
+              "label": "Federal pension (civil service or military): service before October 1, 1991",
+              "kind": "text",
+              "help": "Part of a federal pension for service before October 1991 can be subtracted. Ask the plan for a service history if you don't have it."
+            },
+            {
+              "label": "Military pay earned outside Oregon, or active-duty pay",
+              "kind": "currency",
+              "help": "Partly or fully subtracted in Oregon."
+            },
+            {
+              "label": "Interest from U.S. Treasury bonds or savings bonds",
+              "kind": "currency",
+              "help": "Not taxed by Oregon."
+            },
+            {
+              "label": "Interest from other states' municipal bonds",
+              "kind": "currency",
+              "help": "Taxed by Oregon (added back)."
+            },
+            {
+              "label": "Oregon 529 or ABLE withdrawals not used for school or disability costs",
+              "kind": "currency",
+              "help": "Earlier credits may have to be added back."
+            },
+            {
+              "label": "Kicker credit or Oregon refund received in {tax_year} (1099-G)",
+              "kind": "currency",
+              "help": "Taxable federally only if you itemized in the year it relates to; Oregon subtracts it."
+            },
+            {
+              "label": "Did you claim the federal deductions for tips, overtime, car loan interest or the senior deduction?",
+              "kind": "yesno",
+              "help": "Oregon's treatment of these new federal deductions was under review for {tax_year} (verify)."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Oregon 529 college savings and ABLE contributions"
+        },
+        {
+          "type": "table",
+          "id": "or_529",
+          "rows": 3,
+          "total": true,
+          "columns": [
+            {
+              "name": "Contributor",
+              "kind": "choice",
+              "width": 12,
+              "options": [
+                "You",
+                "Spouse",
+                "Joint"
+              ]
+            },
+            {
+              "name": "Beneficiary",
+              "kind": "text",
+              "width": 22
+            },
+            {
+              "name": "Plan (Oregon College Savings, MFS 529, ABLE)",
+              "kind": "text",
+              "width": 26
+            },
+            {
+              "name": "Contributed in {tax_year}",
+              "kind": "currency"
+            },
+            {
+              "name": "Withdrawals not used for school",
+              "kind": "currency",
+              "width": 18
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "The Oregon credit is up to {or_529_credit} ({or_529_credit_joint} joint) for contributions to Oregon 529 or ABLE accounts, a share that falls as income rises."
+        },
+        {
+          "type": "heading",
+          "text": "Credits"
+        },
+        {
+          "type": "fields",
+          "rows": [
+            {
+              "label": "Children under 6 at the end of {tax_year} (names and ages)",
+              "kind": "text",
+              "help": "Oregon Kids Credit, up to {or_kids_credit} per child for lower incomes."
+            },
+            {
+              "label": "Childcare paid so you could work or go to school",
+              "kind": "yesno",
+              "help": "Working Family Household and Dependent Care Credit (refundable, for low and moderate incomes)."
+            },
+            {
+              "label": "Age 62 or older with pension or retirement income and low household income",
+              "kind": "yesno",
+              "help": "Retirement income credit."
+            },
+            {
+              "label": "Other Oregon credits (Oregon Cultural Trust donation, political contribution, agriculture worker housing)",
+              "kind": "text",
+              "help": "Bring the Cultural Trust receipt; the credit matches a gift to a cultural nonprofit made the same year."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Other Oregon items"
+        },
+        {
+          "type": "fields",
+          "rows": [
+            {
+              "label": "Oregon Solar + Storage Rebate or Energy Trust incentives received",
+              "kind": "currency",
+              "help": "Bring the rebate letter."
+            },
+            {
+              "label": "Did you donate your 2025 kicker to the Oregon State School Fund, or want to direct a future one?",
+              "kind": "yesno"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "doc": "Other state's tax return",
+      "what": "Return filed with any other state you lived in or earned income in",
+      "from": "You / prior preparer",
+      "needs": [
+        "or_residency"
+      ],
+      "folder": "personal",
+      "match": [
+        "other state return",
+        "nonresident return",
+        "resident return"
+      ]
+    },
+    {
+      "doc": "Work-day log for Oregon wages",
+      "what": "Calendar or employer letter showing days worked inside Oregon (and inside Metro or Multnomah County)",
+      "from": "You / employer",
+      "needs": [
+        "or_residency",
+        "or_local"
+      ],
+      "folder": "income",
+      "match": [
+        "work-day",
+        "workday log",
+        "days worked",
+        "employer letter"
+      ]
+    },
+    {
+      "doc": "Prior-year Metro SHS / Multnomah PFA return",
+      "what": "Last year's combined Metro and Multnomah County return, estimated payment receipts and any notices",
+      "from": "You / City of Portland Revenue Division",
+      "needs": [
+        "or_local"
+      ],
+      "folder": "personal",
+      "match": [
+        "metro shs",
+        "shs tax",
+        "multnomah",
+        "pfa",
+        "preschool for all",
+        "portland revenue"
+      ]
+    },
+    {
+      "doc": "Portland Arts Tax receipt",
+      "what": "Confirmation of the Arts Tax payment for the year",
+      "from": "City of Portland",
+      "needs": [
+        "or_local"
+      ],
+      "folder": "personal",
+      "match": [
+        "arts tax"
+      ]
+    },
+    {
+      "doc": "Final pay stub of the year (local tax detail)",
+      "what": "Shows transit tax and Metro or Multnomah withholding if the W-2 doesn't",
+      "from": "Employer",
+      "needs": [
+        "or_local"
+      ],
+      "folder": "income",
+      "match": [
+        "pay stub",
+        "paystub",
+        "final stub",
+        "earnings statement"
+      ]
+    },
+    {
+      "doc": "Federal pension service history",
+      "what": "Years of federal or military service before October 1, 1991, for the Oregon subtraction",
+      "from": "OPM / DFAS",
+      "needs": [
+        "or_retirement"
+      ],
+      "folder": "income",
+      "match": [
+        "service history",
+        "pre-1991",
+        "opm",
+        "csa 1099-r"
+      ]
+    },
+    {
+      "doc": "529 plan year-end statements",
+      "what": "Contributions and withdrawals for the year (for the Oregon 529 or ABLE credit)",
+      "from": "529 plan",
+      "needs": [
+        "or_credits"
+      ],
+      "folder": "education",
+      "match": [
+        "529",
+        "oregon college savings",
+        "mfs 529",
+        "able account"
+      ]
+    },
+    {
+      "doc": "Oregon Cultural Trust receipt",
+      "what": "Receipt for the cultural trust gift and the matching nonprofit gift",
+      "from": "Oregon Cultural Trust",
+      "needs": [
+        "or_credits"
+      ],
+      "folder": "deductions",
+      "match": [
+        "cultural trust"
+      ]
+    }
+  ]
+}

@@ -19,6 +19,10 @@
 >   Utah (taxpayer, retirement and my529 credits), Idaho (grocery credit, IDeal 529),
 >   Mississippi (retirement income exemption) and Iowa (retirement income exclusion,
 >   school district surtax) have short state sheets.
+>   Oregon (Portland Metro and Multnomah County taxes, Washington commuters) and Alabama
+>   (city occupational tax) have state sheets with their local taxes. South Carolina (the
+>   new 2026 rates and deduction), Louisiana (3% flat tax, retirement exclusion) and the
+>   District of Columbia (residency, property tax and child care credits) have short sheets.
 >   States with no income tax (AK, FL, NV, NH, SD, TN, TX, WY) need no state sheet;
 >   Washington gets a capital gains tax sheet only when it applies. If you moved during the
 >   year, the organizer includes each state. Other states get a placeholder sheet.
@@ -89,6 +93,16 @@ solar and geothermal credit (Form IT-255), and Colorado's heat pump and EV credi
   IDeal 529, retirement benefits deduction, child tax credit), Mississippi (retirement
   income exemption, 529, charitable credits) and Iowa (retirement income exclusion at 55,
   school district surtax, ISave 529, tuition and textbook credit);
+  Oregon (Portland Metro SHS and Multnomah County Preschool for All taxes, Portland Arts
+  Tax, statewide transit tax, Washington residents working in Oregon, kicker note, 529
+  credit, Oregon Kids Credit), South Carolina (the 2026 H. 4216 rates and SC Income
+  Adjusted Deduction, retirement, age 65 and military deductions, Future Scholar 529,
+  solar credit), Alabama (city occupational tax with a local W-2 table, government and
+  defined-benefit pension exemption, $6,000 exclusion at 65, overtime deduction,
+  CollegeCounts 529), Louisiana (3% flat tax, retirement exclusion at 65, START 529, May 15
+  due date) and the District of Columbia (residency and the commuter rule, Schedule H
+  property tax credit, Keeping Child Care Affordable credit, DC EITC, DC 529, business
+  franchise tax);
   Washington (capital gains tax); no-income-tax states Alaska,
   Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas and Wyoming (no state
   sheet, just a note). Other states get a placeholder sheet.

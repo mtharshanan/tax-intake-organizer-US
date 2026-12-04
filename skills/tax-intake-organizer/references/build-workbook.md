@@ -122,7 +122,7 @@ builds and updates.
 This applies to the Screening "Fill in sheet" column and the Start Here "Sheets in this
 workbook" list.
 
-Number formats: currency `"$"#,##0;[Red]-"$"#,##0`, percent `0.0%`, date `mm/dd/yyyy`,
+Number formats: currency `"$"#,##0;[Red]-"$"#,##0`, percent `0.0#%` (so 4.45% and 4.95% show both decimals), date `mm/dd/yyyy`,
 number `#,##0`. Hide gridlines on every sheet. Every sheet: landscape, fit to 1 page
 wide, any number of pages tall.
 

@@ -43,7 +43,16 @@ Each tax year is one JSON file. A routine update needs no code changes.
    Social Security and public pension thresholds, Child Tax Credit, renter's credit);
    Wisconsin's indexed brackets, Edvest subtraction and homestead income limit; Missouri's
    rate (steps down by revenue trigger), public pension maximum (follows the maximum Social
-   Security benefit) and the Kansas City and St. Louis earnings tax rates; and Washington's capital gains standard
+   Security benefit) and the Kansas City and St. Louis earnings tax rates; Utah's rate
+   (set by the legislature most sessions), indexed personal exemption and taxpayer credit
+   phase-out amounts, Social Security credit thresholds, and the my529 credit limits (my529
+   posts them each fall); Kentucky's rate (steps down by revenue trigger under HB 1) and
+   standard deduction (DOR announces it each fall), family size credit thresholds, and the
+   Louisville and Lexington occupational tax rates; Idaho's rate, indexed zero-rate amount
+   and grocery credit, and the retirement benefits deduction maximum (Form 39R);
+   Mississippi's rate (H.B. 1 schedule: 3.75% for 2027), 529 limit and charitable credits;
+   Iowa's 529 deduction (Treasurer announces it each January) and the school district
+   surtax table; and Washington's capital gains standard
    deduction (DOR, indexed yearly; its 9.9% income tax on income over $1M starts 2028).
 7. Build a blank organizer with every sheet (following `build-workbook.md`), recalculate,
    and check `total_errors: 0`. Maintainers working from the repository can run

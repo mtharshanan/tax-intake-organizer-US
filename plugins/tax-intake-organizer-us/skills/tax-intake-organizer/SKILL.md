@@ -1,6 +1,6 @@
 ---
 name: tax-intake-organizer
-description: Build a personalized tax organizer (intake workbook) in Excel that collects everything a tax preparer needs from a taxpayer: filing status, dependents, W-2s, 1099s, self-employment, LLCs and partnerships, rentals, home and mortgage, charity, investments, retirement and HSA, education, childcare, estimated payments, prior-year info, plus a document checklist. Can also set up a Tax-<year> folder in Google Drive, OneDrive, or a local folder, save the organizer there, and crosscheck the documents the person uploads against the checklist (received, missing, misplaced, duplicates), share everything with a tax preparer with a one-page summary, and share the folder with family helpers. Use whenever someone wants a "tax organizer," "tax intake form," "tax checklist," "what do I need for my tax preparer/CPA," a spreadsheet to gather tax documents for federal and state returns, or says "share with my preparer," "add a helper," or "open our tax folder."
+description: Build a personalized tax organizer (intake workbook) in Excel that collects everything a tax preparer needs from a taxpayer: filing status, dependents, W-2s, 1099s, self-employment, LLCs and partnerships, rentals, home and mortgage, charity, investments, retirement and HSA, education, childcare, estimated payments, prior-year info, plus a document checklist. Can also set up a Tax-<year> folder in Google Drive, OneDrive, Dropbox, Box, iCloud Drive or a local folder, save the organizer there, and crosscheck the documents the person uploads against the checklist (received, missing, misplaced, duplicates), share everything with a tax preparer with a one-page summary, and share the folder with family helpers. Use whenever someone wants a "tax organizer," "tax intake form," "tax checklist," "what do I need for my tax preparer/CPA," a spreadsheet to gather tax documents for federal and state returns, or says "share with my preparer," "add a helper," or "open our tax folder."
 ---
 
 # Tax Intake Organizer
@@ -146,12 +146,13 @@ that they can say "add a helper" if someone else helps gather documents.
 
 ## Step 5 — Offer a Tax folder and crosscheck documents (optional)
 
-Offer: "Want me to set up a Tax-<year> folder in Google Drive, OneDrive, or a folder on
-your computer, save this organizer there, and check your documents as you add them?"
+Offer: "Want me to set up a Tax-<year> folder in Google Drive, OneDrive, Dropbox, Box,
+iCloud Drive, or a folder on your computer, save this organizer there, and check your documents as you add them?"
 If yes, follow `references/document-folder.md`. In short:
 
 1. Ask which storage and which parent folder. Use the Google Drive connector, the
-   Microsoft 365 connector, or local file access. If the needed connector or access
+   Microsoft 365 connector, or local file access (also for a Dropbox, Box or iCloud
+   Drive folder synced to this computer; needs Claude on the computer). If the needed connector or access
    isn't there, say so, suggest connecting it, and offer another target. Never install
    anything.
 2. Work out the layout from `structure/folders.json` and create `Tax-<year>` with only

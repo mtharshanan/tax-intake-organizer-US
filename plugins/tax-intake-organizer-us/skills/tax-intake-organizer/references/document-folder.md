@@ -84,13 +84,15 @@ ignores it, and Claude can offer to move the workbook up to the root.
 ## Step A: Ask where
 
 Ask once: "Want me to set up a Tax-2026 folder for your documents? I can put it in
-Google Drive, OneDrive, or a folder on your computer. Which one, and which parent folder
-should it go in?" Then check what is available:
+Google Drive, OneDrive, Dropbox, Box or iCloud Drive (on this computer), or another folder
+on your computer. Which one, and which parent folder should it go in?" Then check what is
+available:
 
 | Target | Needs | If missing |
 |---|---|---|
 | Google Drive | Google Drive connector | Offer to install it, or offer the local option. A Drive-synced folder on the computer works as a local folder too. |
 | OneDrive | Microsoft 365 connector | Offer to install it, or offer the local option. A OneDrive-synced folder on the computer works as a local folder too. |
+| Dropbox, Box, iCloud Drive | The service's synced folder on this computer, with Claude running there (desktop app or Claude Code) and file access to it. No connector is used. | Not on this computer, or Claude on the web or a phone: say the folder must be synced to the computer Claude runs on (the service's desktop app), or offer another target. |
 | Local folder | File access to that folder (Cowork folder access, or Claude Code's working directory) | Ask the person to grant access to the parent folder. If no file access at all, give them the folder list to create by hand, and crosscheck from a list of file names they paste. |
 
 If the person isn't sure, recommend whatever they already use for documents. Never
@@ -100,7 +102,15 @@ install a connector or tool yourself; point them to it and continue with another
 
 Work out the plan as described under "Folder layout" above.
 
-**Local folder** (file access to the parent folder)
+**Local folder** (file access to the parent folder; also a Dropbox, Box or iCloud Drive folder)
+
+For a synced service, find its folder: Dropbox in `~/Dropbox` or
+`~/Library/CloudStorage/Dropbox*`; Box in `~/Box` or `~/Library/CloudStorage/Box-Box`;
+iCloud Drive in `~/Library/Mobile Documents/com~apple~CloudDocs` (Mac) or
+`~/iCloudDrive` (Windows). Ask if none or several match, then ask for access to that
+folder. Tell them files they add from the phone app or website sync here, and to keep
+`Tax-<year>` downloaded (Dropbox "Make available offline", Box "Make available offline",
+iCloud "Keep Downloaded"), or the organizer can't be updated after a check.
 
 Create `Tax-<year>` under the parent, then each planned subfolder. Write the guide file
 and save the organizer in the `Tax-<year>` root under the START HERE name, and a
@@ -160,7 +170,8 @@ Tell the person, briefly:
 **1. List the files** (names, folders, sizes, created dates, web links and who added
 each file, only; never download or read content):
 
-- Local folder: list every file under `Tax-<year>`, as paths relative to it.
+- Local folder (synced ones too): list every file under `Tax-<year>`, as paths relative
+  to it. An online-only placeholder still counts as received.
 - Google Drive: list each subfolder (search `parentId = '<subfolder id>'`, content
   snippets excluded) and the root. Keep each file's id (link:
   `https://drive.google.com/file/d/<id>/view`), created time, and owner display name

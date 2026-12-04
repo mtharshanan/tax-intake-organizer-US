@@ -1,0 +1,445 @@
+{
+  "state": "MS",
+  "name": "Mississippi",
+  "tax_year": 2026,
+  "values": [
+    {
+      "key": "ms_rate",
+      "label": "Mississippi income tax rate on taxable income over the zero-rate amount",
+      "value": 0.04,
+      "fmt": "percent",
+      "status": "statutory",
+      "source": "Miss. Code 27-7-5 as amended by H.B. 1 (2025): 4% for 2026, then 3.75% 2027, 3.5% 2028, 3.25% 2029, 3% 2030; MS DOR tax rates page"
+    },
+    {
+      "key": "ms_zero",
+      "label": "Taxable income taxed at 0%",
+      "value": 10000,
+      "fmt": "currency",
+      "status": "statutory",
+      "source": "Miss. Code 27-7-5; MS DOR tax rates page"
+    },
+    {
+      "key": "ms_ex_single",
+      "label": "Personal exemption: single / married filing separately",
+      "value": 6000,
+      "fmt": "currency",
+      "status": "statutory",
+      "source": "Miss. Code 27-7-21; MS DOR"
+    },
+    {
+      "key": "ms_ex_joint",
+      "label": "Personal exemption: married filing jointly",
+      "value": 12000,
+      "fmt": "currency",
+      "status": "statutory",
+      "source": "Miss. Code 27-7-21; MS DOR"
+    },
+    {
+      "key": "ms_ex_hoh",
+      "label": "Personal exemption: head of family",
+      "value": 8000,
+      "fmt": "currency",
+      "status": "statutory",
+      "source": "Miss. Code 27-7-21; MS DOR"
+    },
+    {
+      "key": "ms_ex_extra",
+      "label": "Additional exemption per dependent, and for age 65+ or blind (each)",
+      "value": 1500,
+      "fmt": "currency",
+      "status": "statutory",
+      "source": "Miss. Code 27-7-21; MS DOR"
+    },
+    {
+      "key": "ms_std_single",
+      "label": "Standard deduction: single / married filing separately",
+      "value": 2300,
+      "fmt": "currency",
+      "status": "statutory",
+      "source": "Miss. Code 27-7-17; MS DOR"
+    },
+    {
+      "key": "ms_std_joint",
+      "label": "Standard deduction: married filing jointly",
+      "value": 4600,
+      "fmt": "currency",
+      "status": "statutory",
+      "source": "Miss. Code 27-7-17; MS DOR"
+    },
+    {
+      "key": "ms_std_hoh",
+      "label": "Standard deduction: head of family",
+      "value": 3400,
+      "fmt": "currency",
+      "status": "statutory",
+      "source": "Miss. Code 27-7-17; MS DOR"
+    },
+    {
+      "key": "ms_529_single",
+      "label": "MACS / MPACT 529 deduction maximum (single)",
+      "value": 10000,
+      "fmt": "currency",
+      "status": "verify",
+      "source": "Miss. Code 37-155-113; check the 2026 Form 80-100 instructions"
+    },
+    {
+      "key": "ms_529_joint",
+      "label": "MACS / MPACT 529 deduction maximum (married filing jointly)",
+      "value": 20000,
+      "fmt": "currency",
+      "status": "verify",
+      "source": "Miss. Code 37-155-113"
+    },
+    {
+      "key": "ms_charity_credit",
+      "label": "Credit for donations to qualifying charitable organizations (single; double for joint)",
+      "value": 1200,
+      "fmt": "currency",
+      "status": "verify",
+      "source": "2024 Form 80-100 instructions; check 2026"
+    },
+    {
+      "key": "ms_foster_credit",
+      "label": "Credit for donations to qualifying foster care charities (single; double for joint)",
+      "value": 1500,
+      "fmt": "currency",
+      "status": "verify",
+      "source": "2024 Form 80-100 instructions; check 2026"
+    },
+    {
+      "key": "ms_care_pct",
+      "label": "Child and dependent care credit (share of the federal credit, federal AGI up to $50,000)",
+      "value": 0.25,
+      "fmt": "percent",
+      "status": "verify",
+      "source": "2024 Form 80-100 instructions"
+    },
+    {
+      "key": "ms_due_date",
+      "label": "Mississippi return due date",
+      "value": "April 15, 2027",
+      "status": "statutory",
+      "source": "Miss. Code 27-7-41"
+    }
+  ],
+  "notes": [
+    "Mississippi: no tax on the first {ms_zero} of taxable income, then {ms_rate} for {tax_year} (the rate falls each year to 3% in 2030 under H.B. 1, 2025). Exemptions are {ms_ex_single} single, {ms_ex_joint} joint, {ms_ex_hoh} head of family, plus {ms_ex_extra} per dependent and for age 65 or blindness. Standard deduction {ms_std_single} single, {ms_std_joint} joint. The return (Form 80-105 residents, 80-205 nonresidents and part-year) is due {ms_due_date}.",
+    "Retirement income exemption: Social Security, Railroad Retirement, and pensions, IRA and 401(k) income received under the plan's retirement terms are not taxed by Mississippi. Early distributions (taxed as early federally) are taxable. No age test beyond the plan's own.",
+    "529: MACS and MPACT contributions are deductible up to {ms_529_single} ({ms_529_joint} joint) (verify). Mississippi has no local income tax.",
+    "Credits: donations to qualifying charitable organizations (up to {ms_charity_credit}) and foster care charities (up to {ms_foster_credit}); childcare credit; adoption credit; long-term care premiums.",
+    "Energy: Mississippi has no state income tax credit for home solar in {tax_year} (verify). Utility rebates generally follow the federal treatment."
+  ],
+  "screening": [
+    {
+      "id": "ms_residency",
+      "q": "Were you a Mississippi resident for only part of {tax_year}, or did you earn Mississippi income while living in another state?",
+      "sheet": "ms",
+      "help": "Part-year residents and nonresidents file Form 80-205."
+    },
+    {
+      "id": "ms_retirement",
+      "q": "Did you receive Social Security, a pension, IRA, 401(k) or annuity income, or take an early withdrawal?",
+      "sheet": "ms",
+      "help": "Mississippi exempts retirement income received under the plan's terms; early distributions are taxable."
+    },
+    {
+      "id": "ms_529",
+      "q": "Did you contribute to a Mississippi 529 (MACS or MPACT) or Mississippi ABLE account in {tax_year}?",
+      "sheet": "ms",
+      "help": "Deduction up to {ms_529_single} ({ms_529_joint} joint)."
+    },
+    {
+      "id": "ms_credits",
+      "q": "Did you donate to a qualifying Mississippi charity or foster care charity, adopt a child, pay childcare, or have a catastrophe savings account?",
+      "sheet": "ms",
+      "help": "Charitable credits up to {ms_charity_credit} and {ms_foster_credit}, adoption credit, childcare credit."
+    },
+    {
+      "id": "ms_use_tax",
+      "q": "Did you buy items online or out of state without paying Mississippi sales tax?",
+      "sheet": "ms",
+      "help": "Mississippi use tax is filed separately with DOR."
+    }
+  ],
+  "sheets": [
+    {
+      "id": "ms",
+      "tab": "Mississippi",
+      "title": "Mississippi Information",
+      "intro": "Only what Mississippi treats differently from federal. Mississippi wages and withholding are on the W-2 sheet; Mississippi estimated payments go in the State columns on Payments & Prior Year.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Residency"
+        },
+        {
+          "type": "fields",
+          "both": true,
+          "rows": [
+            {
+              "label": "Mississippi residency in {tax_year}",
+              "kind": "choice",
+              "options": [
+                "Full-year resident",
+                "Part-year resident",
+                "Nonresident with Mississippi income"
+              ]
+            },
+            {
+              "label": "Date you became a Mississippi resident (if during {tax_year})",
+              "kind": "date"
+            },
+            {
+              "label": "Date you stopped being a Mississippi resident (if during {tax_year})",
+              "kind": "date"
+            },
+            {
+              "label": "Mississippi-source income while not a resident (wages, rental, business)",
+              "kind": "currency"
+            },
+            {
+              "label": "Age 65 or older, or blind, at the end of {tax_year} (you / spouse)",
+              "kind": "text",
+              "help": "An extra {ms_ex_extra} exemption for each."
+            },
+            {
+              "label": "Military: is your home of record outside Mississippi while stationed here (or the reverse)?",
+              "kind": "yesno",
+              "help": "Military pay of nonresident service members isn't taxed by Mississippi."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Bring any other state's return. Mississippi residents get a credit for income tax paid to another state. Mississippi has no reciprocity agreements."
+        },
+        {
+          "type": "heading",
+          "text": "Retirement income"
+        },
+        {
+          "type": "fields",
+          "both": true,
+          "rows": [
+            {
+              "label": "Social Security or Railroad Retirement benefits",
+              "kind": "currency",
+              "help": "Not taxed by Mississippi."
+            },
+            {
+              "label": "Pension, IRA, 401(k) or annuity received after retirement",
+              "kind": "currency",
+              "help": "Not taxed by Mississippi when received under the plan's retirement terms."
+            },
+            {
+              "label": "Early distributions (before the plan's retirement age, or with a federal 10% penalty)",
+              "kind": "currency",
+              "help": "Taxed by Mississippi."
+            },
+            {
+              "label": "Deferred compensation or separation pay received before retirement",
+              "kind": "currency",
+              "help": "Taxed by Mississippi."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Other income Mississippi treats differently"
+        },
+        {
+          "type": "fields",
+          "both": true,
+          "rows": [
+            {
+              "label": "National Guard or Reserve pay",
+              "kind": "currency",
+              "help": "Mississippi excludes some Guard and Reserve pay (verify the limit)."
+            },
+            {
+              "label": "Interest from U.S. Treasury bonds or savings bonds",
+              "kind": "currency",
+              "help": "Not taxed by Mississippi."
+            },
+            {
+              "label": "Interest from other states' municipal bonds",
+              "kind": "currency",
+              "help": "Taxed by Mississippi."
+            },
+            {
+              "label": "Gambling winnings from Mississippi casinos (W-2G)",
+              "kind": "currency",
+              "help": "Already taxed at 3% by withholding; they're not part of Mississippi income."
+            },
+            {
+              "label": "Catastrophe savings account: contributions and withdrawals",
+              "kind": "text",
+              "help": "Contributions are deductible; withdrawals not for a catastrophe pay an extra 2.5%."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Mississippi 529 and ABLE contributions (one row per account)"
+        },
+        {
+          "type": "table",
+          "id": "ms_529",
+          "rows": 3,
+          "total": true,
+          "columns": [
+            {
+              "name": "Contributor",
+              "kind": "choice",
+              "width": 12,
+              "options": [
+                "You",
+                "Spouse",
+                "Joint"
+              ]
+            },
+            {
+              "name": "Beneficiary",
+              "kind": "text",
+              "width": 22
+            },
+            {
+              "name": "Plan (MACS, MPACT, MS ABLE)",
+              "kind": "text",
+              "width": 24
+            },
+            {
+              "name": "Contributed in {tax_year}",
+              "kind": "currency"
+            },
+            {
+              "name": "Withdrawals not used for school",
+              "kind": "currency",
+              "width": 18
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Mississippi deducts contributions to MACS and MPACT up to {ms_529_single} ({ms_529_joint} joint) (verify), and to Mississippi ABLE accounts. Contributions to other states' plans get no deduction."
+        },
+        {
+          "type": "heading",
+          "text": "Credits"
+        },
+        {
+          "type": "fields",
+          "rows": [
+            {
+              "label": "Donations to qualifying Mississippi charitable organizations (DOR list)",
+              "kind": "currency",
+              "help": "Credit up to {ms_charity_credit} ({tax_year} limit, double for joint; verify)."
+            },
+            {
+              "label": "Donations to qualifying foster care charitable organizations",
+              "kind": "currency",
+              "help": "Credit up to {ms_foster_credit} (double for joint; verify)."
+            },
+            {
+              "label": "Childcare costs claimed federally (federal AGI $50,000 or less)",
+              "kind": "yesno",
+              "help": "Mississippi credit is {ms_care_pct} of the federal credit."
+            },
+            {
+              "label": "Did you adopt a child in {tax_year}?",
+              "kind": "yesno",
+              "help": "Mississippi adoption credit (higher for a child who lived in Mississippi)."
+            },
+            {
+              "label": "Long-term care insurance premiums",
+              "kind": "currency",
+              "help": "Credit of 25% of premiums, up to $500 per policy."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Other Mississippi items"
+        },
+        {
+          "type": "fields",
+          "rows": [
+            {
+              "label": "Online or out-of-state purchases with no Mississippi sales tax (total price)",
+              "kind": "currency",
+              "help": "Use tax is filed separately."
+            },
+            {
+              "label": "Did any partnership or S corporation you own pay Mississippi pass-through entity tax for you?",
+              "kind": "yesno",
+              "help": "Shown on the Mississippi K-1; you claim a credit for it."
+            },
+            {
+              "label": "Did you receive a refund of an earlier year's Mississippi tax?",
+              "kind": "yesno"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "doc": "Other state's tax return",
+      "what": "Return filed with any other state you lived in or earned income in",
+      "from": "You / prior preparer",
+      "needs": [
+        "ms_residency"
+      ],
+      "folder": "personal",
+      "match": [
+        "other state return",
+        "nonresident return",
+        "resident return"
+      ]
+    },
+    {
+      "doc": "529 plan year-end statements",
+      "what": "Contributions and withdrawals for the year (for the state 529 deduction or credit)",
+      "from": "529 plan",
+      "needs": [
+        "ms_529"
+      ],
+      "folder": "education",
+      "match": [
+        "529",
+        "macs",
+        "mpact",
+        "ms able"
+      ]
+    },
+    {
+      "doc": "Mississippi charitable credit receipts",
+      "what": "Receipts from qualifying charitable or foster care organizations for the Mississippi credits",
+      "from": "Charity",
+      "needs": [
+        "ms_credits"
+      ],
+      "folder": "deductions",
+      "match": [
+        "foster care",
+        "qualifying charitable",
+        "charitable credit"
+      ]
+    },
+    {
+      "doc": "Out-of-state purchase receipts",
+      "what": "Items bought online or out of state with no sales tax (use tax)",
+      "from": "You",
+      "needs": [
+        "ms_use_tax"
+      ],
+      "folder": "personal",
+      "match": [
+        "use tax",
+        "out of state purchase"
+      ]
+    }
+  ]
+}

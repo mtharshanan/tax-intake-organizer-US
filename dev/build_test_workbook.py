@@ -49,7 +49,7 @@ FILL_FX = PatternFill("solid", fgColor="E2EFDA")
 FILL_LBL = PatternFill("solid", fgColor="F2F2F2")
 FILL_RED = PatternFill("solid", fgColor="F8CBAD")
 FILL_GREEN = PatternFill("solid", fgColor="C6EFCE")
-NUMFMT = {"currency": '"$"#,##0;[Red]-"$"#,##0', "percent": "0.0%", "date": "mm/dd/yyyy", "number": "#,##0"}
+NUMFMT = {"currency": '"$"#,##0;[Red]-"$"#,##0', "percent": "0.0#%", "date": "mm/dd/yyyy", "number": "#,##0"}
 
 
 def load(rel):

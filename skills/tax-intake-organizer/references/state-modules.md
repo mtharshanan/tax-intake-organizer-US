@@ -4,7 +4,8 @@ Available for 2026: California (`CA/2026.json`), New York, New Jersey,
 Connecticut (`NY`, `NJ`, `CT`), Arizona, Colorado, Georgia, Illinois,
 North Carolina (`AZ`, `CO`, `GA`, `IL`, `NC`), Pennsylvania, Michigan, Massachusetts,
 Indiana, Ohio (`PA`, `MI`, `MA`, `IN`, `OH`), Virginia (`VA`), Maryland, Minnesota, Wisconsin,
-Missouri (`MD`, `MN`, `WI`, `MO`), and Washington capital gains tax
+Missouri (`MD`, `MN`, `WI`, `MO`), Utah, Kentucky, Idaho, Mississippi, Iowa (`UT`, `KY`,
+`ID`, `MS`, `IA`), and Washington capital gains tax
 (`WA/2026.json`). States with no income tax are listed in `no_income_tax/<year>.json`
 (code → name, plus one note); they get no sheet. The organizer takes a home `state`
 plus `other_states`, and adds each one's module in that order (see `build-workbook.md`).
@@ -54,11 +55,14 @@ Rules:
 - `{placeholders}` in text can use any federal or state value key, plus `{tax_year}` and
   `{state_name}`.
 - Local income taxes (PA local EIT, Michigan cities, Indiana counties, Ohio cities and
-  school districts, Maryland counties, Kansas City and St. Louis, NYC and Yonkers) go
+  school districts, Maryland counties, Kansas City and St. Louis, Kentucky cities and
+  counties, NYC and Yonkers) go
   on the state's own sheet. The W-2 sheet has no local boxes, so a state with a local wage
-  tax adds a table for W-2 Boxes 18 to 20 (see `pa_local_w2`, `mi_city_w2`, `in_county_w2`, `oh_local_w2`, `mo_local_w2`). Maryland
+  tax adds a table for W-2 Boxes 18 to 20 (see `pa_local_w2`, `mi_city_w2`, `in_county_w2`, `oh_local_w2`, `mo_local_w2`, `ky_local_w2`). Maryland
   county tax is withheld together with state tax in Box 17, so Maryland asks only for the
-  county on December 31.
+  county on December 31, and Iowa's school district surtax (a share of the state tax) asks
+  only for the school district on December 31.
+- Idaho's sheet id is `idaho`, not `id`, so it can't be confused with the `id` field.
 - A `choice` list's options, joined with commas, must stay under 255 characters (Excel's
   limit for a list validation). For a longer list, offer the common answers plus
   "Another ...", and list the rest in `help`.

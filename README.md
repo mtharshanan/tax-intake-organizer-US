@@ -13,8 +13,12 @@
 >   Michigan (city income tax such as Detroit's), Massachusetts (4% surtax, health
 >   coverage), Indiana (county tax), Ohio (city and school district income tax), Maryland
 >   (county tax) and Missouri (Kansas City and St. Louis earnings tax) have state sheets
->   with their local taxes. Virginia has a short state sheet; Minnesota (renter's credit)
+>   with their local taxes, and so does Kentucky (city and county occupational license
+>   tax). Virginia has a short state sheet; Minnesota (renter's credit)
 >   and Wisconsin (homestead credit, retirement subtraction) have state sheets too.
+>   Utah (taxpayer, retirement and my529 credits), Idaho (grocery credit, IDeal 529),
+>   Mississippi (retirement income exemption) and Iowa (retirement income exclusion,
+>   school district surtax) have short state sheets.
 >   States with no income tax (AK, FL, NV, NH, SD, TN, TX, WY) need no state sheet;
 >   Washington gets a capital gains tax sheet only when it applies. If you moved during the
 >   year, the organizer includes each state. Other states get a placeholder sheet.
@@ -79,6 +83,12 @@ solar and geothermal credit (Form IT-255), and Colorado's heat pump and EV credi
   and public pension subtractions, Child Tax Credit), Wisconsin (homestead credit, age 67
   retirement subtraction) and Missouri (Kansas City and St. Louis earnings tax, pension and
   Social Security subtractions, property tax credit);
+  Utah (taxpayer tax credit, retirement and Social Security credits, my529 credit),
+  Kentucky (city and county occupational license tax with a local W-2 table, pension
+  exclusion with pre-1998 government service, family size credit), Idaho (grocery credit,
+  IDeal 529, retirement benefits deduction, child tax credit), Mississippi (retirement
+  income exemption, 529, charitable credits) and Iowa (retirement income exclusion at 55,
+  school district surtax, ISave 529, tuition and textbook credit);
   Washington (capital gains tax); no-income-tax states Alaska,
   Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas and Wyoming (no state
   sheet, just a note). Other states get a placeholder sheet.

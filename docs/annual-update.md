@@ -70,6 +70,9 @@ Each tax year is one JSON file. A routine update needs no code changes.
    `python3 dev/run_tests.py`, which lints every state file and builds and checks a
    workbook for each state (the `dev/` folder is a test harness, not part of the skill).
 8. Bump the plugin version in `.claude-plugin/plugin.json`.
+9. Rebuild the Gemini edition with `python3 dev/build_gemini_skill.py` and upload the new
+   `.zip` to Gemini (see `gemini/README.md`). It copies the same year files, so there is
+   nothing else to update for it.
 
 If a value is referenced in a help text placeholder (`{key}`) or a formula (`Y_key`),
 keep the same `key` from year to year. Renaming a key breaks those references; an

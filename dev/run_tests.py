@@ -275,6 +275,8 @@ def main():
 
     print("Lint")
     lint_package()
+    if subprocess.run([sys.executable, os.path.join(HERE, "build_gemini_skill.py"), "--check"]).returncode:
+        fail("gemini: dev/build_gemini_skill.py --check failed")
     lint_federal(fed_keys)
     for st in states:
         lint(st, fed_keys, fed_sheet_ids, folder_ids, fed_qids)

@@ -5,6 +5,12 @@ Copilot. It interviews the person, builds the organizer workbook (`.xlsx`, for E
 lays out a Tax folder (OneDrive recommended), checks the documents in it by file name, and
 writes the one-page summary for the preparer.
 
+**Status: not yet tested end to end.** The package passes Copilot's upload checks
+(tested 2026-12-06), but the skill could not be run: on a Copilot Chat (Basic) work
+account Copilot accepts the upload and never loads the skill, and a personal Microsoft
+365 Premium account had no Upload skill option yet. It needs a Microsoft 365 Copilot
+(Premium) work or school licence to try.
+
 This folder is separate from the Claude plugin. Nothing here is read by the Claude plugin
 directory, which only reads `plugins/tax-intake-organizer-us/`.
 

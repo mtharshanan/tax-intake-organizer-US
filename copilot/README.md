@@ -30,7 +30,9 @@ python3 dev/build_editions.py copilot
 This writes `dist/tax-intake-organizer-copilot-<version>.zip` (the version is the Claude
 plugin's). `SKILL.md` is at the root of the zip, with no main folder above it, as Copilot
 requires. `LICENSE` is packaged as `LICENSE.txt` because Copilot only takes listed file
-types. `dist/` isn't committed. `python3 dev/build_editions.py copilot --check` runs the
+types, and the state files move from `config/states/<ST>/` to `states/<ST>/` (with the
+paths in the copied text changed to match) because Copilot refuses paths nested more than
+3 levels deep. `dist/` isn't committed. `python3 dev/build_editions.py copilot --check` runs the
 checks only (front matter, file types, file count, folder depth, size); `dev/run_tests.py`
 runs them too.
 

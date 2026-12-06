@@ -42,7 +42,9 @@ EDITIONS = {
     },
     # Microsoft 365 Copilot > Agents > Upload skill: SKILL.md at the zip's root (no main
     # folder), listed file types only, and the Agent Builder limits as a safe ceiling:
-    # 50 MB zip, 25 MB a file, 350 files, 3 folders deep.
+    # 50 MB zip, 25 MB a file, 350 files. Its upload refuses paths "nested more than 3
+    # levels deep", counting the file itself, so config/states/<ST>/<year>.json moves
+    # to states/<ST>/<year>.json (paths in the copied text change to match).
     "copilot": {
         "assistant": "Copilot",
         "top": "",
@@ -51,6 +53,7 @@ EDITIONS = {
         "file_limit": 25 * MB,
         "max_files": 350,
         "max_depth": 3,
+        "move": [("config/states/", "states/")],
         "extensions": (".json", ".md", ".txt"),
     },
 }
@@ -71,6 +74,12 @@ def rename(text, name):
     return re.sub(r"\bCLAUDE\b", name.upper(), text)
 
 
+def move(text, ed):
+    for old, new in ed.get("move", []):
+        text = text.replace(old, new)
+    return text
+
+
 def collect(edition):
     """Return {path in zip: bytes}."""
     ed = EDITIONS[edition]
@@ -84,8 +93,8 @@ def collect(edition):
                 with open(p, encoding="utf-8") as fh:
                     text = fh.read()
                 if d in ("structure", "references"):
-                    text = rename(text, ed["assistant"])
-                files[top + rel] = text.encode("utf-8")
+                    text = move(rename(text, ed["assistant"]), ed)
+                files[top + move(rel, ed)] = text.encode("utf-8")
     for dp, _, fs in os.walk(own):
         for f in sorted(fs):
             p = os.path.join(dp, f)
@@ -96,6 +105,7 @@ def collect(edition):
                 text = fh.read()
             if rel == "SKILL.md":
                 text = text.replace("{{VERSION}}", version()).replace("{{YEARS}}", ", ".join(years()))
+            text = move(text, ed)
             files[top + rel] = text.encode("utf-8")
     with open(os.path.join(ROOT, "LICENSE"), "rb") as fh:
         files[top + ed["license"]] = fh.read()
@@ -151,8 +161,11 @@ def check(edition, files):
             bad.append(f"{rel}: {who} doesn't take this file type")
         if "file_limit" in ed and len(data) > ed["file_limit"]:
             bad.append(f"{rel} is over {ed['file_limit'] // MB} MB")
-        if "max_depth" in ed and rel.count("/") > ed["max_depth"]:
-            bad.append(f"{rel} is more than {ed['max_depth']} folders deep")
+        if "max_depth" in ed and rel.count("/") + 1 > ed["max_depth"]:
+            bad.append(f"{rel} is nested more than {ed['max_depth']} levels deep")
+        for old, _ in ed.get("move", []):
+            if old in rel or (key.endswith(".md") and old in data.decode("utf-8")):
+                bad.append(f"{rel} still uses {old}")
     if len(files) > ed.get("max_files", len(files)):
         bad.append(f"{len(files)} files, over {who}'s {ed['max_files']}")
     total = sum(len(v) for v in files.values())

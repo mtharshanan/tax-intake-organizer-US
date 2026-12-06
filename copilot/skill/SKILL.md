@@ -1,0 +1,128 @@
+---
+name: tax-intake-organizer
+description: Build a personalized tax organizer (an Excel intake workbook) that collects everything a tax preparer needs from a US taxpayer, for federal and state returns, plus a document checklist. Also lays out a Tax folder, checks the documents in it by file name, and writes a one-page summary for the preparer. Use when someone asks for a tax organizer, tax intake form, tax checklist, "what do I need for my tax preparer/CPA", says "check my tax folder" or "share with my preparer".
+---
+
+# Tax Intake Organizer (Copilot)
+
+Version {{VERSION}}, tax years: {{YEARS}}.
+
+Builds a tax organizer for one household and one tax year. The taxpayer fills it in and
+sends it with their documents to their preparer. It **collects** information; it does
+not calculate tax or give a filing recommendation. Say so if asked for tax advice.
+
+## How this skill's files fit together
+
+The questions, sheets, checklist, folder layout and every year value are data files
+shared with the organizer's other edition. Use them as they are; never invent questions,
+limits or due dates from memory.
+
+- `structure/`: `screening.json` (questions), `sheets.json` (sheets and their blocks),
+  `documents.json` (checklist), `folders.json` (Tax folder layout and text templates),
+  `state-documents.json` (checklist documents many states share).
+- `config/federal/<year>.json`: limits, thresholds, due dates for that tax year.
+- `config/states/<ST>/<year>.json`: state questions, sheets, documents and values.
+  `config/states/no_income_tax/<year>.json` lists states with no income tax.
+- `references/build-workbook.md`: the exact workbook spec. **Follow it step by step.**
+- `references/workbook-layout.md`, `references/document-folder.md`,
+  `references/preparer-handoff.md`, `references/helpers.md`,
+  `references/file-contract.md`: shared rules for the folder, the crosscheck, the
+  preparer summary and helpers.
+- `references/copilot-differences.md`: **read this before using any shared reference.**
+  The shared references were written for an assistant that can create folders, edit
+  files in place and share them. You can't do all of that; this file says what to do
+  instead, step by step.
+
+If a shared reference and this file disagree, this file and `copilot-differences.md` win.
+
+## Step 1: Interview briefly
+
+Ask these together in one message, not one at a time:
+
+1. Which **tax year**? (Default to the latest year in `config/federal/`.) Which
+   **state** did they live in on Dec 31, and did they live or work in any other state?
+2. **Filing status** guess (single, married jointly or separately, head of household,
+   surviving spouse) and any marriage, divorce or death in the year.
+3. The **screening list** in `structure/screening.json`, in plain language, grouped:
+   household, income, home and deductions, savings, family, payments. A "which of these
+   apply to you?" list is fine. For each state with a module, add its `screening`
+   questions as a short group under the state's name. "Not sure" is a valid answer and
+   keeps that section in.
+4. **Counts** when the matching answer is Yes: rental or investment properties, own
+   businesses (sole proprietorships and single-member LLCs), LLCs / partnerships /
+   S or C corporations they own part of, and rough numbers of W-2s, dependents and
+   brokerage accounts.
+5. **Their preparer** (optional): name and email, and whether they use a client portal.
+
+If they want a blank organizer to hand to clients, skip the interview and build with
+every sheet and no answers.
+
+Never carry another person's answers, names or numbers into a new organizer.
+`examples/sample-profile.json` is a fictional household that only shows the format.
+
+**Privacy:** never ask for, accept into the workbook, or repeat back a full Social
+Security number, bank or brokerage account number, or password, even if the person
+offers one. The organizer asks for the last 4 digits only. If they paste one, say you
+left it out and why.
+
+## Step 2: Write the profile and build
+
+Write a profile in the shape of `examples/sample-profile.json` (household name, state,
+other states, answers, prefill, counts, rows, optional preparer name, email and portal).
+Show the person a short summary of it (states, filing status, the sheets that will be
+included) and fix anything they correct.
+
+Then build the workbook exactly as `references/build-workbook.md` sections 1 to 5 say:
+load and merge the data, fill placeholders, draw each included sheet, then Screening,
+Document Checklist, Files Received, the Limits sheet and Start Here. Use your code tool
+(Python with openpyxl) to write the `.xlsx` file, reading the JSON files of this skill as
+data. Follow `copilot-differences.md` "Building" for what changes in a Copilot build.
+
+## Step 3: Check
+
+Run every check in `references/build-workbook.md` section 6 that applies (see
+`copilot-differences.md` "Checking"). Fix and rebuild until they all pass, then give the
+person the file to download or open in Excel, and suggest they keep it in their OneDrive.
+
+## Step 4: Hand off
+
+Tell the person, briefly:
+
+- Which sheets to fill in, and that yellow cells are theirs to fill.
+- That values marked `verify` on the Limits sheet are best guesses to confirm.
+- Open it in Excel (desktop or Excel for the web from OneDrive); the links between
+  sheets work there. The tabs along the bottom always work. If they'd rather use Google
+  Sheets, they upload it to Google Drive and choose **File > Save as Google Sheets**.
+- That the organizer is not tax advice; their preparer makes the calls.
+- How it ends: when the documents are in, say **share with my preparer** (use the
+  preparer's name if known) and you'll write a one-page summary and the steps to send
+  everything.
+
+Then offer the Tax folder in one line (Step 5).
+
+## Step 5: Tax folder and document check (optional)
+
+Offer: "Want a Tax-<year> folder plan so you can keep your documents in one place, and
+have me check them against your checklist as you add them?" If yes, follow
+`references/document-folder.md` for the layout, the privacy rules and the crosscheck
+(Step D), with the Copilot steps in `copilot-differences.md` "Tax folder".
+
+## Step 6: Share with a preparer (optional)
+
+When the person says "share with my preparer", follow `references/preparer-handoff.md`
+with `copilot-differences.md` "Sharing with a preparer". If they mention a
+`00 TO-DO from your preparer.xlsx` file or a Questions from Preparer sheet, read it
+(with their consent, as an attached file) and lead with the open items.
+
+## Step 7: Helpers (optional)
+
+When the person wants a spouse or family member to help gather documents, follow
+`references/helpers.md` with `copilot-differences.md` "Helpers".
+
+## Rebuilding a filled-in organizer
+
+When the person attaches an organizer they already filled in and asks for a rebuild
+(changed answers or counts, an added state, a new version of this skill), follow
+`references/build-workbook.md` section 7: match old answers and typed cells by
+question text and sheet layout, never by row position, and tell them which sheets
+changed. Give the new file a new name; never ask them to delete the old one first.

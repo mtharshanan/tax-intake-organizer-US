@@ -18,7 +18,7 @@ python3 dev/run_tests.py --states VA,OH     # only these states
 python3 dev/run_tests.py --keep out/        # keep the built workbooks to open them
 python3 dev/run_tests.py --no-recalc        # skip LibreOffice
 python3 dev/build_test_workbook.py --states PA,MI --out "Test PA MI.xlsx"
-python3 dev/build_gemini_skill.py           # package the Gemini edition (see gemini/README.md)
+python3 dev/build_editions.py              # package the Gemini and Copilot editions (see gemini/ and copilot/README.md)
 ```
 
 Needs Python 3 with openpyxl, and LibreOffice (`soffice`) for the recalc step.

@@ -283,11 +283,12 @@ Full policy: [Privacy](PRIVACY.md).
 - It collects information for your preparer; it does not calculate tax or give tax
   advice.
 
-## Gemini edition
+## Gemini and Copilot editions
 
-The same organizer is also packaged as a skill for the Gemini app, from the same data
-files. See [gemini/README.md](gemini/README.md). It lives outside the plugin folder and
-doesn't change the Claude plugin.
+The same organizer is also packaged as a skill for the Gemini app and for Microsoft
+Copilot, from the same data files. See [gemini/README.md](gemini/README.md) and
+[copilot/README.md](copilot/README.md). They live outside the plugin folder and don't
+change the Claude plugin.
 
 ## License
 

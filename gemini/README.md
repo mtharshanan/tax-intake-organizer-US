@@ -24,12 +24,12 @@ guide, Files Received notes).
 ## Build the package
 
 ```
-python3 dev/build_gemini_skill.py
+python3 dev/build_editions.py gemini
 ```
 
 This writes `dist/tax-intake-organizer-gemini-<version>.zip` (the version is the Claude
 plugin's). Its main folder, `tax-intake-organizer/`, holds `SKILL.md`. `dist/` isn't
-committed. `python3 dev/build_gemini_skill.py --check` runs the checks only;
+committed. `python3 dev/build_editions.py gemini --check` runs the checks only;
 `dev/run_tests.py` runs it too.
 
 ## Add it to Gemini

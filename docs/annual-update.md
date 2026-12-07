@@ -70,8 +70,9 @@ Each tax year is one JSON file. A routine update needs no code changes.
    `python3 dev/run_tests.py`, which lints every state file and builds and checks a
    workbook for each state (the `dev/` folder is a test harness, not part of the skill).
 8. Bump the plugin version in `.claude-plugin/plugin.json`.
-9. Rebuild the Gemini and Copilot editions with `python3 dev/build_editions.py` and upload
-   the new `.zip` files (see `gemini/README.md` and `copilot/README.md`). They copy the
+9. Rebuild the Gemini, Copilot and Agensi editions with `python3 dev/build_editions.py`
+   and upload the new `.zip` files (see `gemini/README.md`, `copilot/README.md` and
+   `agensi/README.md`). They copy the
    same year files, so there is nothing else to update for them.
 
 If a value is referenced in a help text placeholder (`{key}`) or a formula (`Y_key`),

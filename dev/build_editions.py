@@ -40,20 +40,23 @@ EDITIONS = {
         "license": "LICENSE",
         "size_limit": 100 * MB,
     },
-    # Microsoft 365 Copilot > Agents > Upload skill: SKILL.md at the zip's root (no main
-    # folder), listed file types only, and the Agent Builder limits as a safe ceiling:
-    # 50 MB zip, 25 MB a file, 350 files. Its upload refuses paths "nested more than 3
-    # levels deep", counting the file itself, so config/states/<ST>/<year>.json moves
-    # to states/<ST>/<year>.json (paths in the copied text change to match).
+    # Microsoft Copilot (Agents > Upload skill, and Cowork's skill install): SKILL.md at
+    # the zip's root (no main folder), listed file types only, paths at most 3 levels
+    # deep counting the file itself, and for a personal skill at most 20 files besides
+    # SKILL.md. So the state files are merged into one config/states-<year>.json per
+    # year, keyed by state code (and "no_income_tax"), and the copied text says so.
     "copilot": {
         "assistant": "Copilot",
         "top": "",
         "license": "LICENSE.txt",
         "size_limit": 50 * MB,
         "file_limit": 25 * MB,
-        "max_files": 350,
+        "max_files": 21,
         "max_depth": 3,
-        "move": [("config/states/", "states/")],
+        "merge_states": True,
+        "move": [("`config/states/<ST>/<year>.json`", "`config/states-<year>.json` (its `<ST>` entry)"),
+                 ("`config/states/no_income_tax/<year>.json`",
+                  "`config/states-<year>.json` (its `no_income_tax` entry)")],
         "extensions": (".json", ".md", ".txt"),
     },
 }
@@ -94,7 +97,7 @@ def collect(edition):
                     text = fh.read()
                 if d in ("structure", "references"):
                     text = move(rename(text, ed["assistant"]), ed)
-                files[top + move(rel, ed)] = text.encode("utf-8")
+                files[top + rel] = text.encode("utf-8")
     for dp, _, fs in os.walk(own):
         for f in sorted(fs):
             p = os.path.join(dp, f)
@@ -107,6 +110,17 @@ def collect(edition):
                 text = text.replace("{{VERSION}}", version()).replace("{{YEARS}}", ", ".join(years()))
             text = move(text, ed)
             files[top + rel] = text.encode("utf-8")
+    if ed.get("merge_states"):
+        merged = {}
+        for key in [k for k in files if k.startswith(top + "config/states/")]:
+            if not key.endswith(".json"):
+                files.pop(key)  # the folder's README; says what each state file is
+                continue
+            code, year = key[len(top + "config/states/"):].split("/")
+            merged.setdefault(year[:-5], {})[code] = json.loads(files.pop(key))
+        for year, states in merged.items():
+            files[f"{top}config/states-{year}.json"] = (
+                json.dumps(states, indent=1, ensure_ascii=False) + "\n").encode("utf-8")
     with open(os.path.join(ROOT, "LICENSE"), "rb") as fh:
         files[top + ed["license"]] = fh.read()
     return files
@@ -163,9 +177,9 @@ def check(edition, files):
             bad.append(f"{rel} is over {ed['file_limit'] // MB} MB")
         if "max_depth" in ed and rel.count("/") + 1 > ed["max_depth"]:
             bad.append(f"{rel} is nested more than {ed['max_depth']} levels deep")
-        for old, _ in ed.get("move", []):
-            if old in rel or (key.endswith(".md") and old in data.decode("utf-8")):
-                bad.append(f"{rel} still uses {old}")
+        if ed.get("merge_states") and (rel.startswith("config/states/") or (
+                key.endswith(".md") and "config/states/" in data.decode("utf-8"))):
+            bad.append(f"{rel} still uses config/states/")
     if len(files) > ed.get("max_files", len(files)):
         bad.append(f"{len(files)} files, over {who}'s {ed['max_files']}")
     total = sum(len(v) for v in files.values())

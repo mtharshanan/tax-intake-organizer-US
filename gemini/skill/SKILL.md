@@ -35,24 +35,28 @@ limits or due dates from memory.
 
 If a shared reference and this file disagree, this file and `gemini-differences.md` win.
 
-## Step 1: Interview briefly
+## Step 1: Interview in short rounds
 
-Ask these together in one message, not one at a time:
+Ask in three or four short rounds, not one long list and not one question at a time. Use
+a short numbered list per round that they can answer with numbers. Anything they don't
+pick means No; ask them to include anything they're not sure about too ("Not sure" keeps
+that section in). Ask follow-ups only for Yes or Not sure answers. If they say "just
+give me all the questions" or answer ahead, ask everything left in one message.
 
-1. Which **tax year**? (Default to the latest year in `config/federal/`.) Which
-   **state** did they live in on Dec 31, and did they live or work in any other state?
-2. **Filing status** guess (single, married jointly or separately, head of household,
-   surviving spouse) and any marriage, divorce or death in the year.
-3. The **screening list** in `structure/screening.json`, in plain language, grouped:
-   household, income, home and deductions, savings, family, payments. A "which of these
-   apply to you?" list is fine. For each state with a module, add its `screening`
-   questions as a short group under the state's name. "Not sure" is a valid answer and
-   keeps that section in.
-4. **Counts** when the matching answer is Yes: rental or investment properties, own
+1. **Basics:** which **tax year** (default: the latest year in `config/federal/`); home
+   **state** on Dec 31 and any other state they lived or worked in; **filing status**
+   guess (single, married jointly or separately, head of household, surviving spouse);
+   any marriage, divorce or death in the year; dependents, and how many.
+2. **Income:** "Which of these apply?" with the income questions in
+   `structure/screening.json` (`w2` through `household_employee`) in plain language.
+   Then, for the Yes answers, the **counts**: rental or investment properties, own
    businesses (sole proprietorships and single-member LLCs), LLCs / partnerships /
-   S or C corporations they own part of, and rough numbers of W-2s, dependents and
-   brokerage accounts.
-5. **Their preparer** (optional): name and email, and whether they use a client portal.
+   S or C corporations they own part of (and whether a rental is held in one), and
+   rough numbers of W-2s and brokerage accounts.
+3. **Home, family, savings, payments:** the rest of the screening list the same way,
+   one group each, plus each state module's `screening` questions as a short group
+   under the state's name.
+4. **Their preparer** (optional): name and email, and whether they use a client portal.
 
 If they want a blank organizer to hand to clients, skip the interview and build with
 every sheet and no answers.

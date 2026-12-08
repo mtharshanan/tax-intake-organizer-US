@@ -5,11 +5,11 @@ Copilot. It interviews the person, builds the organizer workbook (`.xlsx`, for E
 lays out a Tax folder (OneDrive recommended), checks the documents in it by file name, and
 writes the one-page summary for the preparer.
 
-**Status: not yet tested end to end.** The package passes Copilot's upload checks
-(tested 2026-12-06), but the skill could not be run: on a Copilot Chat (Basic) work
-account Copilot accepts the upload and never loads the skill, and a personal Microsoft
-365 Premium account had no Upload skill option yet. It needs a Microsoft 365 Copilot
-(Premium) work or school licence to try.
+**Status:** tested 2026-12-07 in Copilot Cowork on a personal Microsoft 365 Premium
+account: the skill installed, Copilot used it on its own, and it built the full organizer
+(Start Here, Screening, Document Checklist, Files Received, Limits and the California
+sheet) with working formulas. Copilot Chat on a work account without a Copilot licence
+(Basic) accepts the upload but never loads the skill.
 
 This folder is separate from the Claude plugin. Nothing here is read by the Claude plugin
 directory, which only reads `plugins/tax-intake-organizer-us/`.
@@ -36,9 +36,10 @@ python3 dev/build_editions.py copilot
 This writes `dist/tax-intake-organizer-copilot-<version>.zip` (the version is the Claude
 plugin's). `SKILL.md` is at the root of the zip, with no main folder above it, as Copilot
 requires. `LICENSE` is packaged as `LICENSE.txt` because Copilot only takes listed file
-types, and the state files move from `config/states/<ST>/` to `states/<ST>/` (with the
-paths in the copied text changed to match) because Copilot refuses paths nested more than
-3 levels deep. `dist/` isn't committed. `python3 dev/build_editions.py copilot --check` runs the
+types. The state files are merged into one `config/states-<year>.json` per year, keyed by
+state code, with the paths in the copied text changed to match: a personal skill may have
+at most 20 files besides `SKILL.md`, and no path may be more than 3 levels deep. The
+package is 17 files. `dist/` isn't committed. `python3 dev/build_editions.py copilot --check` runs the
 checks only (front matter, file types, file count, folder depth, size); `dev/run_tests.py`
 runs them too.
 
@@ -56,6 +57,12 @@ Copilot licence, or a personal plan that includes Copilot Premium features). Cop
 5. Choose the `.zip`, check the name and description, and save.
 6. In a chat, ask for a tax organizer, or pick the skill. Leave **Let Copilot use this
    skill automatically** on so it starts when you ask.
+
+**Personal Microsoft 365 Premium (Copilot Cowork):** open Copilot, choose **Cowork**,
+start a new task, attach the `.zip` and ask "Install this skill". Copilot checks it and
+saves it to the skills folder in your OneDrive; it shows under Cowork > **Customize**.
+A personal skill can have at most 20 files besides `SKILL.md`, which this package meets.
+Files Cowork makes are also copied to OneDrive (Documents > Cowork > Tasks).
 
 To update it, remove the old skill in **Agents & Skills** and upload the new `.zip`.
 

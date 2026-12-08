@@ -24,6 +24,10 @@ make for the person (organizer, READ ME, For your preparer, For helpers, upload 
 - "The built-in `xlsx` skill" means your code tool. Write the workbook with Python and
   openpyxl, reading this skill's JSON files as data. Never type questions, limits or due
   dates from memory; if a file can't be read, stop and say so.
+- In this package every state's data is in one file per year, `config/states-<year>.json`,
+  keyed by state code (`"CA"`, `"NY"`, ...) and `"no_income_tax"`. Wherever a shared
+  reference talks about a state's own file, use that state's entry. Load it in your code
+  tool (`json.load(...)["CA"]`) rather than reading the whole file into the chat.
 - If your code tool can't write an `.xlsx` with openpyxl, tell the person and stop. Don't
   hand over a reduced workbook without the checklist formulas, names and validation.
 - Everything in `build-workbook.md` sections 1 to 5 applies as written: sheet order,

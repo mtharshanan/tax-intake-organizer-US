@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Package the Gemini and Copilot editions of the tax organizer as .zip files to upload.
+"""Package the Gemini, Copilot and Agensi editions of the tax organizer as .zip files to upload.
 
 Not shipped with any edition. Each edition is its own instructions in <edition>/skill/
 plus the shared data and references copied from the Claude plugin at build time, so one
@@ -8,12 +8,15 @@ yearly update covers every edition. Nothing under plugins/ is changed.
   python3 dev/build_editions.py                  # writes dist/tax-intake-organizer-<edition>-<version>.zip for each
   python3 dev/build_editions.py copilot          # one edition
   python3 dev/build_editions.py gemini --out x.zip
+  python3 dev/build_editions.py agensi           # any assistant that loads skills from agensi.io
   python3 dev/build_editions.py --check          # build in memory and run the checks only
 
 In the copied structure/ and references/ files, "Claude" becomes the edition's assistant
 name (text the skill writes into the organizer and folder files), except "Claude Code"
 and "Claude's plugin directory", which only appear in steps <edition>-differences.md
-replaces.
+replaces. The Agensi edition runs in many assistants, so there "Claude" becomes "your
+assistant" ("Your assistant" at the start of a sentence) and "[Claude: ...]" notes become
+"[Assistant: ...]".
 """
 import argparse
 import io
@@ -59,6 +62,25 @@ EDITIONS = {
                   "`config/states-<year>.json` (its `no_income_tax` entry)")],
         "extensions": (".json", ".md", ".txt"),
     },
+    # Agensi.io marketplace (agensi.io/docs/packaging): one zip, SKILL.md at the top of
+    # its folder (one wrapping folder is fine), name in the front matter, text files
+    # only, no executables or bundled dependencies, 50 MB by website upload. The
+    # buyer's assistant receives SKILL.md plus up to 200 other text files, within
+    # 6 million characters per listing. Buyers use Claude, ChatGPT, Codex, Cursor and
+    # others, so text written into files names no assistant.
+    "agensi": {
+        "assistant": "your assistant",
+        "note_tag": "Assistant",
+        "fixes": [("IF YOU USE YOUR ASSISTANT", "IF YOU USE AN AI ASSISTANT"),
+                  ("With the same tax organizer in your assistant,",
+                   "With the same tax organizer in your AI assistant,")],
+        "top": "tax-intake-organizer/",
+        "license": "LICENSE.txt",
+        "size_limit": 50 * MB,
+        "max_files": 201,
+        "max_chars": 6_000_000,
+        "extensions": (".json", ".md", ".txt"),
+    },
 }
 
 
@@ -72,12 +94,22 @@ def years():
     return sorted(f[:-5] for f in os.listdir(fed) if re.fullmatch(r"\d{4}\.json", f))
 
 
-def rename(text, name):
-    text = re.sub(r"\bClaude\b(?! Code)(?!'s plugin)", name, text)
+def rename(text, name, note_tag=None):
+    if note_tag:
+        text = text.replace("[Claude:", f"[{note_tag}:")
+    cap = name[0].upper() + name[1:]
+
+    def sub(m):
+        before = m.string[:m.start()].rstrip()
+        return cap if not before or before[-1] in '.!?:"(`-|#*' else name
+
+    text = re.sub(r"\bClaude\b(?! Code)(?!'s plugin)", sub, text)
     return re.sub(r"\bCLAUDE\b", name.upper(), text)
 
 
 def move(text, ed):
+    for old, new in ed.get("fixes", []):
+        text = text.replace(old, new)
     for old, new in ed.get("move", []):
         text = text.replace(old, new)
     return text
@@ -96,7 +128,7 @@ def collect(edition):
                 with open(p, encoding="utf-8") as fh:
                     text = fh.read()
                 if d in ("structure", "references"):
-                    text = move(rename(text, ed["assistant"]), ed)
+                    text = move(rename(text, ed["assistant"], ed.get("note_tag")), ed)
                 files[top + rel] = text.encode("utf-8")
     for dp, _, fs in os.walk(own):
         for f in sorted(fs):
@@ -147,8 +179,10 @@ def check(edition, files):
     if len(skill) > 20000:
         bad.append(f"SKILL.md is {len(skill)} characters; keep it under 20,000")
     # Every file path the edition's own instructions name must be in the package.
-    for key in [k for k in files if k.endswith(".md") and
-                (k == top + "SKILL.md" or f"/{edition}-" in "/" + k)]:
+    own = os.path.join(ROOT, edition, "skill")
+    own_keys = {top + os.path.relpath(os.path.join(dp, f), own).replace(os.sep, "/")
+                for dp, _, fs in os.walk(own) for f in fs}
+    for key in [k for k in files if k.endswith(".md") and k in own_keys]:
         text = files[key].decode("utf-8")
         for ref in set(re.findall(r"`((?:references|structure|examples)/[\w./-]+?\.(?:md|json))`", text)):
             if top + ref not in files:
@@ -160,7 +194,7 @@ def check(edition, files):
     if "Claude" in files[top + "references/build-workbook.md"].decode("utf-8"):
         bad.append("references/build-workbook.md still names Claude")
     for other in EDITIONS.values():
-        if other["assistant"] != who and re.search(rf"\b{other['assistant']}\b", skill):
+        if other["assistant"] != who and other["assistant"][0].isupper() and re.search(rf"\b{other['assistant']}\b", skill):
             bad.append(f"SKILL.md names {other['assistant']}")
     for key, data in files.items():
         rel = key[len(top):]
@@ -180,6 +214,9 @@ def check(edition, files):
         if ed.get("merge_states") and (rel.startswith("config/states/") or (
                 key.endswith(".md") and "config/states/" in data.decode("utf-8"))):
             bad.append(f"{rel} still uses config/states/")
+    chars = sum(len(v.decode("utf-8")) for v in files.values())
+    if chars > ed.get("max_chars", chars):
+        bad.append(f"{chars:,} characters, over {who}'s {ed['max_chars']:,}")
     if len(files) > ed.get("max_files", len(files)):
         bad.append(f"{len(files)} files, over {who}'s {ed['max_files']}")
     total = sum(len(v) for v in files.values())
@@ -201,7 +238,7 @@ def zip_bytes(files):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("editions", nargs="*", help="gemini, copilot (default: all)")
+    ap.add_argument("editions", nargs="*", help="gemini, copilot, agensi (default: all)")
     ap.add_argument("--out", help="zip path (one edition only)")
     ap.add_argument("--check", action="store_true", help="check only, write nothing")
     a = ap.parse_args()

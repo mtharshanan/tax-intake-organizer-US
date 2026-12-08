@@ -27,34 +27,39 @@ Claude builds the workbook itself with the built-in `xlsx` skill, following
   Metro and Multnomah County taxes, Alabama city occupational tax). States with no income tax are listed in
   `config/states/no_income_tax/<year>.json`: they get no state sheet, only a note.
 
-## Step 1 — Interview briefly
+## Step 1 — Interview in short rounds
 
 **Joining an existing folder?** If the person says "open our tax folder", says they're
 helping someone with their taxes, or pastes a link to a `Tax-<year>` folder that already
 has an organizer, skip the interview and follow `references/helpers.md` ("Open our tax
 folder"). The organizer in the folder is the profile.
 
-Ask these together in one message, not one at a time:
+Ask in three or four short rounds, not one long list and not one question at a time. Use
+the app's tap-to-select choices where it has them (multi-select for "which of these
+apply?"; split a long group into several questions if the app limits options per
+question); otherwise a short numbered list they can answer with numbers. Anything they
+don't pick means No; ask them to include anything they're not sure about too ("Not sure"
+keeps that section in). Ask follow-ups only for Yes or Not sure answers. If they say
+"just give me all the questions" or answer ahead, ask everything left in one message.
 
-1. Which **tax year**? (Default to the most recent year that has a config file.) Which
-   **state** did they live in, and did they live or work in any other state?
-2. **Filing status** guess (single, married jointly/separately, head of household,
-   surviving spouse) and any marriage, divorce, or death in the year.
-3. Run through the **screening list** in `structure/screening.json` in plain
-   language, grouped: household, income, home and deductions, savings, family,
-   payments. A quick "which of these apply to you?" list is fine. If the state has a
-   module (California does), add its screening questions (`screening` in
-   `config/states/<ST>/<year>.json`, ids like `ca_renter`) as a short "California"
-   group. "Not sure" is a
-   valid answer and keeps that section in.
-4. **Counts** that size the workbook. Always ask these when the matching answer is Yes:
-   - How many rental or investment properties? (one column each on the Rental sheet)
-   - How many businesses do they report on their own return, i.e. sole proprietorships
-     and single-member LLCs? (one column each on Self-Employment)
-   - How many LLCs, partnerships, or S/C corporations do they own all or part of, and is
-     any rental property held in one? (one row each on Business Entities)
-   - Rough numbers of W-2s, dependents and brokerage accounts (blank rows).
-5. **Your preparer** (optional): "Do you work with a tax preparer or CPA? Their name and
+1. **Basics:** which **tax year** (default: the most recent year with a config file);
+   home **state** on Dec 31 and any other state they lived or worked in; **filing
+   status** guess (single, married jointly/separately, head of household, surviving
+   spouse); any marriage, divorce or death in the year; dependents, and how many.
+2. **Income:** "Which of these apply?" with the income questions in
+   `structure/screening.json` (`w2` through `household_employee`) in plain language.
+   Then, for the Yes answers, the **counts** that size the workbook:
+   - rental or investment properties (one column each on the Rental sheet);
+   - businesses on their own return, i.e. sole proprietorships and single-member LLCs
+     (one column each on Self-Employment);
+   - LLCs, partnerships, or S/C corporations they own all or part of, and whether a
+     rental is held in one (one row each on Business Entities);
+   - rough numbers of W-2s and brokerage accounts (blank rows).
+3. **Home, family, savings, payments:** the rest of the screening list the same way,
+   one group each, plus each state module's `screening` questions
+   (`config/states/<ST>/<year>.json`, ids like `ca_renter`) as a short group under the
+   state's name.
+4. **Your preparer** (optional): "Do you work with a tax preparer or CPA? Their name and
    email help me tailor the handoff at the end." A name goes on the Start Here sheet; the
    email is kept in the profile only, for the share step. Also ask: "Do they use a client
    portal? (TaxDome, SmartVault, ShareFile, Canopy, their tax software's portal, or
@@ -198,11 +203,8 @@ adds or removes helpers; a helper can do everything else, including folder check
 
 ## Updating for a new tax year
 
-See `docs/annual-update.md` in the plugin's GitHub repository. In short: copy the latest
-`config/federal/<year>.json` to the new year, update every value from the IRS release
-(the inflation-adjustment Rev. Proc. and the retirement-limits notice), update due dates,
-and review `structure/` for new or expired provisions. A plain inflation update only
-touches the year file.
+See `docs/annual-update.md` in the plugin's GitHub repository. A plain inflation update
+only touches `config/federal/<year>.json`.
 
 ## Reference files
 

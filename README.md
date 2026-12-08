@@ -39,8 +39,9 @@ collects everything your tax preparer needs, plus a checklist of the documents t
 
 Ask Claude for a tax organizer and it will:
 
-1. Ask a short set of screening questions (W-2? 1099s? own a home? kids? HSA? LLCs? ...)
-   and how many rental properties and businesses you have
+1. Ask a few short rounds of screening questions (W-2? 1099s? own a home? kids? HSA?
+   LLCs? ...), with tap-to-select choices where your app has them, and how many rental
+   properties and businesses you have. Prefer one list? Say "just give me all the questions."
 2. Build a workbook with only the sheets that apply to you
 3. Generate a document checklist that updates as you change your answers
 4. Show the year's key limits (IRA, HSA, 401(k), SALT cap, and more) with sources
@@ -153,7 +154,8 @@ The plugin is in the `plugins/tax-intake-organizer-us/` folder of this repositor
 > "Make me a tax organizer for 2026. We're married, live in California, have two kids,
 > a mortgage, and I sold some stock."
 
-Claude asks a short set of questions and builds the workbook with its built-in
+Claude asks three or four short rounds of questions (basics, income, then home, family
+and savings, then your preparer) and builds the workbook with its built-in
 spreadsheet skill. Nothing to install. Sheet links jump to the right tab in Excel, and in
 Google Sheets once the file is saved as a Google Sheet (File > Save as Google Sheets).
 

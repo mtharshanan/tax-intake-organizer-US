@@ -1,10 +1,11 @@
 # File Contract v1
 
-`tax-intake-organizer-us` (the client's plugin) and `tax-preparer-assistant` (the
-preparer's plugin) are **independent**. Neither needs the other installed. They work
-together only through files in the client's `Tax-<year>` folder, described here. Both
-repositories keep an identical copy of this file. A change to anything below bumps the
-contract version in both.
+`tax-intake-organizer-us` and `tax-intake-organizer-ca` (the client's plugins, for US
+and Canadian returns) and `tax-preparer-assistant` (the preparer's plugin) are
+**independent**. None needs another installed. They work together only through files in
+the client's `Tax-<year>` folder, described here. All three repositories keep an
+identical copy of this file. A change to anything below bumps the contract version in
+all of them. "The organizer" below means either client plugin.
 
 Contract version: **1** (tax year 2026 onward).
 
@@ -59,6 +60,12 @@ Tax-<year>/
   SSNs, SINs or account numbers, so the organizer's copy-marker and wrong-year checks
   don't misfire. Canadian slips (T4, T5, T3, T2202 ...) are not on the US organizer's
   checklist; its folder check lists them as not on the checklist, which is expected.
+- **Canadian organizer** (addition within contract version 1, `tax-intake-organizer-ca`
+  0.1). Same root files and subfolder names, except that there is no `08 Gifts`
+  folder; Canadian slips go in the folders the preparer plugin's email intake already
+  uses (T4 and T4A slips in `02 Income`, T5, T3 and T5008 in `03 Investments`, rent
+  receipts and rentals in `05 Home & Property`, RRSP, FHSA and donation receipts in
+  `06 Deductions & Health`, T2202 and childcare in `07 Education & Childcare`).
 
 ## 2. Organizer workbook (read by the preparer plugin)
 
@@ -67,13 +74,15 @@ organizer can move cells freely:
 
 | Name | Meaning |
 |---|---|
-| `Q_<id>` | Screening answer: `Yes`, `No`, `Not sure` or blank. Ids are in the organizer's `structure/screening.json` (for example `Q_w2`, `Q_crypto`, `Q_foreign`). State ids carry a prefix (`Q_ca_renter`). |
+| `Q_<id>` | Screening answer: `Yes`, `No`, `Not sure` or blank. Ids are in the organizer's `structure/screening.json` (US: `Q_w2`, `Q_crypto`, `Q_foreign`; Canada: `Q_employment`, `Q_rrsp`, `Q_foreign`). State and province ids carry a prefix (`Q_ca_renter`, `Q_on_rent_tax`). |
 | `T_<table>_<col#>` | Total of a currency column in a table that has a total row. |
 | `Y_<key>` | A year value from the Limits sheet. |
 
 Sheets read by **name**: `Taxpayer Info`, `Screening`, `Document Checklist`,
 `Payments & Prior Year`, `Questions for Preparer`, and any table sheet listed in the
-organizer's `references/workbook-layout.md`.
+organizer's `references/workbook-layout.md`. Both organizers use these five names. The
+Canadian organizer's dates are written `yyyy-mm-dd`, and its Limits sheet holds CRA
+values (`Y_rrsp_limit`, `Y_tfsa_limit` ...) instead of IRS ones.
 
 The `Document Checklist` sheet has a header row (row 4 in organizer 0.9) with, in
 order: Document, What it covers, Who sends it, Needed?, Have it?, Notes, Save in folder.
@@ -139,7 +148,7 @@ The file holds only the client's own summary. It never names or links either plu
 
 ## 5. Privacy rules both plugins keep
 
-- Last-4 SSN (or SIN) only. No bank or brokerage account numbers or passwords in any file in
-  this contract.
+- Last 4 digits of an SSN, or last 3 digits of a SIN, at most. No bank or brokerage
+  account numbers or passwords in any file in this contract.
 - No amounts, SSNs or account numbers in a file name or in an email.
 - Neither plugin opens a client's uploaded documents without that client's consent.

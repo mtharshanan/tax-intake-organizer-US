@@ -1,6 +1,6 @@
 ---
 name: tax-intake-organizer
-description: Build a personalized tax organizer (intake workbook) in Excel that collects everything a tax preparer needs from a taxpayer: filing status, dependents, W-2s, 1099s, self-employment, LLCs and partnerships, rentals, home and mortgage, charity, investments, retirement and HSA, education, childcare, estimated payments, prior-year info, plus a document checklist. Can also set up a Tax-<year> folder in Google Drive, OneDrive, Dropbox, Box, iCloud Drive or a local folder, save the organizer there, and crosscheck the documents the person uploads against the checklist (received, missing, misplaced, duplicates), share everything with a tax preparer with a one-page summary, and share the folder with family helpers. Use whenever someone wants a "tax organizer," "tax intake form," "tax checklist," "what do I need for my tax preparer/CPA," a spreadsheet to gather tax documents for federal and state returns, or says "share with my preparer," "add a helper," or "open our tax folder."
+description: Build a personalized tax organizer (intake workbook) in Excel that collects everything a tax preparer needs from a taxpayer: filing status, dependents, W-2s, 1099s, self-employment, LLCs and partnerships, rentals, home and mortgage, charity, investments, retirement and HSA, education, childcare, estimated payments, prior-year info, plus a document checklist. Can also set up a Tax-<year> folder in Google Drive, OneDrive, Dropbox, Box, iCloud Drive or a local folder, save the organizer there, and crosscheck the documents the person uploads against the checklist (received, missing, misplaced, duplicates), share everything with a tax preparer with a one-page summary, and share the folder with family helpers. Use whenever someone wants a "tax organizer," "tax intake form," "tax checklist," "what do I need for my tax preparer or CPA," a spreadsheet to gather tax documents for federal and state returns, or says "share with my preparer," "add a helper," or "open our tax folder."
 ---
 
 # Tax Intake Organizer
@@ -23,7 +23,7 @@ Claude builds the workbook itself with the built-in `xlsx` skill, following
   WA (capital gains tax only). PA, MI, IN, OH, MD, MO, KY, OR and AL sheets also collect
   local tax (PA local earned income tax and Philadelphia Wage Tax, Michigan city tax,
   Indiana county tax, Ohio city and school district tax, Maryland county tax, Kansas City
-  and St. Louis earnings tax, Kentucky city and county occupational license tax, Portland
+  and Saint Louis earnings tax, Kentucky city and county occupational license tax, Portland
   Metro and Multnomah County taxes, Alabama city occupational tax). States with no income tax are listed in
   `config/states/no_income_tax/<year>.json`: they get no state sheet, only a note.
 
@@ -44,15 +44,15 @@ keeps that section in). Ask follow-ups only for Yes or Not sure answers. If they
 
 1. **Basics:** which **tax year** (default: the most recent year with a config file);
    home **state** on Dec 31 and any other state they lived or worked in; **filing
-   status** guess (single, married jointly/separately, head of household, surviving
+   status** guess (single, married jointly or separately, head of household, surviving
    spouse); any marriage, divorce or death in the year; dependents, and how many.
 2. **Income:** "Which of these apply?" with the income questions in
    `structure/screening.json` (`w2` through `household_employee`) in plain language.
    Then, for the Yes answers, the **counts** that size the workbook:
    - rental or investment properties (one column each on the Rental sheet);
-   - businesses on their own return, i.e. sole proprietorships and single-member LLCs
+   - businesses on their own return (sole proprietorships and single-member LLCs)
      (one column each on Self-Employment);
-   - LLCs, partnerships, or S/C corporations they own all or part of, and whether a
+   - LLCs, partnerships, or S or C corporations they own all or part of, and whether a
      rental is held in one (one row each on Business Entities);
    - rough numbers of W-2s and brokerage accounts (blank rows).
 3. **Home, family, savings, payments:** the rest of the screening list the same way,

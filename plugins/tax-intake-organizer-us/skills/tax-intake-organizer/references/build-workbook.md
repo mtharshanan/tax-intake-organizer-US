@@ -1,7 +1,7 @@
 # Building the Workbook
 
 Claude builds the organizer with the built-in `xlsx` skill (openpyxl is fine if it is
-already available; never install anything). Everything the workbook contains comes from
+already available; never add other software). Everything the workbook contains comes from
 data files, so follow this spec exactly rather than improvising:
 
 | What | File |

@@ -93,7 +93,7 @@ Then build the workbook by following `references/build-workbook` step by step:
 load and merge the data, fill placeholders, draw each included sheet, then the
 Screening, Document Checklist, Limits and Start Here sheets. Sheets whose screening
 questions are all "No" are left out; Start Here and the Screening sheet both list them
-as "not included". Don't install anything; the built-in `xlsx` skill has what's needed.
+as "not included". Don't add any other software; the built-in `xlsx` skill has what's needed.
 
 Two rules that have caused real bugs:
 
@@ -151,8 +151,8 @@ If yes, follow `references/document-folder`. In short:
 1. Ask which storage and which parent folder. Use the Google Drive connector, the
    Microsoft 365 connector, or local file access (also for a Dropbox, Box or iCloud
    Drive folder synced to this computer; needs Claude on the computer). If the needed connector or access
-   isn't there, say so, suggest connecting it, and offer another target. Never install
-   anything.
+   isn't there, say so, suggest connecting it, and offer another target. Never add tools
+   or connectors yourself.
 2. Work out the layout from `structure/folders.json` and create `Tax-<year>` with only
    the subfolders this household needs. Put the organizer in the `Tax-<year>` root as
    "00 START HERE - Tax Organizer <year> (<Name>).xlsx" next to "00 READ ME FIRST - How

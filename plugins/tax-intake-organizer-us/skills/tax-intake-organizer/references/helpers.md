@@ -94,7 +94,7 @@ Thanks,
 <name>
 ```
 
-**Optional install line (ask first).** If the helper doesn't have the organizer in
+**Optional how-to-get-it line (ask first).** If the helper doesn't have the organizer in
 Claude yet, the person may want the invite to say how to get it. Ask: "Add a line telling
 <helper> how to add this organizer to Claude? It names the plugin." Only on a yes,
 replace the "If you use Claude ..." paragraph with:

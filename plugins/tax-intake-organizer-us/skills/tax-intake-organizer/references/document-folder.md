@@ -96,7 +96,7 @@ available:
 | Local folder | File access to that folder (Cowork folder access, or Claude Code's working directory) | Ask the person to grant access to the parent folder. If no file access at all, give them the folder list to create by hand, and crosscheck from a list of file names they paste. |
 
 If the person isn't sure, recommend whatever they already use for documents. Never
-install a connector or tool yourself; point them to it and continue with another option.
+add a connector or tool yourself; point them to it and continue with another option.
 
 ## Step B: Create the folders and save the organizer
 

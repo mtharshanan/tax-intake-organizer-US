@@ -21,7 +21,7 @@
 {"id":"id_retirement","q":"Did you (or your spouse) receive a federal civil service (CSRS), military, or Idaho police or firefighter pension?","sheet":"idaho","help":"Retirement benefits deduction up to {id_retire_single} single / {id_retire_joint} joint (Form 39R)."},
 {"id":"id_529","q":"Did you contribute to an IDeal 529 or Idaho ABLE account in {tax_year}?","sheet":"idaho","help":"Deduction up to {id_529_single} ({id_529_joint} joint)."},
 {"id":"id_credits","q":"Did you install solar or add insulation, have Idaho credit donations, or months on SNAP or away from Idaho?","sheet":"idaho","help":"Energy deductions, education donation credit, and months that reduce the grocery credit."},
-{"id":"id_use_tax","q":"Did you buy items online or out of state without paying Idaho sales tax?","sheet":"idaho","help":"Idaho use tax is reported on Form 40."}
+{"id":"id_use_tax","q":"Did you buy items from out-of-state sellers without paying Idaho sales tax?","sheet":"idaho","help":"Idaho use tax is reported on Form 40."}
 ],
 "sheets":[
 {
@@ -64,7 +64,7 @@
 {"label":"Military retirement pay","kind":"currency","help":"Deductible if disabled, 62 or older, or (under 62) working and filing a federal return."},
 {"label":"Idaho firefighter or city police pension (PERSI)","kind":"currency","help":"Deductible at 65 or older (62 if disabled)."},
 {"label":"Social Security benefits (SSA-1099 Box 5)","kind":"currency","help":"Not taxed by Idaho, but it reduces the retirement benefits deduction."},
-{"label":"Interest from U.S. Treasury bonds or savings bonds","kind":"currency","help":"Not taxed by Idaho."},
+{"label":"Interest from US Treasury bonds or savings bonds","kind":"currency","help":"Not taxed by Idaho."},
 {"label":"Interest from other states' municipal bonds","kind":"currency","help":"Taxed by Idaho (added back)."},
 {"label":"Gains from sales of gold or silver bullion","kind":"currency","help":"Idaho subtracts capital gains from precious metal bullion from 2025."}
 ]
@@ -99,7 +99,7 @@
 {
 "type":"fields",
 "rows":[
-{"label":"Online or out-of-state purchases with no Idaho sales tax (total price)","kind":"currency","help":"Use tax is reported on Form 40."},
+{"label":"Purchases from out-of-state sellers with no Idaho sales tax (total price)","kind":"currency","help":"Use tax is reported on Form 40."},
 {"label":"Did any partnership or S corporation you own pay Idaho pass-through entity tax for you?","kind":"yesno","help":"Shown on the Idaho K-1; you claim a credit for it."},
 {"label":"Did you receive a refund of an earlier year's Idaho tax?","kind":"yesno"}
 ]

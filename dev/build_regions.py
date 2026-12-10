@@ -105,9 +105,9 @@ def build(region):
                           "It does nothing on its own: use it with the tax-intake-organizer-us plugin, which builds\n"
                           "the organizer and reads these state files when the household lives or works in one of\n"
                           "these states. Both are listed in Claude's plugin directory.\n").encode("utf-8")
-    body = textwrap.fill(f"Data only. This skill holds the state modules for {states}: one file per "
-                         f"state per year, `config/states/<ST>/<year>.json` in this skill's folder "
-                         f"(codes: {', '.join(codes)}).", 88)
+    body = textwrap.fill(f"Data only. This skill holds the state modules for {states}: one JSON "
+                         f"file per state per year in this skill's config/states folder, in a "
+                         f"subfolder named by the state code ({', '.join(codes)}).", 88)
     files[f"{skill_dir}/SKILL.md"] = f"""---
 name: {name}
 description: State data for the US tax intake organizer ({label} states: {states}). Use only together with the tax-intake-organizer skill, when it builds, rebuilds or checks a tax organizer for a household that lived or worked in one of these states.
@@ -119,14 +119,12 @@ description: State data for the US tax intake organizer ({label} states: {states
 
 When the tax-intake-organizer skill builds, rebuilds or checks an organizer and the
 household's home state or one of its other states is in this list, read that state's
-file from this skill's folder and use it exactly as the organizer's build reference
-describes for a state module (the `std` documents it names are in the organizer's
-`structure/state-documents.json`). If no file exists for the tax year, the organizer
-adds a placeholder state sheet; say so.
+file for the tax year from this skill's folder and use it exactly as that skill's build
+reference describes for a state module. If no file exists for the tax year, the
+organizer adds a placeholder state sheet; say so.
 
 Don't build anything from this skill alone. If the tax-intake-organizer skill isn't
-available, tell the person it's needed (tax-intake-organizer-us in Claude's plugin
-directory).
+available, tell the person this pack only works together with Tax Intake Organizer (US).
 """.encode("utf-8")
     return files
 

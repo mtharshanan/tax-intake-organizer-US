@@ -21,7 +21,7 @@
 {"id":"va_residency","q":"Were you a Virginia resident for only part of {tax_year}, or did you earn Virginia income while living in another state?","sheet":"va","help":"Part-year residents file Form 760PY; nonresidents file Form 763."},
 {"id":"va_income_adjust","q":"Were you (or your spouse) 65 or older, or did you have military retirement, disability income, Virginia529 or ABLEnow contributions, or a low-paid federal or state job?","sheet":"va","help":"Age deduction up to {va_age_ded} each (income-tested), military benefits subtraction up to {va_military_sub}, 529 deduction up to {va_529_ded} per account."},
 {"id":"va_credits","q":"Was your household income low, did you qualify for the federal earned income credit, or are you a teacher with classroom expenses?","sheet":"va","help":"Virginia's refundable earned income credit is {va_eitc_pct} of the federal credit; the educator deduction is up to {va_educator_max}."},
-{"id":"va_use_tax","q":"Did you buy items online or out of state without paying Virginia sales tax?","sheet":"va","help":"Consumer use tax is reported on the Form 760."}
+{"id":"va_use_tax","q":"Did you buy items from out-of-state sellers without paying Virginia sales tax?","sheet":"va","help":"Consumer use tax is reported on the Form 760."}
 ],
 "sheets":[
 {
@@ -54,7 +54,7 @@
 {"label":"Disability income reported as wages","kind":"currency","help":"Up to $20,000 can be subtracted if you're permanently and totally disabled and haven't taken the age deduction."},
 {"label":"Federal or state employee pay, if total salary was $15,000 or less","kind":"currency"},
 {"label":"First-year military basic pay (active duty)","kind":"currency","help":"Up to $15,000 of basic military pay can be subtracted, phased out above $30,000."},
-{"label":"Interest from U.S. Treasury bonds or savings bonds","kind":"currency","help":"Not taxed by Virginia."},
+{"label":"Interest from US Treasury bonds or savings bonds","kind":"currency","help":"Not taxed by Virginia."},
 {"label":"Interest from other states' municipal bonds","kind":"currency","help":"Taxed by Virginia (added back)."}
 ]
 },
@@ -88,7 +88,7 @@
 {
 "type":"fields",
 "rows":[
-{"label":"Online or out-of-state purchases with no Virginia sales tax (total price)","kind":"currency","help":"Consumer use tax."},
+{"label":"Purchases from out-of-state sellers with no Virginia sales tax (total price)","kind":"currency","help":"Consumer use tax."},
 {"label":"Did any partnership or S corporation you own pay Virginia pass-through entity tax for you?","kind":"yesno","help":"Shown on the Virginia Schedule VK-1; you claim a credit for it."},
 {"label":"Did you receive a Virginia tax rebate or a refund of an earlier year's Virginia tax?","kind":"yesno"}
 ]

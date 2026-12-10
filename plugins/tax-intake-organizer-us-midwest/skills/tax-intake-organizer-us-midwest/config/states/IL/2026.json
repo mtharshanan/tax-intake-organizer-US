@@ -17,9 +17,9 @@
 "notes":["Illinois: flat {il_rate} rate starting from federal AGI. Retirement income and Social Security aren't taxed by Illinois.","Illinois property tax credit ({il_property_tax_credit} of property tax on your main home) uses the property tax on the Home & Vehicles sheet.","Energy: Illinois has no state income tax credit for home solar in {tax_year} (verify). Payments for solar renewable energy credits (Illinois Shines) are usually taxable income, and Illinois EV rebates and utility rebates generally follow the federal treatment."],
 "screening":[
 {"id":"il_residency","q":"Were you a Illinois resident for only part of {tax_year}, or did you earn Illinois income while living in another state?","sheet":"il"},
-{"id":"il_income_adjust","q":"Did you have retirement income or Social Security, U.S. government bond interest, municipal bonds from other states, or contribute to Bright Start or Bright Directions (529)?","sheet":"il","help":"Illinois subtracts or adds these."},
+{"id":"il_income_adjust","q":"Did you have retirement income or Social Security, US government bond interest, municipal bonds from other states, or contribute to Bright Start or Bright Directions (529)?","sheet":"il","help":"Illinois subtracts or adds these."},
 {"id":"il_k12","q":"Did you pay K-12 tuition, book rental, or lab fees for a child in school?","sheet":"il","help":"Illinois K-12 education expense credit, up to {il_k12_max}."},
-{"id":"il_use_tax","q":"Did you buy items online or out of state without paying Illinois sales tax?","sheet":"il","help":"Illinois use tax is reported on the IL-1040."}
+{"id":"il_use_tax","q":"Did you buy items from out-of-state sellers without paying Illinois sales tax?","sheet":"il","help":"Illinois use tax is reported on the IL-1040."}
 ],
 "sheets":[
 {
@@ -46,7 +46,7 @@
 "both":true,
 "rows":[
 {"label":"Retirement plan distributions, pensions and IRA withdrawals","kind":"currency","help":"Not taxed by Illinois (already on Retirement Income)."},
-{"label":"Interest from U.S. Treasury bonds or savings bonds","kind":"currency","help":"Not taxed by Illinois."},
+{"label":"Interest from US Treasury bonds or savings bonds","kind":"currency","help":"Not taxed by Illinois."},
 {"label":"Federally tax-exempt interest from bonds of other states","kind":"currency","help":"Added back by Illinois."},
 {"label":"Contributions to Bright Start / Bright Directions 529","kind":"currency","help":"Deduction up to {il_529_single} single / {il_529_joint} joint."}
 ]
@@ -69,7 +69,7 @@
 {
 "type":"fields",
 "rows":[
-{"label":"Online or out-of-state purchases with no Illinois sales tax (total price)","kind":"currency","help":"Illinois use tax."},
+{"label":"Purchases from out-of-state sellers with no Illinois sales tax (total price)","kind":"currency","help":"Illinois use tax."},
 {"label":"Does any child qualify for the federal EITC? (Illinois EITC and Child Tax Credit)","kind":"yesno","help":"Illinois EITC is {il_eitc_pct} of the federal credit; the Child Tax Credit for children under 12 is {il_ctc_pct} of the Illinois EITC."}
 ]
 }

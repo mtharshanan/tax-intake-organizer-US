@@ -71,7 +71,7 @@
 "type":"fields",
 "both":true,
 "rows":[
-{"label":"Interest from U.S. Treasury bonds or savings bonds","kind":"currency","help":"Not taxed by DC."},
+{"label":"Interest from US Treasury bonds or savings bonds","kind":"currency","help":"Not taxed by DC."},
 {"label":"Interest from other states' municipal bonds","kind":"currency","help":"Taxed by DC (added back); DC bonds are exempt."},
 {"label":"Pension, IRA or annuity income","kind":"currency","help":"Taxable in DC; DC has no general pension exclusion (verify)."},
 {"label":"Pass-through entity tax paid by a partnership or S corporation","kind":"currency","help":"DC adds back certain state pass-through entity taxes."}

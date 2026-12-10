@@ -27,11 +27,11 @@
 {"id":"nj_residency","q":"Were you a New Jersey resident for only part of {tax_year}, or did you earn New Jersey income while living in another state?","sheet":"nj"},
 {"id":"nj_other_state_tax","q":"Did you live in New Jersey and work in, or earn income from, New York or another state that taxed you?","sheet":"nj","help":"New Jersey gives a credit for tax paid to the other state."},
 {"id":"nj_property","q":"Did you own or rent your main home in New Jersey?","sheet":"nj","help":"Property tax deduction up to {nj_property_tax_max} ({nj_rent_pct} of rent counts for renters), or a {nj_property_tax_credit} credit."},
-{"id":"nj_income_adjust","q":"Did you have pension or IRA income (age 62+), U.S. Treasury interest, municipal bonds from other states, NJBEST 529 contributions, NJCLASS loan interest, or tuition at a New Jersey college?","sheet":"nj","help":"New Jersey adds or subtracts these."},
+{"id":"nj_income_adjust","q":"Did you have pension or IRA income (age 62+), US Treasury interest, municipal bonds from other states, NJBEST 529 contributions, NJCLASS loan interest, or tuition at a New Jersey college?","sheet":"nj","help":"New Jersey adds or subtracts these."},
 {"id":"nj_credits","q":"Do you have children under 6 or dependents in college, a modest earned income (NJ EITC), or is anyone a veteran, 65+, blind or disabled?","sheet":"nj"},
 {"id":"nj_medical","q":"Did you pay medical costs or health insurance premiums over 2% of your income?","sheet":"nj","help":"New Jersey's medical deduction starts much lower than federal."},
 {"id":"nj_coverage","q":"Did anyone in your household go without health coverage for a month or more?","sheet":"nj","help":"New Jersey requires coverage all year."},
-{"id":"nj_use_tax","q":"Did you buy items online or out of state without paying New Jersey sales tax?","sheet":"nj"}
+{"id":"nj_use_tax","q":"Did you buy items from out-of-state sellers without paying New Jersey sales tax?","sheet":"nj"}
 ],
 "sheets":[
 {
@@ -72,7 +72,7 @@
 "both":true,
 "rows":[
 {"label":"Pension, annuity and IRA withdrawals while age 62 or older","kind":"currency","help":"Excluded up to {nj_pension_excl_joint} joint / {nj_pension_excl_single} single if NJ income is under {nj_pension_income_limit}."},
-{"label":"Interest from U.S. Treasury bonds or savings bonds","kind":"currency","help":"Not taxed by New Jersey."},
+{"label":"Interest from US Treasury bonds or savings bonds","kind":"currency","help":"Not taxed by New Jersey."},
 {"label":"Federally tax-exempt interest from bonds of other states","kind":"currency","help":"Taxed by New Jersey."},
 {"label":"Contributions to NJBEST (New Jersey 529)","kind":"currency","help":"Deduction up to {nj_529_max} per taxpayer if income is {nj_college_income} or less."},
 {"label":"NJCLASS student loan interest paid","kind":"currency","help":"Deduction up to {nj_njclass_max}."},
@@ -109,7 +109,7 @@
 {"label":"Health insurance premiums paid with after-tax money (not through payroll)","kind":"currency","help":"New Jersey deducts medical costs over {nj_medical_floor} of income. Other medical costs go on Health & Medical."},
 {"label":"Months anyone in the household had no health coverage, and who"},
 {"label":"Did a partnership or S corporation you own elect the NJ pass-through business alternative income tax (BAIT)?","kind":"yesno"},
-{"label":"Online or out-of-state purchases with no New Jersey sales tax (total price)","kind":"currency","help":"New Jersey use tax."}
+{"label":"Purchases from out-of-state sellers with no New Jersey sales tax (total price)","kind":"currency","help":"New Jersey use tax."}
 ]
 }
 ]

@@ -17,13 +17,13 @@
 {"key":"mo_stl_rate","label":"St. Louis City earnings tax (residents on all earned income; nonresidents on work in the city)","value":0.01,"fmt":"percent","status":"verified","source":"City of St. Louis Collector of Revenue, Individual Earnings Tax Information"},
 {"key":"mo_due_date","label":"Missouri, Kansas City and St. Louis return due date","value":"April 15, 2027","status":"statutory","source":"RSMo 143.511; KC and St. Louis earnings tax returns are also due April 15"}
 ],
-"notes":["Missouri: graduated rates from 0% to {mo_top_rate}. The return (Form MO-1040 with Form MO-NRI for part-year residents and nonresidents) is due {mo_due_date}. From 2024, Social Security is not taxed by Missouri; from 2025, capital gains reported federally are subtracted (verify).","Earnings taxes: Kansas City ({mo_kc_rate}) and the City of St. Louis ({mo_stl_rate}) tax residents on all wages and self-employment income wherever earned, and nonresidents on work done in the city. If the employer withheld the full amount, no return is needed. Nonresidents can get a refund for whole days worked outside the city (KC Form RD-109NR, St. Louis Form E-1R, verified by the employer). Self-employed people file a profits return (KC RD-108, St. Louis E-1). Kansas City returns must be filed online; St. Louis returns are filed on paper.","Missouri has no reciprocity agreement with any state. Residents get a credit for income tax paid to another state on the same income (Form MO-CR); nonresidents use Form MO-NRI. Kansas residents who work in Kansas City still owe the KC earnings tax.","Property tax credit (MO-PTC): for renters and owners age 65+, 100% disabled, or surviving spouses 60+ getting survivor benefits, with income limits. Up to {mo_ptc_renter_max} for renters and {mo_ptc_owner_max} for owners. It can be filed alone or with the MO-1040.","Energy: Missouri has no state income tax credit for home solar in {tax_year} (verify). Utility rebates generally follow the federal treatment."],
+"notes":["Missouri: graduated rates from 0% to {mo_top_rate}. The return (Form MO-1040 with Form MO-NRI for part-year residents and nonresidents) is due {mo_due_date}. From 2024, Social Security is not taxed by Missouri; from 2025, capital gains reported federally are subtracted (verify).","Earnings taxes: Kansas City ({mo_kc_rate}) and the City of St. Louis ({mo_stl_rate}) tax residents on all wages and self-employment income wherever earned, and nonresidents on work done in the city. If the employer withheld the full amount, no return is needed. Nonresidents can get a refund for whole days worked outside the city (KC Form RD-109NR, St. Louis Form E-1R, verified by the employer). Self-employed people file a profits return (KC RD-108, St. Louis E-1). Kansas City returns must be filed electronically; St. Louis returns are filed on paper.","Missouri has no reciprocity agreement with any state. Residents get a credit for income tax paid to another state on the same income (Form MO-CR); nonresidents use Form MO-NRI. Kansas residents who work in Kansas City still owe the KC earnings tax.","Property tax credit (MO-PTC): for renters and owners age 65+, 100% disabled, or surviving spouses 60+ getting survivor benefits, with income limits. Up to {mo_ptc_renter_max} for renters and {mo_ptc_owner_max} for owners. It can be filed alone or with the MO-1040.","Energy: Missouri has no state income tax credit for home solar in {tax_year} (verify). Utility rebates generally follow the federal treatment."],
 "screening":[
 {"id":"mo_residency","q":"Were you a Missouri resident for only part of {tax_year}, or did you earn Missouri income while living in another state?","sheet":"mo","help":"Part-year residents and nonresidents file Form MO-NRI. Missouri has no reciprocity with any state."},
 {"id":"mo_local","q":"Did you live or work in Kansas City or the City of St. Louis in {tax_year}?","sheet":"mo","help":"Both cities have a {mo_kc_rate} earnings tax on residents (all earned income) and on nonresidents working in the city."},
 {"id":"mo_income_adjust","q":"Did you receive Social Security, a pension or IRA distribution, military retirement, capital gains, or contribute to a MOST 529 or ABLE account?","sheet":"mo","help":"Public pension subtraction up to {mo_public_pension_max}, private pension up to {mo_private_pension_max}, military retirement fully, capital gains, 529 deduction up to {mo_529_ded}."},
 {"id":"mo_credits","q":"Were you 65 or older or 100% disabled and renting or owning your home, or did you qualify for the federal earned income credit?","sheet":"mo","help":"Property tax credit (MO-PTC) up to {mo_ptc_owner_max}; Working Family Tax Credit."},
-{"id":"mo_use_tax","q":"Did you buy items online or out of state without paying Missouri sales tax?","sheet":"mo","help":"Missouri consumer use tax is filed separately when purchases are over $2,000 in a year."}
+{"id":"mo_use_tax","q":"Did you buy items from out-of-state sellers without paying Missouri sales tax?","sheet":"mo","help":"Missouri consumer use tax is filed separately when purchases are over $2,000 in a year."}
 ],
 "sheets":[
 {
@@ -86,7 +86,7 @@
 {"label":"Military retirement or Survivor Benefit Plan income","kind":"currency","help":"Fully subtracted in Missouri."},
 {"label":"Active-duty military pay","kind":"currency","help":"Missouri subtracts active-duty pay."},
 {"label":"Net capital gains for {tax_year}","kind":"currency","help":"Missouri subtracts capital gains reported federally from 2025 (verify)."},
-{"label":"Interest from U.S. Treasury bonds or savings bonds","kind":"currency","help":"Not taxed by Missouri."},
+{"label":"Interest from US Treasury bonds or savings bonds","kind":"currency","help":"Not taxed by Missouri."},
 {"label":"Interest from other states' municipal bonds","kind":"currency","help":"Taxed by Missouri (added back)."},
 {"label":"Health insurance premiums paid with after-tax money (not deducted federally)","kind":"currency","help":"Missouri has its own health insurance premium subtraction."}
 ]
@@ -122,7 +122,7 @@
 {
 "type":"fields",
 "rows":[
-{"label":"Online or out-of-state purchases with no Missouri sales tax (total price)","kind":"currency","help":"Consumer use tax is due when purchases are over $2,000 in a year."},
+{"label":"Purchases from out-of-state sellers with no Missouri sales tax (total price)","kind":"currency","help":"Consumer use tax is due when purchases are over $2,000 in a year."},
 {"label":"Did any partnership or S corporation you own pay Missouri SALT parity (pass-through entity) tax for you?","kind":"yesno","help":"Shown on the Missouri K-1 statement; you claim a credit for it."},
 {"label":"Did you receive a refund of an earlier year's Missouri tax?","kind":"yesno"}
 ]

@@ -22,7 +22,7 @@
 {"id":"wi_retirement","q":"Were you (or your spouse) 65 or older, or did you receive a pension, IRA distribution, military retirement or government pension?","sheet":"wi","help":"Subtraction up to {wi_ret67_sub} each at 67+, or {wi_ret65_sub} at 65+ with low income. Military and some pre-1964 government pensions are exempt."},
 {"id":"wi_housing","q":"Did you rent your home in Wisconsin or pay property tax on your Wisconsin home in {tax_year}?","sheet":"wi","help":"School property tax or rent credit on the return; homestead credit (household income under {wi_homestead_income}) on Schedule H."},
 {"id":"wi_credits","q":"Did you contribute to a 529 plan, pay college tuition or private school tuition, pay for childcare, or qualify for the federal earned income credit?","sheet":"wi","help":"Edvest subtraction up to {wi_edvest_sub} per beneficiary, tuition subtractions, childcare and earned income credits."},
-{"id":"wi_use_tax","q":"Did you buy items online or out of state without paying Wisconsin sales tax?","sheet":"wi","help":"Wisconsin use tax is reported on Form 1."}
+{"id":"wi_use_tax","q":"Did you buy items from out-of-state sellers without paying Wisconsin sales tax?","sheet":"wi","help":"Wisconsin use tax is reported on Form 1."}
 ],
 "sheets":[
 {
@@ -105,7 +105,7 @@
 {
 "type":"fields",
 "rows":[
-{"label":"Online or out-of-state purchases with no Wisconsin sales tax (total price)","kind":"currency","help":"Consumer use tax."},
+{"label":"Purchases from out-of-state sellers with no Wisconsin sales tax (total price)","kind":"currency","help":"Consumer use tax."},
 {"label":"Did any partnership or S corporation you own elect to pay Wisconsin entity-level tax?","kind":"yesno","help":"Shown on the Wisconsin Schedule 3K-1 or 5K-1; your share of income is then left off your return."},
 {"label":"Did you receive a refund of an earlier year's Wisconsin tax?","kind":"yesno"}
 ]

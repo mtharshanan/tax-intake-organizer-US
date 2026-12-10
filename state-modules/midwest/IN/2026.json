@@ -17,8 +17,8 @@
 "screening":[
 {"id":"in_residency","q":"Were you an Indiana resident for only part of {tax_year}, or did you earn Indiana income while living in another state?","sheet":"in","help":"Indiana has reciprocity with KY, MI, OH, PA and WI for wages only."},
 {"id":"in_county","q":"Did you live or work in Indiana on January 1, {tax_year}, or move to a different county during the year?","sheet":"in","help":"Your county income tax depends on where you lived (or worked) on January 1."},
-{"id":"in_income_adjust","q":"Did you rent your Indiana home, pay property tax on your Indiana home, have military pay or a military pension, U.S. government bond interest, or contribute to a CollegeChoice 529?","sheet":"in","help":"Indiana deductions and the 529 credit."},
-{"id":"in_use_tax","q":"Did you buy items online or out of state without paying Indiana sales tax?","sheet":"in","help":"Indiana use tax is reported on the IT-40."}
+{"id":"in_income_adjust","q":"Did you rent your Indiana home, pay property tax on your Indiana home, have military pay or a military pension, US government bond interest, or contribute to a CollegeChoice 529?","sheet":"in","help":"Indiana deductions and the 529 credit."},
+{"id":"in_use_tax","q":"Did you buy items from out-of-state sellers without paying Indiana sales tax?","sheet":"in","help":"Indiana use tax is reported on the IT-40."}
 ],
 "sheets":[
 {
@@ -72,7 +72,7 @@
 {"label":"Rent paid on your Indiana main home (landlord pays property tax)","kind":"currency","help":"Renter's deduction up to {in_renter_max}. Note the landlord's name and address."},
 {"label":"Property tax paid on your Indiana main home in {tax_year}","kind":"currency","help":"Homeowner's deduction up to {in_homeowner_max}. The bill is on Home & Vehicles."},
 {"label":"Military pay (active duty, Guard, reserves) and military retirement","kind":"currency","help":"Deductible in Indiana."},
-{"label":"Interest from U.S. Treasury bonds or savings bonds","kind":"currency","help":"Not taxed by Indiana."},
+{"label":"Interest from US Treasury bonds or savings bonds","kind":"currency","help":"Not taxed by Indiana."},
 {"label":"Federally tax-exempt interest from bonds of other states","kind":"currency","help":"Added back by Indiana for bonds bought after 2011."},
 {"label":"Contributions to an Indiana CollegeChoice 529 plan","kind":"currency","help":"Credit of {in_529_credit_pct} of contributions, up to {in_529_credit_max} per return."}
 ]
@@ -91,7 +91,7 @@
 {
 "type":"fields",
 "rows":[
-{"label":"Online or out-of-state purchases with no Indiana sales tax (total price)","kind":"currency","help":"Indiana use tax."},
+{"label":"Purchases from out-of-state sellers with no Indiana sales tax (total price)","kind":"currency","help":"Indiana use tax."},
 {"label":"Did any partnership or S corporation you own elect the Indiana pass-through entity tax?","kind":"yesno","help":"Your K-1 or a separate statement shows your credit."}
 ]
 }

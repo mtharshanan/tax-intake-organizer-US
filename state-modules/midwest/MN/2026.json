@@ -28,7 +28,7 @@
 {"id":"mn_renter","q":"Did you rent your home in Minnesota in {tax_year}, or own your Minnesota home on January 2 of the next year?","sheet":"mn","help":"Renters may get the renter's credit (up to {mn_renter_max}) on the return; homeowners may get a property tax refund (Form M1PR)."},
 {"id":"mn_income_adjust","q":"Did you receive Social Security, a government pension, or military retirement, or contribute to a 529 plan?","sheet":"mn","help":"Minnesota subtracts part or all of Social Security, some public pensions (up to {mn_pension_sub_single} single), military retirement, and 529 contributions."},
 {"id":"mn_credits","q":"Do you have children under 18, pay K-12 school expenses or childcare, or have a lower income?","sheet":"mn","help":"Minnesota Child Tax Credit ({mn_ctc_per_child} per child), Working Family Credit, K-12 education credit and subtraction, child and dependent care credit."},
-{"id":"mn_use_tax","q":"Did you buy items online or out of state without paying Minnesota sales tax?","sheet":"mn","help":"Minnesota use tax is reported on Form UT1 or with the M1."}
+{"id":"mn_use_tax","q":"Did you buy items from out-of-state sellers without paying Minnesota sales tax?","sheet":"mn","help":"Minnesota use tax is reported on Form UT1 or with the M1."}
 ],
 "sheets":[
 {
@@ -90,7 +90,7 @@
 {"label":"Government pension from a job not covered by Social Security (teacher, police, federal CSRS)","kind":"currency","help":"Public pension subtraction up to {mn_pension_sub_single} single or {mn_pension_sub_joint} married, phased out at higher incomes."},
 {"label":"Military retirement or Survivor Benefit Plan income","kind":"currency","help":"Fully subtracted in Minnesota."},
 {"label":"Active-duty or National Guard pay","kind":"currency","help":"Military pay is subtracted."},
-{"label":"Interest from U.S. Treasury bonds or savings bonds","kind":"currency","help":"Not taxed by Minnesota."},
+{"label":"Interest from US Treasury bonds or savings bonds","kind":"currency","help":"Not taxed by Minnesota."},
 {"label":"Interest from other states' municipal bonds","kind":"currency","help":"Taxed by Minnesota (added back)."},
 {"label":"Contributions to a 529 college savings plan (any state's plan)","kind":"currency","help":"Subtraction up to {mn_529_sub_joint} married (half for others), or a credit up to $500 at lower incomes. Minnesota adds back 529 money used for K-12 tuition."}
 ]
@@ -112,7 +112,7 @@
 {
 "type":"fields",
 "rows":[
-{"label":"Online or out-of-state purchases with no Minnesota sales tax (total price)","kind":"currency","help":"Consumer use tax."},
+{"label":"Purchases from out-of-state sellers with no Minnesota sales tax (total price)","kind":"currency","help":"Consumer use tax."},
 {"label":"Did any partnership or S corporation you own pay Minnesota pass-through entity tax for you?","kind":"yesno","help":"Shown on the Minnesota Schedule KPI or KS; you claim a credit for it."},
 {"label":"Did you receive a Minnesota tax rebate or a refund of an earlier year's Minnesota tax?","kind":"yesno"}
 ]

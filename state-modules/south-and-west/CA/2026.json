@@ -32,12 +32,12 @@
 "screening":[
 {"id":"ca_residency","q":"Were you a California resident for only part of {tax_year}, or did you earn California income while living in another state?","sheet":"ca","help":"Part-year residents and nonresidents file Form 540NR and report California-source income."},
 {"id":"ca_renter","q":"Did you rent your main home in California for at least half of {tax_year}?","sheet":"ca","help":"California renter's credit: {ca_renters_credit_single} single, {ca_renters_credit_joint} joint/HoH, if income is under the limit."},
-{"id":"ca_income_adjust","q":"Did you have an HSA, U.S. Treasury or savings bond interest, municipal bonds from other states, small business stock (QSBS) gains, or 529 withdrawals for K-12 tuition or student loans?","sheet":"ca","help":"California taxes these differently from federal."},
+{"id":"ca_income_adjust","q":"Did you have an HSA, US Treasury or savings bond interest, municipal bonds from other states, small business stock (QSBS) gains, or 529 withdrawals for K-12 tuition or student loans?","sheet":"ca","help":"California taxes these differently from federal."},
 {"id":"ca_credits","q":"Do you have a child under 6, a modest earned income (CalEITC), or might a special California credit apply (foster youth, senior head of household, dependent parent, joint custody)?","sheet":"ca"},
 {"id":"ca_withholding","q":"Did you sell California real estate, or have California tax withheld on a sale, partnership income, or other payments (Forms 593 / 592-B)?","sheet":"ca"},
 {"id":"ca_misc_ded","q":"Did you pay unreimbursed job expenses, tax preparation or investment advisory fees, or move for a new job?","sheet":"ca","help":"California still allows these deductions even though federal doesn't."},
 {"id":"ca_coverage","q":"Did anyone in your household go without health coverage for a month or more, or have coverage through Covered California?","sheet":"ca","help":"California requires health coverage all year; a gap can mean a penalty unless an exemption applies."},
-{"id":"ca_use_tax","q":"Did you buy items online or out of state without paying California sales tax?","sheet":"ca","help":"California use tax is reported on the income tax return."}
+{"id":"ca_use_tax","q":"Did you buy items from out-of-state sellers without paying California sales tax?","sheet":"ca","help":"California use tax is reported on the income tax return."}
 ],
 "sheets":[
 {
@@ -78,7 +78,7 @@
 "both":true,
 "rows":[
 {"label":"HSA earnings inside the account (interest, dividends, gains)","kind":"currency","help":"California doesn't recognize HSAs: contributions on the Retirement & HSA sheet (including employer and payroll ones) are added back, and earnings are taxed each year. Your HSA statement shows them."},
-{"label":"Interest from U.S. Treasury bills, notes, bonds or savings bonds","kind":"currency","help":"1099-INT Box 3. Not taxed by California."},
+{"label":"Interest from US Treasury bills, notes, bonds or savings bonds","kind":"currency","help":"1099-INT Box 3. Not taxed by California."},
 {"label":"Tax-exempt interest or fund dividends from other states' municipal bonds","kind":"currency","help":"Taxed by California. Your brokerage 1099 usually lists tax-exempt income by state (1099-INT Box 8, 1099-DIV Box 12)."},
 {"label":"529 withdrawals used for K-12 tuition, apprenticeships, or student loans","kind":"currency","help":"Tax-free federally but taxable in California, often with a 2.5% additional tax."},
 {"label":"Gain excluded federally as qualified small business stock (Section 1202)","kind":"currency","help":"California doesn't follow this exclusion."},
@@ -160,7 +160,7 @@
 {"label":"Did everyone in your household have health coverage all 12 months?","kind":"yesno","help":"California requires coverage. Bring Forms 1095-A, 1095-B or 1095-C, or FTB 3895 from Covered California."},
 {"label":"Months without coverage, and who","help":"A gap of less than 3 months in a row, or income below the filing threshold, may be exempt."},
 {"label":"Covered California coverage (Form FTB 3895)?","kind":"yesno"},
-{"label":"Online or out-of-state purchases with no California sales tax (total price)","kind":"currency","help":"California use tax. Leave blank to use the FTB estimate table for items under $1,000 each."}
+{"label":"Purchases from out-of-state sellers with no California sales tax (total price)","kind":"currency","help":"California use tax. Leave blank to use the FTB estimate table for items under $1,000 each."}
 ]
 }
 ]
@@ -205,7 +205,7 @@
 {"doc":"Receipts for job, tax prep, advisory or moving expenses","what":"Deductions California still allows","from":"You","needs":["ca_misc_ded"],"folder":"deductions","match":["tax prep fee","tax preparation fee","advisory fee","moving expense","job expense"]},
 {"doc":"Form FTB 3895","what":"Covered California coverage statement","from":"Covered California","needs":["ca_coverage"],"folder":"deductions","match":["3895","covered california"]},
 {"doc":"Forms 1095-B / 1095-C","what":"Proof of health coverage for California's coverage requirement","from":"Insurer / employer","needs":["ca_coverage"],"folder":"deductions","match":["1095-b","1095b","1095-c","1095c"]},
-{"doc":"Out-of-state purchase receipts","what":"Items bought online or out of state with no California sales tax (use tax)","from":"You","needs":["ca_use_tax"],"folder":"personal","match":["use tax","out of state purchase"]},
+{"doc":"Out-of-state purchase receipts","what":"Items bought from out-of-state sellers with no California sales tax (use tax)","from":"You","needs":["ca_use_tax"],"folder":"personal","match":["use tax","out of state purchase"]},
 {"doc":"California entity returns and K-1s","what":"Form 568 / 565 / 100S with the California K-1, FTB 3522 and 3536 payments, PTE payments (3893)","from":"Entity / its preparer","needs":["business_entity"],"folder":"business","match":["form 568","568 k-1","k-1 568","form 565","form 100s","3893","3804"]}
 ]
 }

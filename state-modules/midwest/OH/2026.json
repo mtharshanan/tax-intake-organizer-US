@@ -21,7 +21,7 @@
 {"id":"oh_local","q":"Did you live or work in an Ohio city or village in {tax_year} (municipal income tax), or live in a school district with an income tax?","sheet":"oh","help":"City tax is based on where you work and where you live; school district tax only on where you live."},
 {"id":"oh_income_adjust","q":"Did you have retirement income or a lump-sum distribution, military pay, Ohio 529 or STABLE contributions, or business income from a partnership, S corporation or your own business?","sheet":"oh","help":"Ohio has a retirement income credit, a 529 deduction up to {oh_529_ded} per beneficiary and a business income deduction."},
 {"id":"oh_credits","q":"Were you 65 or older, did you pay for childcare, or did you qualify for the federal earned income credit?","sheet":"oh","help":"Senior citizen, retirement income, childcare and earned income credits; the school district tax has its own {oh_sdit_senior_credit} senior credit."},
-{"id":"oh_use_tax","q":"Did you buy items online or out of state without paying Ohio sales tax?","sheet":"oh","help":"Ohio use tax is reported on the IT 1040."}
+{"id":"oh_use_tax","q":"Did you buy items from out-of-state sellers without paying Ohio sales tax?","sheet":"oh","help":"Ohio use tax is reported on the IT 1040."}
 ],
 "sheets":[
 {
@@ -100,7 +100,7 @@
 {"label":"Pension, IRA or annuity income (retirement income credit)","kind":"currency","help":"Already on Retirement Income. Ohio gives a small credit for retirement income if your income is under $100,000."},
 {"label":"Lump-sum distribution from a retirement plan","kind":"currency","help":"Ohio has a lump-sum retirement credit for age 65 and older."},
 {"label":"Military pay or military retirement","kind":"currency","help":"Military retirement and active-duty pay while stationed outside Ohio can be deducted."},
-{"label":"Interest from U.S. Treasury bonds or savings bonds","kind":"currency","help":"Not taxed by Ohio."},
+{"label":"Interest from US Treasury bonds or savings bonds","kind":"currency","help":"Not taxed by Ohio."},
 {"label":"Interest from other states' municipal bonds","kind":"currency","help":"Taxed by Ohio (added back)."},
 {"label":"Unreimbursed medical and health insurance premiums (not paid pre-tax)","kind":"currency","help":"Ohio allows a deduction for some premiums and care expenses above a share of income."}
 ]
@@ -128,7 +128,7 @@
 {"label":"Childcare costs claimed federally","kind":"yesno","help":"Ohio's childcare credit applies at lower incomes."},
 {"label":"Did you adopt a child in {tax_year}?","kind":"yesno","help":"Ohio has an adoption credit."},
 {"label":"Did any partnership or S corporation you own pay Ohio tax for you (IT 4708 or IT 1140)?","kind":"yesno","help":"Shown on the entity's Ohio K-1 or statement; you claim a credit for it."},
-{"label":"Online or out-of-state purchases with no Ohio sales tax (total price)","kind":"currency","help":"Ohio use tax."}
+{"label":"Purchases from out-of-state sellers with no Ohio sales tax (total price)","kind":"currency","help":"Ohio use tax."}
 ]
 }
 ]

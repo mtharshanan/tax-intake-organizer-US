@@ -34,11 +34,11 @@
 {"id":"ny_residency","q":"Were you a New York resident for only part of {tax_year}, did you earn New York income while living in another state, or keep a home in New York while living elsewhere?","sheet":"ny","help":"Nonresidents and part-year residents file IT-203. A New York home plus more than {ny_statutory_days} days there can make you a full resident."},
 {"id":"ny_remote","q":"Did you work for a New York employer while living outside New York, including any days worked from home?","sheet":"ny_workdays","help":"New York counts work-from-home days as New York days unless your employer required it (convenience of the employer rule)."},
 {"id":"ny_local","q":"Did you live in New York City or Yonkers, or work in Yonkers, at any time in {tax_year}?","sheet":"ny","help":"NYC and Yonkers have their own income taxes, figured on the state return."},
-{"id":"ny_income_adjust","q":"Did you have pension or IRA income (age 59½+), a government pension, U.S. Treasury interest, municipal bonds from other states, 414(h) or NYC flexible benefit payroll deductions, or 529 contributions or withdrawals?","sheet":"ny","help":"New York adds or subtracts these."},
+{"id":"ny_income_adjust","q":"Did you have pension or IRA income (age 59½+), a government pension, US Treasury interest, municipal bonds from other states, 414(h) or NYC flexible benefit payroll deductions, or 529 contributions or withdrawals?","sheet":"ny","help":"New York adds or subtracts these."},
 {"id":"ny_credits","q":"Did you pay college tuition, have children under 17, pay long-term care insurance, or have a low household income (New York EITC, real property tax credit)?","sheet":"ny"},
 {"id":"ny_star","q":"Do you own a home in New York and get a STAR credit check or STAR exemption?","sheet":"ny","help":"The STAR credit check lowers the property tax you can deduct federally."},
 {"id":"ny_mctmt","q":"Did you have self-employment or partnership income from business in New York City or in Nassau, Suffolk, Westchester, Rockland, Orange, Putnam or Dutchess counties?","sheet":"ny","help":"Metropolitan commuter transportation mobility tax (MCTMT) over {ny_mctmt_threshold}, and the NYC unincorporated business tax."},
-{"id":"ny_use_tax","q":"Did you buy items online or out of state without paying New York sales tax?","sheet":"ny","help":"New York use tax is reported on the income tax return."}
+{"id":"ny_use_tax","q":"Did you buy items from out-of-state sellers without paying New York sales tax?","sheet":"ny","help":"New York use tax is reported on the income tax return."}
 ],
 "sheets":[
 {
@@ -80,7 +80,7 @@
 "rows":[
 {"label":"Pension, annuity and IRA withdrawals while age 59½ or older","kind":"currency","help":"Up to {ny_pension_exclusion} per person is excluded (already on Retirement Income)."},
 {"label":"Pension from New York State, a NY local government or the federal government","kind":"currency","help":"Fully exempt in New York."},
-{"label":"Interest from U.S. Treasury bonds or savings bonds","kind":"currency","help":"Not taxed by New York."},
+{"label":"Interest from US Treasury bonds or savings bonds","kind":"currency","help":"Not taxed by New York."},
 {"label":"Federally tax-exempt interest from bonds of other states","kind":"currency","help":"Added back by New York. Your brokerage's 'by state' supplement shows it."},
 {"label":"414(h) retirement contributions (W-2 Box 14, public employees)","kind":"currency","help":"Added back by New York."},
 {"label":"NYC flexible benefits (IRC 125) deducted from pay (NYC employees, W-2 Box 14)","kind":"currency"},
@@ -143,7 +143,7 @@
 {
 "type":"fields",
 "rows":[
-{"label":"Online or out-of-state purchases with no New York sales tax (total price)","kind":"currency","help":"New York use tax."}
+{"label":"Purchases from out-of-state sellers with no New York sales tax (total price)","kind":"currency","help":"New York use tax."}
 ]
 }
 ]

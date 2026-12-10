@@ -26,7 +26,7 @@
 {"id":"sc_residency","q":"Were you a South Carolina resident for only part of {tax_year}, or did you earn South Carolina income while living in another state?","sheet":"sc","help":"Part-year residents and nonresidents file Schedule NR with the SC1040."},
 {"id":"sc_retirement","q":"Were you (or your spouse) 65 or older, or did you receive a pension, IRA, 401(k) or military retirement?","sheet":"sc","help":"Retirement deduction {sc_retire_under65} under 65 / {sc_retire_65} at 65+, age 65 deduction {sc_age65}, military retirement fully deductible."},
 {"id":"sc_deductions","q":"Did you contribute to a Future Scholar 529 plan, pay college tuition, install solar, or serve in the military, National Guard or reserves?","sheet":"sc","help":"Unlimited 529 deduction, tuition credit up to {sc_tuition_max}, solar credit, military and Guard pay deductions."},
-{"id":"sc_use_tax","q":"Did you buy items online or out of state without paying South Carolina sales tax?","sheet":"sc","help":"South Carolina use tax is reported on the SC1040."}
+{"id":"sc_use_tax","q":"Did you buy items from out-of-state sellers without paying South Carolina sales tax?","sheet":"sc","help":"South Carolina use tax is reported on the SC1040."}
 ],
 "sheets":[
 {
@@ -64,7 +64,7 @@
 "both":true,
 "rows":[
 {"label":"National Guard or reserve drill pay, or active-duty military pay","kind":"currency","help":"Deductible in South Carolina within limits."},
-{"label":"Interest from U.S. Treasury bonds or savings bonds","kind":"currency","help":"Not taxed by South Carolina."},
+{"label":"Interest from US Treasury bonds or savings bonds","kind":"currency","help":"Not taxed by South Carolina."},
 {"label":"Interest from other states' municipal bonds","kind":"currency","help":"Taxed by South Carolina (added back)."},
 {"label":"Net long-term capital gains held more than one year","kind":"currency","help":"{sc_cg_pct} is deducted. Your federal 1099-B already shows the gains; just confirm."},
 {"label":"Did you claim the federal deductions for tips, overtime or the senior deduction?","kind":"yesno","help":"South Carolina doesn't allow them (verify); the return now starts from federal AGI."}
@@ -100,7 +100,7 @@
 {
 "type":"fields",
 "rows":[
-{"label":"Online or out-of-state purchases with no South Carolina sales tax (total price)","kind":"currency","help":"Use tax is reported on the SC1040."},
+{"label":"Purchases from out-of-state sellers with no South Carolina sales tax (total price)","kind":"currency","help":"Use tax is reported on the SC1040."},
 {"label":"Did you receive a refund of an earlier year's South Carolina tax?","kind":"yesno"}
 ]
 }

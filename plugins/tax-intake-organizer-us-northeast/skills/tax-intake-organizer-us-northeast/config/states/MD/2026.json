@@ -25,7 +25,7 @@
 {"id":"md_residency","q":"Were you a Maryland resident for only part of {tax_year}, did you move between Maryland counties, or did you earn Maryland income while living in another state?","sheet":"md","help":"County tax follows the county you lived in on December 31. Nonresidents pay the {md_nonres_rate} special nonresident tax instead."},
 {"id":"md_income_adjust","q":"Were you (or your spouse) 65 or older or disabled, or did you have a pension, military retirement, large capital gains, or Maryland 529 or ABLE contributions?","sheet":"md","help":"Pension exclusion up to {md_pension_max}, military retirement subtraction, capital gains surtax above {md_cg_agi} of federal AGI, 529 subtraction up to {md_529_sub} per beneficiary."},
 {"id":"md_credits","q":"Did you qualify for the federal earned income credit, have young children, pay childcare or student loans, or were you 65 or older?","sheet":"md","help":"Maryland earned income credit, child tax credit, senior tax credit, Student Loan Debt Relief Tax Credit (apply to MHEC by September 15)."},
-{"id":"md_use_tax","q":"Did you buy items online or out of state without paying Maryland sales tax?","sheet":"md","help":"Maryland use tax is paid separately (Form 548P or online)."}
+{"id":"md_use_tax","q":"Did you buy items from out-of-state sellers without paying Maryland sales tax?","sheet":"md","help":"Maryland use tax is paid separately (Form 548P or online)."}
 ],
 "sheets":[
 {
@@ -69,7 +69,7 @@
 {"label":"Pension and 401(k), 403(b) or 457(b) distributions (not IRAs)","kind":"currency","help":"Pension exclusion up to {md_pension_max}, reduced by Social Security received."},
 {"label":"Military retirement income","kind":"currency","help":"Subtraction up to {md_military_sub} ($20,000 at 55+)."},
 {"label":"Retirement from police, fire, rescue or correctional service","kind":"currency","help":"A separate subtraction may apply."},
-{"label":"Interest from U.S. Treasury bonds or savings bonds","kind":"currency","help":"Not taxed by Maryland."},
+{"label":"Interest from US Treasury bonds or savings bonds","kind":"currency","help":"Not taxed by Maryland."},
 {"label":"Interest from other states' municipal bonds","kind":"currency","help":"Taxed by Maryland (added back)."},
 {"label":"Childcare costs paid so you could work","kind":"currency","help":"Subtraction up to {md_childcare_sub} ($6,000 for two or more dependents)."}
 ]
@@ -114,7 +114,7 @@
 {
 "type":"fields",
 "rows":[
-{"label":"Online or out-of-state purchases with no Maryland sales tax (total price)","kind":"currency","help":"Consumer use tax, filed separately."},
+{"label":"Purchases from out-of-state sellers with no Maryland sales tax (total price)","kind":"currency","help":"Consumer use tax, filed separately."},
 {"label":"Did any partnership or S corporation you own pay Maryland pass-through entity tax for you?","kind":"yesno","help":"Shown on the Maryland Schedule K-1 (510/511); you claim a credit for it."},
 {"label":"Did you apply for the Homeowners' or Renters' Property Tax Credit (SDAT)?","kind":"yesno","help":"Separate from the income tax return; renters apply by October 1."},
 {"label":"Did you receive a refund of an earlier year's Maryland tax?","kind":"yesno"}

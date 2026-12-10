@@ -11,7 +11,7 @@
 "notes":["Colorado: flat {co_rate} rate starting from federal taxable income, so most federal deductions carry over. Your preparer handles any required add-backs.","Denver and Aurora charge an occupational privilege tax on wages earned there; it shows on your pay stub or W-2.","Energy: Colorado credits for heat pumps, e-bikes and electric vehicles are still available for {tax_year} (verify amounts on the Colorado credits list). Utility rebates (for example from Xcel) generally follow the federal treatment and reduce the cost you count for the state credit."],
 "screening":[
 {"id":"co_residency","q":"Were you a Colorado resident for only part of {tax_year}, or did you earn Colorado income while living in another state?","sheet":"co"},
-{"id":"co_income_adjust","q":"Did you have U.S. government bond interest, pension or Social Security income (age 55+), military retirement, or contribute to a CollegeInvest 529 plan?","sheet":"co","help":"Colorado subtracts these from income."},
+{"id":"co_income_adjust","q":"Did you have US government bond interest, pension or Social Security income (age 55+), military retirement, or contribute to a CollegeInvest 529 plan?","sheet":"co","help":"Colorado subtracts these from income."},
 {"id":"co_credits","q":"Do you have children under 17 with a modest household income, pay for childcare, or buy an electric vehicle or heat pump?","sheet":"co","help":"Colorado Child Tax Credit, Family Affordability Tax Credit, Colorado EITC, child care credits, and energy credits."}
 ],
 "sheets":[
@@ -38,7 +38,7 @@
 "type":"fields",
 "both":true,
 "rows":[
-{"label":"Interest from U.S. Treasury bonds or savings bonds","kind":"currency","help":"Not taxed by Colorado."},
+{"label":"Interest from US Treasury bonds or savings bonds","kind":"currency","help":"Not taxed by Colorado."},
 {"label":"Pension, annuity, IRA distributions and Social Security (if 55 or older)","kind":"currency","help":"Subtraction up to {co_pension_55} (55-64) or {co_pension_65} (65+); Social Security is fully subtracted at 65+."},
 {"label":"Military retirement pay","kind":"currency"},
 {"label":"Contributions to a CollegeInvest (Colorado) 529 plan","kind":"currency","help":"Deductible in Colorado up to a yearly cap per beneficiary."},

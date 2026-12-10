@@ -18,7 +18,7 @@
 "notes":["Arizona: flat {az_rate} rate starting from federal adjusted gross income. Social Security isn't taxed by Arizona.","Arizona's charitable tax credits (QCO, foster care, public school, private school tuition organizations) are dollar-for-dollar; amounts are indexed each year, so check the ADOR credit page.","Energy: Arizona's Residential Solar Energy Devices credit (Form 310) is 25% of the cost of a solar or wind system on your Arizona home, up to $1,000 total per residence, and unused credit carries forward up to 5 years (verify). Utility rebates generally follow the federal treatment."],
 "screening":[
 {"id":"az_residency","q":"Were you a Arizona resident for only part of {tax_year}, or did you earn Arizona income while living in another state?","sheet":"az"},
-{"id":"az_income_adjust","q":"Did you have U.S. government bond interest, a military or government pension, or contribute to any 529 plan?","sheet":"az","help":"Arizona subtracts these from income."},
+{"id":"az_income_adjust","q":"Did you have US government bond interest, a military or government pension, or contribute to any 529 plan?","sheet":"az","help":"Arizona subtracts these from income."},
 {"id":"az_charity_credits","q":"Did you give to an Arizona Qualifying Charitable Organization, foster care organization, public school, or private school tuition organization?","sheet":"az","help":"These are Arizona tax credits, not just deductions. Gifts made by the filing deadline can count for {tax_year}."}
 ],
 "sheets":[
@@ -45,7 +45,7 @@
 "type":"fields",
 "both":true,
 "rows":[
-{"label":"Interest from U.S. Treasury bonds or savings bonds","kind":"currency","help":"Not taxed by Arizona."},
+{"label":"Interest from US Treasury bonds or savings bonds","kind":"currency","help":"Not taxed by Arizona."},
 {"label":"Military retirement pay","kind":"currency","help":"Fully exempt in Arizona."},
 {"label":"Federal, Arizona state or local government pension","kind":"currency","help":"Up to {az_gov_pension_excl} per person is excluded."},
 {"label":"Contributions to any state's 529 plan","kind":"currency","help":"Subtraction up to {az_529_single} single / {az_529_joint} joint."},

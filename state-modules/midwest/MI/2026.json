@@ -26,9 +26,9 @@
 "screening":[
 {"id":"mi_residency","q":"Were you a Michigan resident for only part of {tax_year}, or did you earn Michigan income while living in another state?","sheet":"mi","help":"Michigan has reciprocity with IL, IN, KY, MN, OH and WI for wages only."},
 {"id":"mi_city","q":"Did you live in or work in a Michigan city with an income tax (such as Detroit, Grand Rapids, Lansing, Flint or Saginaw)?","sheet":"mi","help":"City income tax is separate from the state return (Detroit's is filed with the state)."},
-{"id":"mi_income_adjust","q":"Did you have pension, IRA or retirement income, U.S. government bond interest, military pay, municipal bonds from other states, or Michigan 529 (MESP) contributions?","sheet":"mi","help":"Michigan subtracts or adds these."},
+{"id":"mi_income_adjust","q":"Did you have pension, IRA or retirement income, US government bond interest, military pay, municipal bonds from other states, or Michigan 529 (MESP) contributions?","sheet":"mi","help":"Michigan subtracts or adds these."},
 {"id":"mi_credits","q":"Did you own or rent your Michigan home with household income under about {mi_homestead_income}, or pay home heating bills on a low income?","sheet":"mi","help":"Homestead property tax credit (MI-1040CR) and home heating credit (MI-1040CR-7)."},
-{"id":"mi_use_tax","q":"Did you buy items online or out of state without paying Michigan sales tax?","sheet":"mi","help":"Michigan use tax is reported on the MI-1040."}
+{"id":"mi_use_tax","q":"Did you buy items from out-of-state sellers without paying Michigan sales tax?","sheet":"mi","help":"Michigan use tax is reported on the MI-1040."}
 ],
 "sheets":[
 {
@@ -83,7 +83,7 @@
 "rows":[
 {"label":"Pension, annuity and IRA withdrawals","kind":"currency","help":"Subtracted up to {mi_retirement_single} single / {mi_retirement_joint} joint for {tax_year} (already on Retirement Income)."},
 {"label":"Government pension (federal, Michigan public, military)","kind":"currency","help":"Military and many public pensions are fully exempt."},
-{"label":"Interest from U.S. Treasury bonds or savings bonds","kind":"currency","help":"Not taxed by Michigan."},
+{"label":"Interest from US Treasury bonds or savings bonds","kind":"currency","help":"Not taxed by Michigan."},
 {"label":"Federally tax-exempt interest from bonds of other states","kind":"currency","help":"Added back by Michigan."},
 {"label":"Contributions to the Michigan Education Savings Program (529) or MI ABLE","kind":"currency","help":"Deduction up to {mi_529_single} single / {mi_529_joint} joint, after subtracting withdrawals."},
 {"label":"Qualified tips and overtime pay (if deducted federally)","kind":"currency","help":"Michigan added a matching deduction starting with 2025 (verify)."}
@@ -105,7 +105,7 @@
 {
 "type":"fields",
 "rows":[
-{"label":"Online or out-of-state purchases with no Michigan sales tax (total price)","kind":"currency","help":"Michigan use tax."},
+{"label":"Purchases from out-of-state sellers with no Michigan sales tax (total price)","kind":"currency","help":"Michigan use tax."},
 {"label":"Did any partnership or S corporation you own elect the Michigan flow-through entity tax?","kind":"yesno","help":"Your K-1 or a separate statement shows your credit."}
 ]
 }

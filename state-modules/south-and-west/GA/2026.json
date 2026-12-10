@@ -17,7 +17,7 @@
 "notes":["Georgia: flat {ga_rate} rate for {tax_year} (HB 463), falling each year toward 3.99%. Social Security isn't taxed by Georgia.","Georgia's retirement income exclusion rises to $70,000 starting 2027.","Energy: Georgia has no state income tax credit for home solar or energy upgrades in {tax_year} (verify). Utility rebates (for example from Georgia Power) generally follow the federal treatment."],
 "screening":[
 {"id":"ga_residency","q":"Were you a Georgia resident for only part of {tax_year}, or did you earn Georgia income while living in another state?","sheet":"ga"},
-{"id":"ga_income_adjust","q":"Did you have retirement income (age 62+ or disabled), military retirement, U.S. government bond interest, overtime or tips, or contribute to Path2College 529?","sheet":"ga","help":"Georgia excludes or subtracts these."},
+{"id":"ga_income_adjust","q":"Did you have retirement income (age 62+ or disabled), military retirement, US government bond interest, overtime or tips, or contribute to Path2College 529?","sheet":"ga","help":"Georgia excludes or subtracts these."},
 {"id":"ga_credits","q":"Do you have a child under 6, pay for childcare, or donate to a Georgia rural hospital, student scholarship organization, or similar tax-credit program?","sheet":"ga"}
 ],
 "sheets":[
@@ -46,7 +46,7 @@
 "rows":[
 {"label":"Retirement income if 62+ or disabled (pensions, IRA, interest, dividends, rents)","kind":"currency","help":"Excluded up to {ga_ret_62} (62-64) or {ga_ret_65} (65+) per person."},
 {"label":"Military retirement pay","kind":"currency","help":"Partly or fully excluded."},
-{"label":"Interest from U.S. Treasury bonds or savings bonds","kind":"currency","help":"Not taxed by Georgia."},
+{"label":"Interest from US Treasury bonds or savings bonds","kind":"currency","help":"Not taxed by Georgia."},
 {"label":"Qualified overtime pay (full-time hourly) and cash tips","kind":"currency","help":"Georgia excludes up to {ga_ot_tips} of each for 2026-2028."},
 {"label":"Contributions to Path2College 529","kind":"currency","help":"Up to {ga_529} per beneficiary on a joint return, {ga_529_single} on a single return."},
 {"label":"Municipal bond interest from states other than Georgia","kind":"currency","help":"Taxed by Georgia."}

@@ -95,7 +95,7 @@
 "rows":[
 {"label":"Federal pension (civil service or military): service before October 1, 1991","help":"Part of a federal pension for service before October 1991 can be subtracted. Ask the plan for a service history if you don't have it."},
 {"label":"Military pay earned outside Oregon, or active-duty pay","kind":"currency","help":"Partly or fully subtracted in Oregon."},
-{"label":"Interest from U.S. Treasury bonds or savings bonds","kind":"currency","help":"Not taxed by Oregon."},
+{"label":"Interest from US Treasury bonds or savings bonds","kind":"currency","help":"Not taxed by Oregon."},
 {"label":"Interest from other states' municipal bonds","kind":"currency","help":"Taxed by Oregon (added back)."},
 {"label":"Oregon 529 or ABLE withdrawals not used for school or disability costs","kind":"currency","help":"Earlier credits may have to be added back."},
 {"label":"Kicker credit or Oregon refund received in {tax_year} (1099-G)","kind":"currency","help":"Taxable federally only if you itemized in the year it relates to; Oregon subtracts it."},

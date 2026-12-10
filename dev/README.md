@@ -18,7 +18,7 @@ python3 dev/run_tests.py --states VA,OH     # only these states
 python3 dev/run_tests.py --keep out/        # keep the built workbooks to open them
 python3 dev/run_tests.py --no-recalc        # skip LibreOffice
 python3 dev/build_test_workbook.py --states PA,MI --out "Test PA MI.xlsx"
-python3 dev/build_regions.py               # regenerate the regional Claude plugins from the core + state-modules/
+python3 dev/build_regions.py               # regenerate the state-pack plugins from state-modules/
 python3 dev/build_editions.py              # package the Gemini, Copilot and Agensi editions (see each folder's README.md)
 ```
 

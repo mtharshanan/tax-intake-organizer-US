@@ -20,18 +20,17 @@ Claude builds the workbook itself with the built-in `xlsx` skill, following
 - **State sections** are one file per state per year, `config/states/<ST>/<year>.json`.
   This plugin holds WA (capital gains tax only) and
   `config/states/no_income_tax/<year>.json` (no state sheet, only a note). The other
-  2026 modules are in the regional editions of this organizer, each a separate plugin
-  that includes everything here plus its states:
+  2026 modules come in three state packs, each a separate plugin with its own skill;
+  read the state's file from that skill's folder:
   - **tax-intake-organizer-us-northeast**: NY, NJ, CT, PA, MA, MD, VA, DC
   - **tax-intake-organizer-us-midwest**: MI, IN, OH, IL, WI, MN, MO, IA, KY
   - **tax-intake-organizer-us-south-and-west**: CA, OR, AZ, CO, UT, ID, GA, NC, SC, AL,
     MS, LA
 
-  For a state with no file here, use the regional edition that has it if it's
-  available; otherwise tell the person which one to add from Claude's plugin directory.
-  If they'd rather go on now, build with a placeholder state sheet and offer a rebuild
-  later. A state in no edition also gets a placeholder sheet; say so. PA, MI, IN, OH,
-  MD, MO, KY, OR and AL sheets also collect local tax.
+  If a state's pack isn't available, tell the person which pack to add from Claude's
+  plugin directory. If they'd rather go on now, build with a placeholder state sheet and
+  offer a rebuild once the pack is added. A state in no pack also gets a placeholder
+  sheet; say so. PA, MI, IN, OH, MD, MO, KY, OR and AL sheets also collect local tax.
 
 ## Step 1 — Interview in short rounds
 

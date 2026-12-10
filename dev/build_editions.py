@@ -37,7 +37,7 @@ SHARED_DIRS = ["structure", "config", "examples", "references"]
 # no such limit, so they get every state in one skill, in config/states/.
 STATE_DIRS = sorted(glob.glob(os.path.join(ROOT, "state-modules", "*")))
 # Text in the shared references about states the edition doesn't hold.
-PACK_TEXT = [(" exists in this skill's folder: use it (for a state\n     this edition doesn't hold, see the SKILL file, \"State sections\").",
+PACK_TEXT = [(" exists in this skill's folder, or in the state\n     pack's skill folder for that state (SKILL file, \"State sections\"): use it.",
               " exists: use it.")]
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 MB = 1024 * 1024

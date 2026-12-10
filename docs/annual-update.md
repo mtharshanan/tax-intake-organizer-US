@@ -23,7 +23,7 @@ Each tax year is one JSON file. A routine update needs no code changes.
 5. If a law adds a new situation (a new credit, a new form), add a screening question,
    fields, and a checklist row in `structure/` (`screening.json`, `sheets.json`,
    `documents.json` with its `folder` and `match` keywords).
-6. Repeat for each state module (`config/states/<ST>/<new year>.json`). For California,
+6. Repeat for each state module (`config/states/<ST>/<new year>.json`, in the core plugin for WA and no-income-tax states, otherwise in `state-modules/<region>/`; then run `dev/build_regions.py`; see `docs/state-modules.md`). For California,
    FTB's October Tax News has the indexed amounts (standard deduction, exemption credits,
    renter's credit AGI limits); EDD announces the SDI rate in the fall; LLC fee tiers and
    the $800 annual tax are statutory. For New York, check the

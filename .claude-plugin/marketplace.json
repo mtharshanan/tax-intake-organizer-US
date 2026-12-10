@@ -2,14 +2,53 @@
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "tax-intake-organizer-us",
   "description": "Marketplace for the Tax Intake Organizer plugin: builds a personalized tax organizer workbook for your tax preparer.",
-  "owner": {"name": "mtharshanan", "url": "https://github.com/mtharshanan"},
+  "owner": {
+    "name": "mtharshanan",
+    "url": "https://github.com/mtharshanan"
+  },
   "plugins": [
     {
       "name": "tax-intake-organizer-us",
       "source": "./plugins/tax-intake-organizer-us",
-      "description": "Build a personalized Excel tax organizer with a document checklist, for federal and state returns.",
+      "description": "Build a personalized Excel tax organizer with a document checklist, for federal returns, Washington and states with no income tax. Regional editions add the other states.",
       "category": "productivity",
-      "author": {"name": "mtharshanan", "url": "https://github.com/mtharshanan"},
+      "author": {
+        "name": "mtharshanan",
+        "url": "https://github.com/mtharshanan"
+      },
+      "homepage": "https://github.com/mtharshanan/tax-intake-organizer-US"
+    },
+    {
+      "name": "tax-intake-organizer-us-northeast",
+      "source": "./plugins/tax-intake-organizer-us-northeast",
+      "description": "Northeast and Mid-Atlantic edition: the full organizer with NY, NJ, CT, PA, MA, MD, VA and DC state sections.",
+      "category": "productivity",
+      "author": {
+        "name": "mtharshanan",
+        "url": "https://github.com/mtharshanan"
+      },
+      "homepage": "https://github.com/mtharshanan/tax-intake-organizer-US"
+    },
+    {
+      "name": "tax-intake-organizer-us-midwest",
+      "source": "./plugins/tax-intake-organizer-us-midwest",
+      "description": "Midwest and Kentucky edition: the full organizer with MI, IN, OH, IL, WI, MN, MO, IA and KY state sections.",
+      "category": "productivity",
+      "author": {
+        "name": "mtharshanan",
+        "url": "https://github.com/mtharshanan"
+      },
+      "homepage": "https://github.com/mtharshanan/tax-intake-organizer-US"
+    },
+    {
+      "name": "tax-intake-organizer-us-south-and-west",
+      "source": "./plugins/tax-intake-organizer-us-south-and-west",
+      "description": "South and West edition: the full organizer with CA, OR, AZ, CO, UT, ID, GA, NC, SC, AL, MS and LA state sections.",
+      "category": "productivity",
+      "author": {
+        "name": "mtharshanan",
+        "url": "https://github.com/mtharshanan"
+      },
       "homepage": "https://github.com/mtharshanan/tax-intake-organizer-US"
     }
   ]

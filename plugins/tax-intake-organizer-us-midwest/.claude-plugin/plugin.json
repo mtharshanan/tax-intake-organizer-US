@@ -1,0 +1,34 @@
+{
+  "name": "tax-intake-organizer-us-midwest",
+  "displayName": "Tax Intake Organizer (US): Midwest States and Kentucky",
+  "description": "Midwest and Kentucky edition: the full Tax Intake Organizer (US) with the state sections for Michigan, Indiana, Ohio, Illinois, Wisconsin, Minnesota, Missouri, Iowa and Kentucky. Build a personalized tax organizer: an Excel intake workbook that collects everything a tax preparer needs (W-2s, 1099s, dependents, mortgage, charity, investments, retirement, HSA, education, childcare, estimated payments) with a document checklist, for federal and state returns. Optionally sets up a Tax-<year> folder in Google Drive, OneDrive, Dropbox, Box, iCloud Drive or a local folder and crosschecks uploaded documents against the checklist. Say \"add a helper\" to share the folder with a spouse or family member who helps gather documents, and \"share with my preparer\" to send your preparer a one-page summary and the folder, or an upload list for their client portal.",
+  "version": "0.20.0",
+  "author": {
+    "name": "mtharshanan"
+  },
+  "license": "MIT",
+  "keywords": [
+    "tax",
+    "tax-organizer",
+    "tax-preparation",
+    "excel",
+    "checklist",
+    "1099",
+    "w-2",
+    "google-drive",
+    "onedrive",
+    "dropbox",
+    "box",
+    "icloud",
+    "document-checklist",
+    "michigan",
+    "indiana",
+    "ohio",
+    "illinois",
+    "wisconsin",
+    "minnesota",
+    "missouri",
+    "iowa",
+    "kentucky"
+  ]
+}

@@ -1,0 +1,49 @@
+# Workbook Layout
+
+| Sheet | Always? | Collects |
+|---|---|---|
+| Start Here | yes | Steps, privacy note, Helpers list (who else can edit the Tax folder), color key, progress counters, key dates, sheet links |
+| Screening | yes | Yes / No / Not sure questions. Each answer cell is named `Q_<id>` |
+| Document Checklist | yes | Documents with a Needed? formula driven by `Q_` names, a Have it? column, the Tax-<year> subfolder to save each one in, and a Files count from Files Received |
+| Files Received | yes | One row per file found in the Tax folder: checklist document, a link to the file, its folder, created date, the person's notes, and who added it. Filled by the folder check |
+| Taxpayer Info | yes | Names, DOB, last-4 SSN, filing status, address, state of residence, refund preference |
+| Dependents | if `dependents` / `college_student` | Dependents table, plus college students and adult children (school, enrollment, own income) |
+| W-2 Wages | if `w2` / `tips_overtime` | One row per W-2 (boxes 1-5, 12, 14-17), tips and overtime premium |
+| Interest & Dividends | if `interest_div` | 1099-INT and 1099-DIV tables |
+| Investments | if `sold_investments` / `crypto` / `stock_comp` | 1099-B / 1099-DA summary, crypto, RSU/ESPP/ISO, loss carryover |
+| Retirement Income | if `retirement_dist` / `social_security` | 1099-R table, QCDs, rollovers, IRA basis, SSA-1099 |
+| Self-Employment | if `self_employed` | One column per Schedule C business (sole prop / single-member LLC): info, income, 1099s, expense categories, vehicle, home office |
+| Business Entities | if `business_entity` | One row per LLC, partnership, S/C corp: type, ownership %, EIN, how it is reported, K-1 status, state LLC fee |
+| Rental & Investment Prop | if `rental` | One column per property (`counts.rental_properties`). Schedule E: details, income, mortgage, property tax, HOA, operating expenses, improvements, depreciation; one column per property |
+| Other Income | if `k1`, `unemployment`, `other_income`, `foreign`, `household_employee` | 1099-G, K-1s, misc income, gambling, FBAR, household employee |
+| Home & Vehicles | if `home`, `home_sale`, `car_loan`, `vehicle_reg`, `energy` | 1098 table, property tax, DMV registration per vehicle, home sale, solar credit carryforward, energy rebates and SREC income, car loan interest |
+| Charitable Giving | if `charity` | Cash and non-cash gift tables, mileage, carryover |
+| Gifts Given | if `gifts` | One row per gift with value, basis, gift splitting and a per-recipient Form 709 check; direct tuition/medical payments; prior 709s; foreign gifts received |
+| Health & Medical | if `medical` / `marketplace` | 1095-A totals, out-of-pocket medical categories |
+| Retirement & HSA | if `ira_contrib` / `hsa` / `trump_account` | IRA contributions with limit check, HSA with limit check, Trump accounts |
+| Education & Childcare | if `childcare`, `education`, `educator`, `college_student`, `plan_529` | Childcare providers, dependent care FSA, 1098-T college costs, 529 accounts, 1098-E, educator expenses |
+| California | if state is CA | Residency and CA-source income, income CA treats differently, renter's credit, CA credits, SDI and CA withholding, CA property/home equity rules, deductions CA still allows, health coverage, use tax |
+| CA Entities | if CA and `business_entity` | One row per entity: CA return type, $800 annual tax, LLC fee, CA total income, PTE election and credit, 592-B withholding |
+| New York | if NY is set | Residency and statutory resident test, NYC and Yonkers, income NY treats differently, NY credits and college tuition table, STAR, MCTMT and NYC UBT, use tax |
+| NY Workdays | if NY and `ny_residency` / `ny_remote` | One row per job: days in NY, at home, elsewhere, employer-required home office, NY share estimate; other NY-source income |
+| Other state sheets (NJ, CT, AZ, CO, GA, IL, NC, VA, PA, MI, MA, IN, OH, MD, MN, WI, MO, UT, KY, ID, MS, IA, OR, SC, AL, LA, DC) | if that state is set | Residency, income the state treats differently, state credits, use tax, and local tax where the state has it. Each sheet is defined in `config/states/<ST>/<year>.json`; summaries per state are in the repository's `docs/state-modules` |
+| Washington | if WA and `wa_cap_gains` | Capital gains tax: taxable and exempt long-term gains, charity, payments |
+| (none) | no-income-tax state | Start Here shows the state as having no income tax return; a note is on the Limits sheet |
+| State - XX | if a state without a module is set | Placeholder notes table |
+| Payments & Prior Year | yes | Federal and state estimated payments by quarter, prior-year AGI, refunds, carryovers, notices |
+| Questions for Preparer | yes | Free-form questions table |
+| <year> Limits | yes | Every config value with status and source. Numeric values are named `Y_<key>` |
+
+## Formula links
+
+- Columns marked `repeat` in `structure/sheets.json` are copied once per item using the profile's
+  `counts` (e.g. "Property {n}"). Tables with `rows_count` get at least that many rows.
+- Screening answer cells → `Q_<id>` → Document Checklist `Needed?` and Start Here progress.
+- Limits sheet values → `Y_<key>` → limit checks on Retirement & HSA.
+- Currency columns in tables with `total: true` get a SUM row named `T_<tableid>_<col#>`
+  so later sheets (or a state module) can reference them.
+
+## Conventions
+
+Yellow fill + blue text = input. Green = formula. Grey = label. Data validation on yes/no,
+choices, dates and amounts. Fit-to-width landscape printing on every sheet.

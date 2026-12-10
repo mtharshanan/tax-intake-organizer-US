@@ -1,6 +1,6 @@
 ---
 name: tax-intake-organizer
-description: Build a personalized tax organizer (intake workbook) in Excel that collects everything a tax preparer needs from a taxpayer: filing status, dependents, W-2s, 1099s, self-employment, LLCs and partnerships, rentals, home and mortgage, charity, investments, retirement and HSA, education, childcare, estimated payments, prior-year info, plus a document checklist. Can also set up a Tax-<year> folder in Google Drive, OneDrive, Dropbox, Box, iCloud Drive or a local folder, save the organizer there, and crosscheck the documents the person uploads against the checklist (received, missing, misplaced, duplicates), share everything with a tax preparer with a one-page summary, and share the folder with family helpers. Use whenever someone wants a "tax organizer," "tax intake form," "tax checklist," "what do I need for my tax preparer/CPA," a spreadsheet to gather tax documents for federal and state returns, or says "share with my preparer," "add a helper," or "open our tax folder."
+description: Build a personalized tax organizer (intake workbook) in Excel that collects everything a tax preparer needs from a taxpayer: filing status, dependents, W-2s, 1099s, self-employment, LLCs and partnerships, rentals, home and mortgage, charity, investments, retirement and HSA, education, childcare, estimated payments, prior-year info, plus a document checklist. Can also set up a Tax-<year> folder in Google Drive, OneDrive, Dropbox, Box, iCloud Drive or a local folder, save the organizer there, and crosscheck the documents the person uploads against the checklist (received, missing, misplaced, duplicates), share everything with a tax preparer with a one-page summary, and share the folder with family helpers. Use whenever someone wants a "tax organizer," "tax intake form," "tax checklist," "what do I need for my tax preparer or CPA," a spreadsheet to gather tax documents for federal and state returns, or says "share with my preparer," "add a helper," or "open our tax folder."
 ---
 
 # Tax Intake Organizer
@@ -17,15 +17,21 @@ Claude builds the workbook itself with the built-in `xlsx` skill, following
   `state-documents.json` for checklist documents many states share).
 - **Year-specific numbers** (limits, thresholds, due dates) live in
   `config/federal/<year>.json`. Supported years: whatever files exist there.
-- **State sections** live in `config/states/<ST>/<year>.json`. If the state has no module for that year, the builder
-  adds a placeholder state sheet; say so. 2026 modules: CA, NY, NJ, CT, AZ, CO, GA, IL,
-  NC, PA, MI, MA, IN, VA, OH, MD, MN, WI, MO, UT, KY, ID, MS, IA, OR, SC, AL, LA, DC and
-  WA (capital gains tax only). PA, MI, IN, OH, MD, MO, KY, OR and AL sheets also collect
-  local tax (PA local earned income tax and Philadelphia Wage Tax, Michigan city tax,
-  Indiana county tax, Ohio city and school district tax, Maryland county tax, Kansas City
-  and St. Louis earnings tax, Kentucky city and county occupational license tax, Portland
-  Metro and Multnomah County taxes, Alabama city occupational tax). States with no income tax are listed in
-  `config/states/no_income_tax/<year>.json`: they get no state sheet, only a note.
+- **State sections** are one file per state per year, `config/states/<ST>/<year>.json`.
+  This plugin holds WA (capital gains tax only) and
+  `config/states/no_income_tax/<year>.json` (no state sheet, only a note). The other
+  2026 modules are in the regional editions of this organizer, each a separate plugin
+  that includes everything here plus its states:
+  - **tax-intake-organizer-us-northeast**: NY, NJ, CT, PA, MA, MD, VA, DC
+  - **tax-intake-organizer-us-midwest**: MI, IN, OH, IL, WI, MN, MO, IA, KY
+  - **tax-intake-organizer-us-south-and-west**: CA, OR, AZ, CO, UT, ID, GA, NC, SC, AL,
+    MS, LA
+
+  For a state with no file here, use the regional edition that has it if it's
+  available; otherwise tell the person which one to add from Claude's plugin directory.
+  If they'd rather go on now, build with a placeholder state sheet and offer a rebuild
+  later. A state in no edition also gets a placeholder sheet; say so. PA, MI, IN, OH,
+  MD, MO, KY, OR and AL sheets also collect local tax.
 
 ## Step 1 — Interview in short rounds
 
@@ -44,21 +50,20 @@ keeps that section in). Ask follow-ups only for Yes or Not sure answers. If they
 
 1. **Basics:** which **tax year** (default: the most recent year with a config file);
    home **state** on Dec 31 and any other state they lived or worked in; **filing
-   status** guess (single, married jointly/separately, head of household, surviving
+   status** guess (single, married jointly or separately, head of household, surviving
    spouse); any marriage, divorce or death in the year; dependents, and how many.
 2. **Income:** "Which of these apply?" with the income questions in
    `structure/screening.json` (`w2` through `household_employee`) in plain language.
    Then, for the Yes answers, the **counts** that size the workbook:
    - rental or investment properties (one column each on the Rental sheet);
-   - businesses on their own return, i.e. sole proprietorships and single-member LLCs
+   - businesses on their own return (sole proprietorships and single-member LLCs)
      (one column each on Self-Employment);
-   - LLCs, partnerships, or S/C corporations they own all or part of, and whether a
+   - LLCs, partnerships, or S or C corporations they own all or part of, and whether a
      rental is held in one (one row each on Business Entities);
    - rough numbers of W-2s and brokerage accounts (blank rows).
 3. **Home, family, savings, payments:** the rest of the screening list the same way,
-   one group each, plus each state module's `screening` questions
-   (`config/states/<ST>/<year>.json`, ids like `ca_renter`) as a short group under the
-   state's name.
+   one group each, plus each state module's `screening` questions (ids like
+   `ca_renter`) as a short group under the state's name.
 4. **Your preparer** (optional): "Do you work with a tax preparer or CPA? Their name and
    email help me tailor the handoff at the end." A name goes on the Start Here sheet; the
    email is kept in the profile only, for the share step. Also ask: "Do they use a client

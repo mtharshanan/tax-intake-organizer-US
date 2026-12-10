@@ -46,6 +46,7 @@ def fail(msg):
 def state_codes():
     return sorted(os.path.basename(os.path.dirname(p))
                   for p in glob.glob(os.path.join(B.ROOT, f"config/states/*/{YEAR}.json"))
+                  + [q for d in B.STATE_DIRS for q in glob.glob(os.path.join(d, f"*/{YEAR}.json"))]
                   if "no_income_tax" not in p)
 
 
@@ -225,16 +226,38 @@ def check(path, label, do_recalc=True):
     return nerr
 
 
-PLUGIN = os.path.join(HERE, "..", "plugins", "tax-intake-organizer-us")
+PLUGINS_DIR = os.path.join(HERE, "..", "plugins")
 IMAGE_EXT = (".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico")
 TEXT_EXT = (".md", ".txt", ".json", ".yaml", ".yml") + IMAGE_EXT
 SIZE_LIMIT = 500 * 1024
+# The directory's automatic check also refuses a plugin with "too much text to check"
+# (v0.19.1 at 495 KiB was refused; plugins of 130-174 KiB passed; the regional editions
+# are a test of where the line is). Sizes over this are reported, not failed.
+TEXT_BUDGET = 180 * 1024
 
 
 def lint_package():
     """Plugin directory policy for non-verified orgs: only text/JSON/YAML/images, and the
-    files other than images at most 500 KiB together."""
+    files other than images at most 500 KiB together (TEXT_BUDGET in practice), for the
+    core plugin and each state pack."""
+    import subprocess
+    if subprocess.run([sys.executable, os.path.join(HERE, "build_regions.py"), "--check"]).returncode:
+        fail("package: regional plugins are out of date; run dev/build_regions.py")
+    for name in sorted(os.listdir(PLUGINS_DIR)):
+        lint_one_package(os.path.join(PLUGINS_DIR, name))
+    import format_json
+    for p in format_json.files():
+        with open(p, encoding="utf-8") as fh:
+            s = fh.read()
+        if s != format_json.fmt(json.loads(s)):
+            fail(f"package: {os.path.relpath(p, PLUGINS_DIR)} needs dev/format_json.py")
+
+
+def lint_one_package(PLUGIN):
     total = 0
+    pname = os.path.basename(PLUGIN)
+    if not os.path.exists(os.path.join(PLUGIN, ".claude-plugin", "plugin.json")):
+        fail(f"package: {pname} has no plugin.json")
     for dp, _, fs in os.walk(PLUGIN):
         for f in fs:
             p = os.path.join(dp, f)
@@ -247,15 +270,10 @@ def lint_package():
                     fail(f"package: {rel} starts with #!")
             if not low.endswith(IMAGE_EXT):
                 total += os.path.getsize(p)
-    print(f"  plugin size (non-image): {total / 1024:.1f} KiB of {SIZE_LIMIT // 1024} KiB")
+    over = "  (over the {} KiB known to pass)".format(TEXT_BUDGET // 1024) if total > TEXT_BUDGET else ""
+    print(f"  {pname} size (non-image): {total / 1024:.1f} KiB{over}")
     if total > SIZE_LIMIT:
-        fail(f"package: non-image files total {total / 1024:.1f} KiB, over 500 KiB")
-    import format_json
-    for p in format_json.files():
-        with open(p, encoding="utf-8") as fh:
-            s = fh.read()
-        if s != format_json.fmt(json.loads(s)):
-            fail(f"package: {os.path.relpath(p, PLUGIN)} needs dev/format_json.py")
+        fail(f"package: {pname} non-image files total {total / 1024:.1f} KiB, over 500 KiB")
 
 
 def main():

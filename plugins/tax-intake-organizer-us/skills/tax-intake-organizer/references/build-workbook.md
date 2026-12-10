@@ -30,8 +30,8 @@ example `v.get("fmt")`), never `v["fmt"]`, which crashes on a missing one.
 1. Load the federal year file. If it doesn't exist, stop and say that year isn't
    supported yet.
 2. States = the profile's `state`, then each of `other_states`, without repeats. For each:
-   - `config/states/<ST>/<year>.json` exists, in this skill's folder or in the state
-     pack that holds the state (SKILL file, "State sections"): use it.
+   - `config/states/<ST>/<year>.json` exists in this skill's folder: use it (for a state
+     this edition doesn't hold, see the SKILL file, "State sections").
    - Else the code is in `no_income_tax/<year>.json` `states`: treat it as a module with
      no questions, sheets, documents or values, `no_income_tax: true`, `name` from that
      list, and one note: the file's `note` with `{state_name}` filled in.

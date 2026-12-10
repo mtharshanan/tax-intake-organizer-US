@@ -33,16 +33,19 @@ from openpyxl.utils import get_column_letter as L
 
 PLUGINS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "plugins")
 ROOT = os.path.join(PLUGINS, "tax-intake-organizer-us", "skills", "tax-intake-organizer")
-# State packs: separate plugins whose skill folders hold more config/states/<ST>/<year>.json.
-PACKS = sorted(glob.glob(os.path.join(PLUGINS, "tax-intake-organizer-us-*", "skills", "*")))
-ROOTS = [ROOT] + PACKS
+# Source of the regional state modules: state-modules/<region>/<ST>/<year>.json
+# (dev/build_regions.py copies them into the regional plugins).
+STATE_DIRS = sorted(glob.glob(os.path.join(PLUGINS, "..", "state-modules", "*")))
 
 
 def find(rel):
-    """Path of rel in the core skill or the first state pack that has it (core if none)."""
-    for r in ROOTS:
-        if os.path.exists(os.path.join(r, rel)):
-            return os.path.join(r, rel)
+    """Path of rel in the core skill, or for a state file in state-modules/ (core if none)."""
+    if os.path.exists(os.path.join(ROOT, rel)) or not rel.startswith("config/states/"):
+        return os.path.join(ROOT, rel)
+    for d in STATE_DIRS:
+        p = os.path.join(d, rel[len("config/states/"):])
+        if os.path.exists(p):
+            return p
     return os.path.join(ROOT, rel)
 
 NAVY = "1F3864"

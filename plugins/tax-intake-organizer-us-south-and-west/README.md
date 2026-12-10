@@ -1,9 +1,9 @@
-# Tax Intake Organizer (US): South and West states
+# Tax Intake Organizer (US): South and West edition
 
-State pack for the Tax Intake Organizer (US). It holds the state modules for
-California, Oregon, Arizona, Colorado, Utah, Idaho, Georgia, North Carolina, South
-Carolina, Alabama, Mississippi and Louisiana.
+Builds a personalized Excel tax organizer and document checklist for federal and state
+returns, with the state sections for California, Oregon, Arizona, Colorado, Utah, Idaho, Georgia, North Carolina, South Carolina, Alabama, Mississippi and Louisiana, and optionally sets up and checks a
+Tax folder in Google Drive, OneDrive, Dropbox, Box, iCloud Drive, or a local folder.
 
-It does nothing on its own: use it with the tax-intake-organizer-us plugin, which builds
-the organizer and reads these state files when the household lives or works in one of
-these states. Both are listed in Claude's plugin directory.
+It is listed in Claude's plugin directory, with an edition for each region and a core
+edition for states with no income tax. The full description, usage notes and privacy
+policy are on the plugin's homepage, listed in its directory entry.

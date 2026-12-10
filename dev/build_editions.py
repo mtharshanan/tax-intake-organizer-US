@@ -32,14 +32,13 @@ ROOT = os.path.normpath(os.path.join(HERE, ".."))
 PLUGIN = os.path.join(ROOT, "plugins", "tax-intake-organizer-us")
 SKILL = os.path.join(PLUGIN, "skills", "tax-intake-organizer")
 SHARED_DIRS = ["structure", "config", "examples", "references"]
-# The Claude plugin keeps most state modules in separate state-pack plugins (the
-# directory's text limit); the editions have no such limit, so they get every state in
-# one skill, back in config/states/.
-# Text about the packs in the shared references, and what it becomes in an edition.
-PACK_TEXT = [(" exists, in this skill's folder or in the state\n     pack that holds the state (SKILL file, \"State sections\"): use it.",
-              " exists: use it."),
-             ("`config/states/<ST>/<year>.json` in the state's pack;", "`config/states/<ST>/<year>.json`;")]
-PACKS = sorted(glob.glob(os.path.join(ROOT, "plugins", "tax-intake-organizer-us-*", "skills", "*")))
+# The core Claude plugin holds only WA and the no-income-tax states; the regional
+# modules live in state-modules/<region>/ (the directory's text limit). The editions have
+# no such limit, so they get every state in one skill, in config/states/.
+STATE_DIRS = sorted(glob.glob(os.path.join(ROOT, "state-modules", "*")))
+# Text in the shared references about states the edition doesn't hold.
+PACK_TEXT = [(" exists in this skill's folder: use it (for a state\n     this edition doesn't hold, see the SKILL file, \"State sections\").",
+              " exists: use it.")]
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 MB = 1024 * 1024
 
@@ -129,13 +128,14 @@ def collect(edition):
     ed = EDITIONS[edition]
     top, own = ed["top"], os.path.join(ROOT, edition, "skill")
     files = {}
-    for base, d in [(SKILL, d) for d in SHARED_DIRS] + [(pk, "config") for pk in PACKS]:
+    for base, d, prefix in ([(SKILL, d, "") for d in SHARED_DIRS]
+                            + [(s, "", "config/states/") for s in STATE_DIRS]):
         for dp, _, fs in os.walk(os.path.join(base, d)):
             for f in sorted(fs):
                 p = os.path.join(dp, f)
-                rel = os.path.relpath(p, base).replace(os.sep, "/")
+                rel = prefix + os.path.relpath(p, base).replace(os.sep, "/")
                 if top + rel in files:
-                    sys.exit(f"{rel} is in the core skill and a state pack")
+                    sys.exit(f"{rel} is in the core skill and state-modules/")
                 with open(p, encoding="utf-8") as fh:
                     text = fh.read()
                 if d in ("structure", "references"):

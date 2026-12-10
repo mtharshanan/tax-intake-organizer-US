@@ -10,7 +10,7 @@
     {
       "name": "tax-intake-organizer-us",
       "source": "./plugins/tax-intake-organizer-us",
-      "description": "Build a personalized Excel tax organizer with a document checklist, for federal and state returns.",
+      "description": "Build a personalized Excel tax organizer with a document checklist, for federal returns, Washington and states with no income tax. Regional editions add the other states.",
       "category": "productivity",
       "author": {
         "name": "mtharshanan",
@@ -21,7 +21,7 @@
     {
       "name": "tax-intake-organizer-us-northeast",
       "source": "./plugins/tax-intake-organizer-us-northeast",
-      "description": "State pack for the Tax Intake Organizer (US): Northeast and Mid-Atlantic states (NY, NJ, CT, PA, MA, MD, VA, DC).",
+      "description": "Northeast and Mid-Atlantic edition: the full organizer with NY, NJ, CT, PA, MA, MD, VA and DC state sections.",
       "category": "productivity",
       "author": {
         "name": "mtharshanan",
@@ -32,7 +32,7 @@
     {
       "name": "tax-intake-organizer-us-midwest",
       "source": "./plugins/tax-intake-organizer-us-midwest",
-      "description": "State pack for the Tax Intake Organizer (US): Midwest states and Kentucky (MI, IN, OH, IL, WI, MN, MO, IA, KY).",
+      "description": "Midwest and Kentucky edition: the full organizer with MI, IN, OH, IL, WI, MN, MO, IA and KY state sections.",
       "category": "productivity",
       "author": {
         "name": "mtharshanan",
@@ -43,7 +43,7 @@
     {
       "name": "tax-intake-organizer-us-south-and-west",
       "source": "./plugins/tax-intake-organizer-us-south-and-west",
-      "description": "State pack for the Tax Intake Organizer (US): South and West states (CA, OR, AZ, CO, UT, ID, GA, NC, SC, AL, MS, LA).",
+      "description": "South and West edition: the full organizer with CA, OR, AZ, CO, UT, ID, GA, NC, SC, AL, MS and LA state sections.",
       "category": "productivity",
       "author": {
         "name": "mtharshanan",

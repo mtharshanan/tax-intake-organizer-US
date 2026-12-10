@@ -37,8 +37,8 @@ def fmt(o):
 
 
 def files():
-    packs = glob.glob(os.path.join(SKILL, "..", "..", "..", "tax-intake-organizer-us-*", "skills", "*"))
-    return sorted(p for root in [SKILL] + packs
+    states = glob.glob(os.path.join(SKILL, "..", "..", "..", "..", "state-modules"))
+    return sorted(p for root in [SKILL] + states
                   for p in glob.glob(os.path.join(root, "**", "*.json"), recursive=True))
 
 

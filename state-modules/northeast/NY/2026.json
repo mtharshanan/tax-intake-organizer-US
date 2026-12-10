@@ -1,0 +1,206 @@
+{
+"state":"NY",
+"name":"New York",
+"tax_year":2026,
+"_status_legend":"Same as federal: verified / statutory / verify",
+"values":[
+{"key":"ny_std_single","label":"NY standard deduction: Single / MFS","value":8000,"fmt":"currency","status":"statutory","source":"Tax Law §614 (not indexed)"},
+{"key":"ny_std_joint","label":"NY standard deduction: Married filing jointly","value":16050,"fmt":"currency","status":"statutory","source":"Tax Law §614"},
+{"key":"ny_std_hoh","label":"NY standard deduction: Head of household","value":11200,"fmt":"currency","status":"statutory","source":"Tax Law §614"},
+{"key":"ny_dependent_exemption","label":"NY exemption per dependent","value":1000,"fmt":"currency","status":"statutory","source":"Tax Law §616"},
+{"key":"ny_pension_exclusion","label":"Pension and annuity exclusion per person (age 59½+)","value":20000,"fmt":"currency","status":"statutory","source":"Tax Law §612(c)(3-a)"},
+{"key":"ny_529_single","label":"NY 529 (Direct / Advisor-Guided) deduction: single","value":5000,"fmt":"currency","status":"statutory","source":"Tax Law §612(c)(32)"},
+{"key":"ny_529_joint","label":"NY 529 deduction: married filing jointly","value":10000,"fmt":"currency","status":"statutory","source":"Tax Law §612(c)(32)"},
+{"key":"ny_college_tuition_max","label":"College tuition per student counted for the credit / itemized deduction","value":10000,"fmt":"currency","status":"statutory","source":"Tax Law §606(t)"},
+{"key":"ny_college_credit_max","label":"College tuition credit maximum per student","value":400,"fmt":"currency","status":"statutory","source":"Tax Law §606(t)"},
+{"key":"ny_esc_under4","label":"Empire State Child Credit per child under 4","value":1000,"fmt":"currency","status":"verified","source":"NYS Tax Dept Empire State Child Credit page (2026: $1,000 under 4)"},
+{"key":"ny_esc_4to16","label":"Empire State Child Credit per child age 4-16","value":500,"fmt":"currency","status":"verified","source":"NYS Tax Dept Empire State Child Credit page (2026: $500 age 4-16)"},
+{"key":"ny_eitc_pct","label":"NY earned income credit (share of federal EITC)","value":0.3,"fmt":"percent","status":"statutory","source":"Tax Law §606(d)"},
+{"key":"ny_ltc_pct","label":"Long-term care insurance credit (share of premiums)","value":0.2,"fmt":"percent","status":"statutory","source":"Tax Law §606(aa)"},
+{"key":"ny_real_property_income","label":"Real property tax credit (IT-214): household income at most","value":18000,"fmt":"currency","status":"statutory","source":"Tax Law §606(e)"},
+{"key":"ny_star_credit_income","label":"STAR credit income limit (basic)","value":500000,"fmt":"currency","status":"statutory","source":"RPTL §425; Tax Law §606(eee)"},
+{"key":"ny_statutory_days","label":"Days in NY that make someone with a NY home a statutory resident (more than)","value":183,"fmt":"number","status":"statutory","source":"Tax Law §605(b)(1)(B)"},
+{"key":"ny_mctmt_threshold","label":"MCTMT applies to self-employment earnings in the MCTD over","value":50000,"fmt":"currency","status":"statutory","source":"Tax Law §801(c)"},
+{"key":"ny_mctmt_zone1","label":"MCTMT rate, New York City (zone 1)","value":0.006,"fmt":"percent","status":"verify","source":"Tax Law §801(b); 0.60% since 2023, confirm on Form MTA-6"},
+{"key":"ny_mctmt_zone2","label":"MCTMT rate, other MCTD counties (zone 2)","value":0.0034,"fmt":"percent","status":"statutory","source":"Tax Law §801(b)"},
+{"key":"nyc_school_credit_single","label":"NYC school tax credit: single / MFS / HoH (income up to $250,000)","value":63,"fmt":"currency","status":"statutory","source":"Tax Law §1310(e)"},
+{"key":"nyc_school_credit_joint","label":"NYC school tax credit: married filing jointly","value":125,"fmt":"currency","status":"statutory","source":"Tax Law §1310(e)"},
+{"key":"nyc_ubt_threshold","label":"NYC unincorporated business tax return required if gross income over","value":95000,"fmt":"currency","status":"verify","source":"NYC Admin Code §11-514; confirm on Form NYC-202 instructions"},
+{"key":"yonkers_resident_surcharge","label":"Yonkers resident surcharge (share of net NY State tax)","value":0.1675,"fmt":"percent","status":"statutory","source":"Yonkers City Code; Form IT-201 instructions"},
+{"key":"yonkers_nonres_rate","label":"Yonkers nonresident earnings tax (on wages and SE earned in Yonkers)","value":0.005,"fmt":"percent","status":"statutory","source":"Form Y-203"}
+],
+"notes":["New York: full-year residents file IT-201; nonresidents and part-year residents file IT-203, with IT-203-B allocating wages by days worked in New York. New York City and Yonkers resident taxes are figured on the same state return.","Someone who lives elsewhere but keeps a home in New York and spends more than {ny_statutory_days} days there is taxed as a New York resident (statutory resident), and usually also by their home state, which then gives a credit.","Convenience of the employer: days a New York-based employee works from home outside New York count as New York days unless the employer required it or the home office qualifies as a bona fide employer office.","New York doesn't tax Social Security, and gives no deduction for state income tax. A STAR credit check lowers the property tax you can deduct federally.","Energy: New York's solar energy system equipment credit (Form IT-255) is 25% of the cost of a solar system on your New York home, up to $5,000, and unused credit carries forward up to 5 years. New York added a similar geothermal credit in 2022 (verify form). NYSERDA and utility rebates reduce the cost you count. NYC also has a separate solar property tax abatement."],
+"screening":[
+{"id":"ny_residency","q":"Were you a New York resident for only part of {tax_year}, did you earn New York income while living in another state, or keep a home in New York while living elsewhere?","sheet":"ny","help":"Nonresidents and part-year residents file IT-203. A New York home plus more than {ny_statutory_days} days there can make you a full resident."},
+{"id":"ny_remote","q":"Did you work for a New York employer while living outside New York, including any days worked from home?","sheet":"ny_workdays","help":"New York counts work-from-home days as New York days unless your employer required it (convenience of the employer rule)."},
+{"id":"ny_local","q":"Did you live in New York City or Yonkers, or work in Yonkers, at any time in {tax_year}?","sheet":"ny","help":"NYC and Yonkers have their own income taxes, figured on the state return."},
+{"id":"ny_income_adjust","q":"Did you have pension or IRA income (age 59½+), a government pension, U.S. Treasury interest, municipal bonds from other states, 414(h) or NYC flexible benefit payroll deductions, or 529 contributions or withdrawals?","sheet":"ny","help":"New York adds or subtracts these."},
+{"id":"ny_credits","q":"Did you pay college tuition, have children under 17, pay long-term care insurance, or have a low household income (New York EITC, real property tax credit)?","sheet":"ny"},
+{"id":"ny_star","q":"Do you own a home in New York and get a STAR credit check or STAR exemption?","sheet":"ny","help":"The STAR credit check lowers the property tax you can deduct federally."},
+{"id":"ny_mctmt","q":"Did you have self-employment or partnership income from business in New York City or in Nassau, Suffolk, Westchester, Rockland, Orange, Putnam or Dutchess counties?","sheet":"ny","help":"Metropolitan commuter transportation mobility tax (MCTMT) over {ny_mctmt_threshold}, and the NYC unincorporated business tax."},
+{"id":"ny_use_tax","q":"Did you buy items online or out of state without paying New York sales tax?","sheet":"ny","help":"New York use tax is reported on the income tax return."}
+],
+"sheets":[
+{
+"id":"ny",
+"tab":"New York",
+"title":"New York State Information",
+"intro":"Only what New York treats differently from federal. NY wages and withholding are on the W-2 sheet; NY estimated payments go in the State columns on Payments & Prior Year.",
+"blocks":[
+{"type":"heading","text":"Residency"},
+{
+"type":"fields",
+"both":true,
+"rows":[
+{"label":"New York residency in {tax_year}","kind":"choice","options":["Full-year resident","Part-year resident","Nonresident with New York income"]},
+{"label":"Date you became a New York resident (if during {tax_year})","kind":"date"},
+{"label":"Date you stopped being a New York resident (if during {tax_year})","kind":"date"},
+{"label":"Did you keep a house or apartment in New York while living elsewhere?","kind":"yesno","help":"With more than {ny_statutory_days} days in New York, you're taxed as a resident."},
+{"label":"Days spent in New York (any part of a day counts)","kind":"number"},
+{"label":"Other state you lived in while not a New York resident"}
+]
+},
+{"type":"note","text":"Nonresident and part-year residents: fill in the NY Workdays sheet for wages, and list other New York income (rental, business, sale of New York property) there too. Bring your home state's return; it usually gives a credit for the New York tax."},
+{"type":"heading","text":"New York City and Yonkers"},
+{
+"type":"fields",
+"both":true,
+"rows":[
+{"label":"Where did you live in New York?","kind":"choice","options":["New York City (5 boroughs)","Yonkers","Elsewhere in New York","Did not live in New York"]},
+{"label":"Date you moved into or out of NYC or Yonkers (if during {tax_year})","kind":"date"},
+{"label":"Wages or self-employment income earned in Yonkers while living outside Yonkers","kind":"currency","help":"Yonkers nonresident earnings tax, {yonkers_nonres_rate} (Form Y-203)."},
+{"label":"Did you work for New York City government?","kind":"yesno","help":"NYC employees' IRC 125 flexible benefits are added back."}
+]
+},
+{"type":"note","text":"NYC residents pay NYC income tax on the state return and get the NYC school tax credit ({nyc_school_credit_single} single, {nyc_school_credit_joint} joint, income up to $250,000). Commuters who live outside NYC pay no NYC income tax. Yonkers residents pay a surcharge of {yonkers_resident_surcharge} of their New York State tax."},
+{"type":"heading","text":"Income New York treats differently"},
+{
+"type":"fields",
+"both":true,
+"rows":[
+{"label":"Pension, annuity and IRA withdrawals while age 59½ or older","kind":"currency","help":"Up to {ny_pension_exclusion} per person is excluded (already on Retirement Income)."},
+{"label":"Pension from New York State, a NY local government or the federal government","kind":"currency","help":"Fully exempt in New York."},
+{"label":"Interest from U.S. Treasury bonds or savings bonds","kind":"currency","help":"Not taxed by New York."},
+{"label":"Federally tax-exempt interest from bonds of other states","kind":"currency","help":"Added back by New York. Your brokerage's 'by state' supplement shows it."},
+{"label":"414(h) retirement contributions (W-2 Box 14, public employees)","kind":"currency","help":"Added back by New York."},
+{"label":"NYC flexible benefits (IRC 125) deducted from pay (NYC employees, W-2 Box 14)","kind":"currency"},
+{"label":"Contributions to New York's 529 College Savings Program","kind":"currency","help":"Deduction up to {ny_529_single} single / {ny_529_joint} joint. Contributions to other states' plans don't count."},
+{"label":"New York 529 money used for K-12 tuition, student loans or rolled to another state's plan","kind":"currency","help":"New York adds back earlier deductions for these."}
+]
+},
+{"type":"heading","text":"New York credits"},
+{
+"type":"fields",
+"rows":[
+{"label":"Children under 4 at the end of {tax_year}","kind":"number","help":"Empire State Child Credit: {ny_esc_under4} each."},
+{"label":"Children age 4 to 16 at the end of {tax_year}","kind":"number","help":"Empire State Child Credit: {ny_esc_4to16} each."},
+{"label":"Long-term care insurance premiums paid","kind":"currency","help":"Credit of {ny_ltc_pct} of premiums."},
+{"label":"Rent paid in {tax_year} for your New York home (renters only)","kind":"currency","help":"Only for the real property tax credit (household income up to {ny_real_property_income})."},
+{"label":"Does any child qualify for the federal EITC?","kind":"yesno","help":"New York EITC is {ny_eitc_pct} of the federal credit; NYC residents get an NYC EITC too."},
+{"label":"Solar or geothermal system installed on your New York home in {tax_year}: cost after rebates","kind":"currency","help":"New York credit of 25%, up to $5,000 (Form IT-255). Bring the contractor invoice and any NYSERDA or utility rebate letters."},
+{"label":"Unused New York solar or geothermal credit carried forward from earlier years","kind":"currency","help":"From last year's Form IT-255. Unused credit carries forward up to 5 years."}
+]
+},
+{
+"type":"table",
+"id":"ny_tuition",
+"rows":3,
+"total":true,
+"columns":[
+{"name":"Student (you, spouse or dependent)","width":24},
+{"name":"College (undergraduate)","width":30},
+{"name":"Tuition paid in {tax_year}","kind":"currency"}
+]
+},
+{"type":"note","text":"College tuition credit: up to {ny_college_credit_max} per student, or an itemized deduction, on up to {ny_college_tuition_max} of undergraduate tuition per student."},
+{"type":"heading","text":"STAR and property tax"},
+{
+"type":"fields",
+"rows":[
+{"label":"STAR on your main home","kind":"choice","options":["STAR credit (check from NY State)","Basic STAR exemption (on tax bill)","Enhanced STAR (age 65+)","None","Not sure"]},
+{"label":"STAR credit check amount received in {tax_year}","kind":"currency","help":"Not taxable in New York, but it lowers the property tax you deduct federally."},
+{"label":"Homeowner tax rebate or other property tax relief checks received","kind":"currency"}
+]
+},
+{"type":"note","text":"Property tax itself goes on Home & Vehicles. The STAR credit has an income limit of {ny_star_credit_income}; Enhanced STAR is for owners 65 and older with a lower limit set each year."},
+{"type":"heading","text":"Self-employment in the NYC area (MCTMT and NYC business tax)"},
+{
+"type":"fields",
+"both":true,
+"rows":[
+{"label":"Net self-employment earnings from business in New York City","kind":"currency","help":"MCTMT zone 1 rate {ny_mctmt_zone1}."},
+{"label":"Net self-employment earnings from business in Nassau, Suffolk, Westchester, Rockland, Orange, Putnam or Dutchess","kind":"currency","help":"MCTMT zone 2 rate {ny_mctmt_zone2}. Applies when total MCTD earnings are over {ny_mctmt_threshold}."},
+{"label":"Gross income of a sole proprietorship or partnership doing business in NYC","kind":"currency","help":"NYC unincorporated business tax return required over {nyc_ubt_threshold}."}
+]
+},
+{
+"type":"fields",
+"rows":[
+{"label":"Did any partnership or S corporation you own elect the NY or NYC pass-through entity tax (PTET)?","kind":"yesno","help":"Your K-1 or a separate statement shows your PTET credit."}
+]
+},
+{"type":"heading","text":"Other New York items"},
+{
+"type":"fields",
+"rows":[
+{"label":"Online or out-of-state purchases with no New York sales tax (total price)","kind":"currency","help":"New York use tax."}
+]
+}
+]
+},
+{
+"id":"ny_workdays",
+"tab":"NY Workdays",
+"title":"New York Workdays and Income (nonresidents)",
+"applies_if":["ny_residency","ny_remote"],
+"intro":"For anyone who lived outside New York for any part of the year and was paid for work in, or for an employer in, New York. One row per job per person.",
+"blocks":[
+{"type":"heading","text":"Workday allocation (one row per job per person)"},
+{
+"type":"table",
+"id":"ny_workdays",
+"rows":4,
+"columns":[
+{"name":"Person","kind":"choice","width":10,"options":["You","Spouse"]},
+{"name":"Employer","width":22},
+{"name":"Wages from this job while not a NY resident","kind":"currency"},
+{"name":"Calendar days employed (365 for the full year)","kind":"number","width":12},
+{"name":"Days not worked (weekends, holidays, vacation, sick)","kind":"number","width":14},
+{"name":"Days worked in New York","kind":"number","width":12},
+{"name":"Days worked from home outside New York","kind":"number","width":13},
+{"name":"Days worked outside NY at an employer office or on business travel","kind":"number","width":16},
+{"name":"Did your employer require the home office (or is it a bona fide employer office)?","kind":"yesno","width":18},
+{"name":"New York share (estimate)","kind":"rowformula","width":16,"formula":"=IF(OR({c4}=\"\",{c4}-{c5}<=0),\"\",TEXT(({c6}+IF({c9}=\"Yes\",0,{c7}))/({c4}-{c5}),\"0%\"))"}
+]
+},
+{"type":"note","text":"New York taxes the share of your wages for days worked in New York. Under the convenience of the employer rule, days you worked from home outside New York count as New York days unless your employer required it. Keep a calendar, travel log or badge records; New York often asks for them in an audit."},
+{"type":"heading","text":"Other New York income while not a resident"},
+{
+"type":"table",
+"id":"ny_src",
+"rows":4,
+"total":true,
+"columns":[
+{"name":"Type","kind":"choice","width":24,"options":["NY rental property","NY business / K-1","Sale of NY real estate","Severance or deferred pay from NY work","Other"]},
+{"name":"Description","width":34},
+{"name":"Amount","kind":"currency"},
+{"name":"Also taxed by your home state?","kind":"yesno","width":14}
+]
+},
+{"type":"note","text":"Your home state usually gives a credit for tax paid to New York on the same income, so bring both states' prior returns. New Jersey and Connecticut residents: their sheets have a table for this."}
+]
+}
+],
+"documents":[
+{"std":"other_state_return","needs":["ny_residency"]},
+{"doc":"New York workday calendar or travel log","what":"Days worked in New York, at home and elsewhere for each job (for IT-203-B)","from":"You / employer badge records","needs":["ny_residency","ny_remote"],"folder":"income","match":["workday","travel log","days worked","work calendar"]},
+{"doc":"Employer letter on remote or home-office work","what":"Shows whether your employer required you to work outside New York","from":"Employer","needs":["ny_remote"],"folder":"income","match":["remote work","home office","telework"]},
+{"std":"tax_exempt_interest_by_state","needs":["ny_income_adjust"]},
+{"std":"plan_529_statements","needs":["ny_income_adjust"]},
+{"doc":"STAR credit or exemption notice","what":"STAR credit check amount or exemption on your school tax bill","from":"NY Tax Department / town","needs":["ny_star"],"folder":"property","match":["star credit","star exemption","school tax relief"]},
+{"doc":"Long-term care insurance premium statement","what":"Premiums paid in the year","from":"Insurer","needs":["ny_credits"],"folder":"deductions","match":["long-term care","long term care","ltc premium"]},
+{"std":"rent_receipts","needs":["ny_credits"]},
+{"std":"use_tax_receipts","needs":["ny_use_tax"]},
+{"doc":"New York solar / geothermal credit records (Form IT-255)","what":"Contractor invoice, NYSERDA or utility rebate letters, and last year's IT-255 if credit carried forward","from":"Contractor / last year's return","needs":["energy","ny_credits"],"folder":"property","match":["it 255","it255","ny solar","nyserda"]}
+]
+}

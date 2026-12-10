@@ -1,0 +1,137 @@
+{
+"state":"MA",
+"name":"Massachusetts",
+"tax_year":2026,
+"values":[
+{"key":"ma_rate","label":"Massachusetts income tax rate (wages, interest, dividends, long-term gains)","value":0.05,"fmt":"percent","status":"statutory","source":"M.G.L. c. 62 §4"},
+{"key":"ma_stcg_rate","label":"Short-term capital gains rate","value":0.085,"fmt":"percent","status":"verified","source":"Mass. DOR tax rates page"},
+{"key":"ma_collectibles_rate","label":"Long-term gains on collectibles (after 50% deduction)","value":0.12,"fmt":"percent","status":"verified","source":"Mass. DOR tax rates page"},
+{"key":"ma_surtax_rate","label":"Millionaire surtax rate (on taxable income over the threshold)","value":0.04,"fmt":"percent","status":"statutory","source":"Mass. Constitution, Art. XLIV as amended 2022; c. 62 §4(d)"},
+{"key":"ma_surtax_threshold","label":"Surtax threshold (per return, same for single and joint)","value":1107750,"fmt":"currency","status":"verified","source":"Mass. DOR 4% surtax page, tax year 2026"},
+{"key":"ma_exemption_single","label":"Personal exemption: single / married filing separately","value":4400,"fmt":"currency","status":"statutory","source":"M.G.L. c. 62 §3(B)(b)(1)"},
+{"key":"ma_exemption_hoh","label":"Personal exemption: head of household","value":6800,"fmt":"currency","status":"statutory","source":"M.G.L. c. 62 §3(B)(b)(1)"},
+{"key":"ma_exemption_joint","label":"Personal exemption: married filing jointly","value":8800,"fmt":"currency","status":"statutory","source":"M.G.L. c. 62 §3(B)(b)(1)"},
+{"key":"ma_age65_exemption","label":"Age 65 or older exemption, per person","value":700,"fmt":"currency","status":"verified","source":"Mass. DOR tax information for seniors"},
+{"key":"ma_dependent_exemption","label":"Dependent exemption","value":1000,"fmt":"currency","status":"statutory","source":"M.G.L. c. 62 §3(B)(b)(2)"},
+{"key":"ma_child_credit","label":"Child and family tax credit, per qualifying person","value":440,"fmt":"currency","status":"statutory","source":"M.G.L. c. 62 §6(x); $440 from 2024"},
+{"key":"ma_rent_cap","label":"Rental deduction cap (50% of rent paid on main home)","value":4000,"fmt":"currency","status":"statutory","source":"M.G.L. c. 62 §3(B)(a)(9)"},
+{"key":"ma_commuter_max","label":"Commuter deduction (transit passes, tolls) maximum","value":750,"fmt":"currency","status":"statutory","source":"M.G.L. c. 62 §3(B)(a)(13)"},
+{"key":"ma_circuit_breaker_max","label":"Senior circuit breaker credit maximum","value":2890,"fmt":"currency","status":"verified","source":"2026 Schedule CB (DOR draft, Nov 5, 2026): $2,890"},
+{"key":"ma_eitc_pct","label":"Massachusetts EITC (share of federal EITC)","value":0.4,"fmt":"percent","status":"statutory","source":"M.G.L. c. 62 §6(h)"},
+{"key":"ma_529_single","label":"U Fund / U Plan 529 deduction: single","value":1000,"fmt":"currency","status":"statutory","source":"M.G.L. c. 62 §3(B)(a)(11)"},
+{"key":"ma_529_joint","label":"U Fund / U Plan 529 deduction: joint","value":2000,"fmt":"currency","status":"statutory","source":"M.G.L. c. 62 §3(B)(a)(11)"},
+{"key":"ma_solar_credit_max","label":"Residential renewable energy (solar, wind) credit maximum","value":1000,"fmt":"currency","status":"statutory","source":"M.G.L. c. 62 §6(d); 15% of cost"},
+{"key":"ma_septic_credit_max","label":"Title 5 septic repair credit maximum (spread over 4 years)","value":6000,"fmt":"currency","status":"statutory","source":"M.G.L. c. 62 §6(j)"}
+],
+"notes":["Massachusetts: {ma_rate} on most income, {ma_stcg_rate} on short-term capital gains and {ma_collectibles_rate} on collectibles. A {ma_surtax_rate} surtax applies to taxable income over {ma_surtax_threshold} for {tax_year}. The threshold is the same for single and joint returns, so married couples with one large income or a big one-time gain (home or business sale, stock options) may pay less filing separately; your preparer will compare.","Massachusetts requires adults to have health coverage all year. Insurers and employers send Form MA 1099-HC, which the preparer needs for Schedule HC.","Social Security and Massachusetts or federal government pensions aren't taxed. Employee contributions to Social Security, Medicare and public retirement systems are deductible up to $2,000 per person.","Energy: Massachusetts gives a credit of 15% of the cost of a solar or wind system on your main home, up to {ma_solar_credit_max}, with unused credit carried forward up to 3 years. Mass Save and utility rebates generally follow the federal treatment."],
+"screening":[
+{"id":"ma_residency","q":"Were you a Massachusetts resident for only part of {tax_year}, or did you earn Massachusetts income (including working for a Massachusetts employer) while living in another state?","sheet":"ma","help":"Part-year residents and nonresidents file Form 1-NR/PY."},
+{"id":"ma_surtax","q":"Could your {tax_year} taxable income be over {ma_surtax_threshold}, including a large one-time gain such as selling a home, business or stock?","sheet":"ma","help":"The {ma_surtax_rate} millionaire surtax."},
+{"id":"ma_health","q":"Did you, your spouse or dependents age 18+ have health insurance while living in Massachusetts?","sheet":"ma","help":"Form MA 1099-HC from your insurer or employer is needed for Schedule HC."},
+{"id":"ma_deductions","q":"Did you rent your Massachusetts home, buy transit passes or pay tolls to commute, pay student loan interest, or contribute to a U Fund or U Plan 529?","sheet":"ma","help":"Massachusetts deductions that federal doesn't have."},
+{"id":"ma_credits","q":"Are you 65 or older and own or rent your home (circuit breaker), have children under 13 or a dependent 65+ or disabled, or did you install solar or repair a septic system or lead paint?","sheet":"ma","help":"Senior circuit breaker, child and family tax credit, and home credits."},
+{"id":"ma_use_tax","q":"Did you buy items online or out of state without paying Massachusetts sales tax?","sheet":"ma","help":"Massachusetts use tax is reported on Form 1."}
+],
+"sheets":[
+{
+"id":"ma",
+"tab":"Massachusetts",
+"title":"Massachusetts State Information",
+"intro":"Only what Massachusetts treats differently from federal. MA wages and withholding are on the W-2 sheet; Massachusetts estimated payments go in the State columns on Payments & Prior Year.",
+"blocks":[
+{"type":"heading","text":"Residency"},
+{
+"type":"fields",
+"both":true,
+"rows":[
+{"label":"Massachusetts residency in {tax_year}","kind":"choice","options":["Full-year resident","Part-year resident","Nonresident with Massachusetts income"]},
+{"label":"Date you became a Massachusetts resident (if during {tax_year})","kind":"date"},
+{"label":"Date you stopped being a Massachusetts resident (if during {tax_year})","kind":"date"},
+{"label":"Massachusetts-source income while not a resident (wages, rental, business)","kind":"currency"}
+]
+},
+{"type":"note","text":"Part-year residents and nonresidents file Form 1-NR/PY. Nonresidents who work for a Massachusetts employer pay Massachusetts tax on days worked in Massachusetts; keep a record of days worked in and out of the state. Bring any other state's return."},
+{
+"type":"fields",
+"both":true,
+"rows":[
+{"label":"Days worked inside Massachusetts (nonresidents and part-year residents)","kind":"number"},
+{"label":"Days worked outside Massachusetts, including from home (nonresidents)","kind":"number"}
+]
+},
+{"type":"heading","text":"Millionaire surtax"},
+{
+"type":"fields",
+"rows":[
+{"label":"Expected Massachusetts taxable income for {tax_year} (rough estimate)","kind":"currency","help":"The {ma_surtax_rate} surtax applies to the part over {ma_surtax_threshold}."},
+{"label":"Large one-time income this year (sale of home, business, stock, options, bonus)","help":"Describe it and the approximate amount."},
+{"label":"Massachusetts estimated payments already made for the surtax","kind":"currency","help":"Surtax income usually needs extra estimated payments to avoid a penalty."},
+{"label":"Married: would you consider filing separately if it lowers the surtax?","kind":"yesno","help":"Massachusetts requires the same filing status as federal, so this affects both returns."}
+]
+},
+{"type":"heading","text":"Health coverage (Schedule HC)"},
+{
+"type":"table",
+"id":"ma_hc",
+"rows":4,
+"columns":[
+{"name":"Person (18 or older)","width":22},
+{"name":"Insurer or employer plan","width":26},
+{"name":"Months covered in {tax_year}","kind":"number","width":12},
+{"name":"Form MA 1099-HC received?","kind":"choice","width":14,"options":["Yes","No","Not sure"]}
+]
+},
+{"type":"note","text":"Gaps of more than 3 months in a row can mean a penalty unless income is low or you qualify for an appeal. Coverage through the Massachusetts Health Connector also comes with Form 1095-A."},
+{"type":"heading","text":"Income and deductions Massachusetts treats differently"},
+{
+"type":"fields",
+"both":true,
+"rows":[
+{"label":"Short-term capital gains (assets held one year or less)","kind":"currency","help":"Taxed at {ma_stcg_rate}. Already on Investments."},
+{"label":"Massachusetts or federal government pension","kind":"currency","help":"Not taxed by Massachusetts."},
+{"label":"Interest from U.S. Treasury bonds or savings bonds","kind":"currency","help":"Not taxed by Massachusetts."},
+{"label":"Federally tax-exempt interest from bonds of other states","kind":"currency","help":"Added back by Massachusetts."},
+{"label":"Rent paid on your Massachusetts main home","kind":"currency","help":"Half is deductible, up to {ma_rent_cap}."},
+{"label":"Commuter costs: transit passes, E-ZPass tolls, Bluebikes","kind":"currency","help":"Deduction over $150, up to {ma_commuter_max} per person."},
+{"label":"Undergraduate student loan interest paid","kind":"currency","help":"Massachusetts has its own deduction with no income limit."},
+{"label":"Contributions to U Fund or U Plan (Massachusetts 529)","kind":"currency","help":"Deduction up to {ma_529_single} single / {ma_529_joint} joint."},
+{"label":"Age 65 or older at the end of {tax_year}?","kind":"yesno","help":"Extra {ma_age65_exemption} exemption."}
+]
+},
+{"type":"heading","text":"Massachusetts credits"},
+{
+"type":"fields",
+"rows":[
+{"label":"Children under 13, or dependents 65+ or disabled, at the end of {tax_year}","kind":"number","help":"Child and family tax credit: {ma_child_credit} each."},
+{"label":"Senior circuit breaker: property tax + half of water/sewer (owners), or rent paid (renters)","kind":"currency","help":"Age 65+, with income and home value limits. Credit up to {ma_circuit_breaker_max}."},
+{"label":"Assessed value of your home on January 1, {tax_year} (circuit breaker)","kind":"currency"},
+{"label":"Title 5 septic repair costs (and year started)","help":"Credit of 40% of cost, up to {ma_septic_credit_max} over 4 years."},
+{"label":"Lead paint removal or containment costs","kind":"currency","help":"Needs a letter of compliance."},
+{"label":"Solar or wind system cost on your main home","kind":"currency","help":"15% credit up to {ma_solar_credit_max}."},
+{"label":"Does anyone qualify for the federal EITC? (Massachusetts EITC)","kind":"yesno","help":"Massachusetts adds {ma_eitc_pct} of the federal EITC."}
+]
+},
+{"type":"heading","text":"Other Massachusetts items"},
+{
+"type":"fields",
+"rows":[
+{"label":"Online or out-of-state purchases with no Massachusetts sales tax (total price)","kind":"currency","help":"Massachusetts use tax."},
+{"label":"Did any partnership or S corporation you own elect the Massachusetts pass-through entity excise (PTE)?","kind":"yesno","help":"Your K-1 or a separate statement shows your credit."}
+]
+}
+]
+}
+],
+"documents":[
+{"std":"other_state_return","needs":["ma_residency"]},
+{"doc":"Form MA 1099-HC","what":"Massachusetts health coverage statement for each covered adult (for Schedule HC)","from":"Insurer / employer","needs":["ma_health"],"folder":"deductions","match":["1099-hc","1099 hc","ma 1099","health coverage"]},
+{"doc":"Large gain or bonus paperwork (surtax planning)","what":"Closing statement, sale confirmation or bonus statement for big one-time income","from":"Title company / broker / employer","needs":["ma_surtax"],"folder":"investments","match":["surtax","sale confirmation","closing statement","bonus"]},
+{"std":"rent_receipts","needs":["ma_deductions"]},
+{"doc":"Commuter pass and toll statements","what":"Transit pass purchases, E-ZPass statements and bike-share costs","from":"MBTA / E-ZPass / employer","needs":["ma_deductions"],"folder":"deductions","match":["mbta","charliecard","e-zpass","ezpass","commuter"]},
+{"doc":"Form 1098-E","what":"Student loan interest paid","from":"Loan servicer","needs":["ma_deductions"],"folder":"education","match":["1098-e","1098e","student loan interest"]},
+{"std":"plan_529_statements","needs":["ma_deductions"]},
+{"doc":"Circuit breaker records (Schedule CB)","what":"Property tax and water/sewer bills or rent paid, and January 1 assessed value","from":"Town / landlord","needs":["ma_credits"],"folder":"property","match":["schedule cb","circuit breaker","water sewer","assessed value"]},
+{"doc":"Septic, lead paint or solar records","what":"Title 5 certificate of compliance, lead paint letter of compliance, or solar invoice and rebates","from":"Contractor / board of health","needs":["ma_credits","energy"],"folder":"property","match":["title 5","septic","lead paint","solar","mass save"]},
+{"std":"use_tax_receipts","needs":["ma_use_tax"]}
+]
+}

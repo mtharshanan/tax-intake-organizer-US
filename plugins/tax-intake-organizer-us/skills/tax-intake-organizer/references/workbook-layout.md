@@ -26,7 +26,7 @@
 | CA Entities | if CA and `business_entity` | One row per entity: CA return type, $800 annual tax, LLC fee, CA total income, PTE election and credit, 592-B withholding |
 | New York | if NY is set | Residency and statutory resident test, NYC and Yonkers, income NY treats differently, NY credits and college tuition table, STAR, MCTMT and NYC UBT, use tax |
 | NY Workdays | if NY and `ny_residency` / `ny_remote` | One row per job: days in NY, at home, elsewhere, employer-required home office, NY share estimate; other NY-source income |
-| Other state sheets (NJ, CT, AZ, CO, GA, IL, NC, VA, PA, MI, MA, IN, OH, MD, MN, WI, MO, UT, KY, ID, MS, IA, OR, SC, AL, LA, DC) | if that state is set | Residency, income the state treats differently, state credits, use tax, and local tax where the state has it. Each sheet is defined in `config/states/<ST>/<year>.json` in the state's pack; summaries per state are in the repository's `docs/state-modules` |
+| Other state sheets (NJ, CT, AZ, CO, GA, IL, NC, VA, PA, MI, MA, IN, OH, MD, MN, WI, MO, UT, KY, ID, MS, IA, OR, SC, AL, LA, DC) | if that state is set | Residency, income the state treats differently, state credits, use tax, and local tax where the state has it. Each sheet is defined in `config/states/<ST>/<year>.json`; summaries per state are in the repository's `docs/state-modules` |
 | Washington | if WA and `wa_cap_gains` | Capital gains tax: taxable and exempt long-term gains, charity, payments |
 | (none) | no-income-tax state | Start Here shows the state as having no income tax return; a note is on the Limits sheet |
 | State - XX | if a state without a module is set | Placeholder notes table |

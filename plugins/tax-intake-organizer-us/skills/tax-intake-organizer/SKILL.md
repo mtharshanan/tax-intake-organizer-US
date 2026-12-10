@@ -10,7 +10,7 @@ in and sends it with their documents to their preparer. It **collects** informat
 does not calculate tax or give a filing recommendation.
 
 Claude builds the workbook itself with the built-in `xlsx` skill, following
-`references/build-workbook.md`. The plugin ships no scripts; everything is data:
+`references/build-workbook`. The plugin ships no scripts; everything is data:
 
 - **Structure** (questions, sheets, document checklist, folder layout) lives in
   `structure/` (`screening.json`, `sheets.json`, `documents.json`, `folders.json`, and
@@ -31,7 +31,7 @@ Claude builds the workbook itself with the built-in `xlsx` skill, following
 
 **Joining an existing folder?** If the person says "open our tax folder", says they're
 helping someone with their taxes, or pastes a link to a `Tax-<year>` folder that already
-has an organizer, skip the interview and follow `references/helpers.md` ("Open our tax
+has an organizer, skip the interview and follow `references/helpers` ("Open our tax
 folder"). The organizer in the folder is the profile.
 
 Ask in three or four short rounds, not one long list and not one question at a time. Use
@@ -89,7 +89,7 @@ Write a profile JSON (same shape as `examples/sample-profile.json`):
   number of property/business columns and entity rows, and show on the Screening sheet.
 - `rows`: table id → number of blank rows (e.g. `{"w2": 3, "deps": 2}`)
 
-Then build the workbook by following `references/build-workbook.md` step by step:
+Then build the workbook by following `references/build-workbook` step by step:
 load and merge the data, fill placeholders, draw each included sheet, then the
 Screening, Document Checklist, Limits and Start Here sheets. Sheets whose screening
 questions are all "No" are left out; Start Here and the Screening sheet both list them
@@ -102,16 +102,16 @@ Two rules that have caused real bugs:
   with the name always in single quotes (apostrophes doubled) and no `#`. This jumps to
   the tab in Excel and in a converted Google Sheet (an `.xlsx` opened directly in Google
   Sheets doesn't follow any tab link; tell Sheets users to use File > Save as Google
-  Sheets). Never the plain string `"#'<tab>'!A1"` (Google
+  Sheets). Never a plain text link to the tab (Google
   Sheets shows the name but the click goes nowhere) or a `HYPERLINK()` formula.
-- **File links** on Files Received are web addresses: the plain string
-  `cell.hyperlink = "<URL>"` is right there.
+- **File links** on Files Received point outside the workbook: setting the file's
+  web view link directly as the hyperlink is right there.
 - **Optional value fields:** in the year files, every value has `key`, `label` and
   `value`, but `fmt`, `status` and `source` may be missing. No `fmt` = write the value
   as is; no `status` or `source` = leave the cell blank. Never index them directly.
 
 **Rebuilding an organizer the person already filled in** (new plugin version, changed
-counts, an added state): follow `references/build-workbook.md` section 7. Match old
+counts, an added state): follow `references/build-workbook` section 7. Match old
 answers and counts to questions by question text, never by row position; carry typed
 cells only into sheets whose layout is unchanged, and tell the person which sheets
 changed and what was added; carry the checklist's "Have it?" and "Notes" by document
@@ -123,7 +123,7 @@ even if the person offers them. The organizer asks for the last 4 digits only.
 ## Step 3 — Verify
 
 Recalculate with the `xlsx` skill until `total_errors: 0`, then run every check in
-`references/build-workbook.md` section 6 (it lists them all, including the sheet-link
+`references/build-workbook` section 6 (it lists them all, including the sheet-link
 form, Files Received counts, Limits values without `fmt` and rebuild carry-over).
 
 ## Step 4 — Hand off
@@ -146,7 +146,7 @@ that they can say "add a helper" if someone else helps gather documents.
 
 Offer: "Want me to set up a Tax-<year> folder in Google Drive, OneDrive, Dropbox, Box,
 iCloud Drive, or a folder on your computer, save this organizer there, and check your documents as you add them?"
-If yes, follow `references/document-folder.md`. In short:
+If yes, follow `references/document-folder`. In short:
 
 1. Ask which storage and which parent folder. Use the Google Drive connector, the
    Microsoft 365 connector, or local file access (also for a Dropbox, Box or iCloud
@@ -161,16 +161,15 @@ If yes, follow `references/document-folder.md`. In short:
    column, named by form and sender, unsure ones in `09 Unsorted`.
 4. When they say so, list the folder's file names and crosscheck them against the
    needed documents (federal plus state) with the rules in
-   `references/document-folder.md` Step D. Report Received / Missing, files in the wrong
+   `references/document-folder` Step D. Report Received / Missing, files in the wrong
    folder, duplicates, wrong-year files, and unrecognised files, and tick off the
    checklist in the organizer. Then refresh the **Files Received** sheet: one row per
-   file with a link to it (Drive `https://drive.google.com/file/d/<id>/view`, the
-   OneDrive web URL, or a relative path for a local folder), its folder and created
+   file with a link to it (the Drive or OneDrive web view link, or a relative path for a local folder), its folder and created
    date. Keep the person's notes and hand-set Have it? values, add new files, and mark
    vanished files in Notes instead of deleting rows. Tell the person the links only open
    for people who have access to the folder.
 
-**Privacy:** match by file and folder names only. Never open, download, or read an
+**Privacy:** match by file and folder names only. Never open, copy, or read an
 uploaded document unless the person explicitly agrees after you ask, and then report
 only the form type. Files Received holds names, folder paths, links and created dates
 only, never anything read from a document. Never copy numbers, names, SSNs or account numbers out of a
@@ -179,7 +178,7 @@ document. Don't delete, share, or change permissions on any file; ask before mov
 ## Step 6 — Share with a preparer (optional)
 
 When the person says "share with my preparer" (or asks how to send everything), follow
-`references/preparer-handoff.md`: refresh the folder check, write
+`references/preparer-handoff`: refresh the folder check, write
 `00 For your preparer.txt` (show it first), and help them share the folder or, for a
 portal, upload it from an upload list that later lists only new files.
 Any preparer can use it; no plugin is needed on their side.
@@ -187,32 +186,32 @@ Any preparer can use it; no plugin is needed on their side.
 If the folder has a `00 TO-DO from your preparer.xlsx` or the organizer has a
 `Questions from Preparer` sheet, the person's preparer left them a list. Read it when
 they check their folder and lead with the open items. Keep that sheet and any
-`Preparer:` comments when rebuilding the organizer (`build-workbook.md` section 7).
+`Preparer:` comments when rebuilding the organizer (`build-workbook` section 7).
 
 ## Step 7 — Helpers (optional)
 
 When the person says "add a helper" (or wants a spouse or family member to help gather
-documents), follow `references/helpers.md`: confirm each email by reading it back,
+documents), follow `references/helpers`: confirm each email by reading it back,
 share the `Tax-<year>` folder with edit access, write `00 For helpers.txt`, draft an
 invite email for the person to send (never send it), and add the helper to the Helpers
 list on Start Here. There is no limit on the number of helpers. "Remove a helper" takes
 that person's access away and marks them removed on the list. Only the folder's owner
 adds or removes helpers; a helper can do everything else, including folder checks and
 "share with my preparer". Before writing to the organizer in a shared folder, follow
-"Working on the same organizer" in `helpers.md` so nobody's changes are overwritten.
+"Working on the same organizer" in `helpers` so nobody's changes are overwritten.
 
 ## Updating for a new tax year
 
-See `docs/annual-update.md` in the plugin's GitHub repository. A plain inflation update
+See `docs/annual-update` in the plugin's GitHub repository. A plain inflation update
 only touches `config/federal/<year>.json`.
 
 ## Reference files
 
-- `references/build-workbook.md`: building, checking and rebuilding the workbook.
-- `references/workbook-layout.md`: what each sheet collects and how formulas link.
-- `references/document-folder.md`: Tax folder setup, storage, privacy, crosscheck.
-- `references/helpers.md`: helpers, the invite email, joining a folder, shared editing.
-- `references/preparer-handoff.md`: sharing with a preparer, portal uploads, the summary,
+- `references/build-workbook`: building, checking and rebuilding the workbook.
+- `references/workbook-layout`: what each sheet collects and how formulas link.
+- `references/document-folder`: Tax folder setup, storage, privacy, crosscheck.
+- `references/helpers`: helpers, the invite email, joining a folder, shared editing.
+- `references/preparer-handoff`: sharing with a preparer, portal uploads, the summary,
   and the preparer's To-Do list and questions.
-- `references/file-contract.md`: files shared with the optional tax-preparer-assistant
+- `references/file-contract`: files shared with the optional tax-preparer-assistant
   plugin (identical copy in both repositories).

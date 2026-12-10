@@ -2,7 +2,7 @@
 
 `tax-intake-organizer-us` and `tax-intake-organizer-ca` (the client's plugins, for US
 and Canadian returns) and `tax-preparer-assistant` (the preparer's plugin) are
-**independent**. None needs another installed. They work together only through files in
+**independent**. None needs the others. They work together only through files in
 the client's `Tax-<year>` folder, described here. All three repositories keep an
 identical copy of this file. A change to anything below bumps the contract version in
 all of them. "The organizer" below means either client plugin.
@@ -80,7 +80,7 @@ organizer can move cells freely:
 
 Sheets read by **name**: `Taxpayer Info`, `Screening`, `Document Checklist`,
 `Payments & Prior Year`, `Questions for Preparer`, and any table sheet listed in the
-organizer's `references/workbook-layout.md`. Both organizers use these five names. The
+organizer's workbook layout reference. Both organizers use these five names. The
 Canadian organizer's dates are written `yyyy-mm-dd`, and its Limits sheet holds CRA
 values (`Y_rrsp_limit`, `Y_tfsa_limit` ...) instead of IRS ones.
 

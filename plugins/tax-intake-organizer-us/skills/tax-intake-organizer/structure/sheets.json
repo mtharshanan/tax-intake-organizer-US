@@ -1,5 +1,5 @@
 {
-"_about":"Sheets of the federal organizer, in workbook order (state sheets are inserted before 'payments'). See references/build-workbook.md for how each block type is drawn. applies_if: the sheet is left out only when every listed screening answer is 'No'; no applies_if = always included.",
+"_about":"Sheets of the federal organizer, in workbook order (state sheets are inserted before 'payments'). See references/build-workbook for how each block type is drawn. applies_if: the sheet is left out only when every listed screening answer is 'No'; no applies_if = always included.",
 "choice_lists":{"who":["You","Spouse","Joint"],"yesno":["Yes","No"]},
 "sheets":[
 {

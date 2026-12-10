@@ -40,14 +40,14 @@ Only the subfolders this household needs are created (plus Unsorted). Work out t
 like this:
 
 1. **Needed documents**: the checklist rows (federal plus state, merged as in
-   `build-workbook.md` step 1.5) whose `needs` is `always`, or where any listed screening
+   `build-workbook` step 1.5) whose `needs` is `always`, or where any listed screening
    answer is `Yes`, `Not sure`, or unanswered.
 2. **Subfolders**: every `folders.json` folder that holds at least one needed document
    (by the document's `folder` id), plus `unsorted`, in `folders.json` order.
-3. **Start files**: the workbook name is `start_files.workbook` with `{year}` and
-   `{household_name}` filled in (remove `\ / : * ? " < > |` from the name), or
-   `start_files.workbook_no_name` if there's no household name. The guide is
-   `start_files.guide`; its text is `guide_template.lines` joined with newlines, with
+3. **Start files**: the workbook name is the `workbook` entry of `start_files` with `{year}` and
+   `{household_name}` filled in (remove characters that file names can't hold: slashes, colon, asterisk, question mark, quotes, angle brackets, vertical bar), or
+   the `workbook_no_name` entry of `start_files` if there's no household name. The guide is
+   the `guide` entry of `start_files`; its text is the `lines` of `guide_template` joined with newlines, with
    `{year}`, `{household_name}`, `{workbook}` filled in, the "Prepared for" line dropped
    when there's no name, and `{folder_lines}` replaced by one line per subfolder:
    `  <name>: <holds>`.
@@ -62,7 +62,7 @@ ignores it, and Claude can offer to move the workbook up to the root.
 ## Privacy rules (always)
 
 - **Names only by default.** Match documents by file name and folder. Do not open, read,
-  download or preview any document the person uploads.
+  copy or preview any document the person uploads.
 - **Content check is opt-in.** Only if a file can't be recognised from its name, offer
   to look inside. Ask first, in plain words: "I can open the unrecognised files to read
   the form number on the first page. I won't copy any numbers or names from them. OK?"
@@ -76,8 +76,8 @@ ignores it, and Claude can offer to move the workbook up to the root.
   number, or password. The organizer keeps last-4 SSN only.
 - Don't share, move to trash, or change permissions on any file. Create folders and
   upload the organizer only. The only exceptions are sharing the `Tax-<year>` folder
-  when the person asks to share with their preparer (`preparer-handoff.md`) or to add
-  or remove a helper (`helpers.md`), each after the person confirms the email.
+  when the person asks to share with their preparer (`preparer-handoff`) or to add
+  or remove a helper (`helpers`), each after the person confirms the email.
 - Folder names, the organizer, and the `00` guide and summary files are the only
   things Claude writes.
 
@@ -90,8 +90,8 @@ available:
 
 | Target | Needs | If missing |
 |---|---|---|
-| Google Drive | Google Drive connector | Offer to install it, or offer the local option. A Drive-synced folder on the computer works as a local folder too. |
-| OneDrive | Microsoft 365 connector | Offer to install it, or offer the local option. A OneDrive-synced folder on the computer works as a local folder too. |
+| Google Drive | Google Drive connector | Suggest connecting it, or offer the local option. A Drive-synced folder on the computer works as a local folder too. |
+| OneDrive | Microsoft 365 connector | Suggest connecting it, or offer the local option. A OneDrive-synced folder on the computer works as a local folder too. |
 | Dropbox, Box, iCloud Drive | The service's synced folder on this computer, with Claude running there (desktop app or Claude Code) and file access to it. No connector is used. | Not on this computer, or Claude on the web or a phone: say the folder must be synced to the computer Claude runs on (the service's desktop app), or offer another target. |
 | Local folder | File access to that folder (Cowork folder access, or Claude Code's working directory) | Ask the person to grant access to the parent folder. If no file access at all, give them the folder list to create by hand, and crosscheck from a list of file names they paste. |
 
@@ -104,13 +104,12 @@ Work out the plan as described under "Folder layout" above.
 
 **Local folder** (file access to the parent folder; also a Dropbox, Box or iCloud Drive folder)
 
-For a synced service, find its folder: Dropbox in `~/Dropbox` or
-`~/Library/CloudStorage/Dropbox*`; Box in `~/Box` or `~/Library/CloudStorage/Box-Box`;
-iCloud Drive in `~/Library/Mobile Documents/com~apple~CloudDocs` (Mac) or
-`~/iCloudDrive` (Windows). Ask if none or several match, then ask for access to that
+For a synced service, find its folder: the Dropbox, Box or iCloud Drive folder in the
+person's home folder, or under the Mac's cloud storage folder in the user Library
+(iCloud Drive on a Mac is under Mobile Documents). Ask if none or several match, then ask for access to that
 folder. Tell them files they add from the phone app or website sync here, and to keep
-`Tax-<year>` downloaded (Dropbox "Make available offline", Box "Make available offline",
-iCloud "Keep Downloaded"), or the organizer can't be updated after a check.
+`Tax-<year>` stored on the computer (Dropbox "Make available offline", Box "Make available offline",
+iCloud "Keep on this device"), or the organizer can't be updated after a check.
 
 Create `Tax-<year>` under the parent, then each planned subfolder. Write the guide file
 and save the organizer in the `Tax-<year>` root under the START HERE name, and a
@@ -119,25 +118,22 @@ alone; never overwrite.
 
 **Google Drive or OneDrive** (Google Drive or Microsoft 365 connector)
 
-1. Find the parent folder by name (Drive: search `mimeType =
-   'application/vnd.google-apps.folder'` and `title contains '<name>'`; OneDrive: folder
-   search, noting drive id and item id), or use the root (`root` in Drive). Confirm with
-   the person if there's more than one match.
-2. Create `Tax-<year>`, then each subfolder, reusing any that exist (Drive: mime type
-   `application/vnd.google-apps.folder` with the parent id; OneDrive: one level per call,
-   conflict behavior `fail`, then look up and reuse).
-3. Upload into the `Tax-<year>` folder itself: the organizer `.xlsx` under the START
-   HERE name, and the guide as `start_files.guide` with the guide text as content (and
-   optionally each "What goes here" text). Drive: content type
-   `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet` for the
-   organizer, `text/plain` for text files, `disableConversionToGoogleType: true`, so
-   both stay Excel and .txt. OneDrive: base64 (well under its 1 MB upload limit); never
-   `replace` an existing file without asking.
-4. Drive only: if the person prefers a Google Sheet, upload the organizer with
-   conversion on and tell them conditional colors and some data validation may look
-   different. Either way, the Start Here and Screening links jump to tabs only in Excel
-   or a converted Google Sheet, not an `.xlsx` opened directly in Google Sheets
-   (`build-workbook.md`, "Internal links"); the Files Received links work in both.
+1. Find the parent folder by name with the connector's search, limited to folders (on
+   OneDrive, note the drive and item ids), or use the top of their Drive or OneDrive.
+   Confirm with the person if there's more than one match.
+2. Create `Tax-<year>`, then each subfolder inside it, reusing any that already exist
+   (OneDrive creates one level per call; if a folder exists, look it up and reuse it).
+3. Save into the `Tax-<year>` folder itself: the organizer under the START HERE name,
+   and the guide (named by the `guide` entry of `start_files`) with the guide text as its content (and
+   optionally each "What goes here" text). On Drive, turn Google conversion off so the
+   organizer stays an Excel file and the guide stays a plain text file. On OneDrive,
+   send the file content encoded as the connector asks (the organizer is well under its
+   size limit). Never replace an existing file without asking.
+4. Drive only: if the person prefers a Google Sheet, save the organizer with conversion
+   on and tell them conditional colors and some data validation may look different.
+   Either way, the Start Here and Screening sheet names jump to their tabs only in Excel
+   or a converted Google Sheet, not in an Excel file opened directly in Google Sheets
+   (`build-workbook`, "Internal links"); the Files Received entries work in both.
 
 Give the person a link to the new folder and tell them to open the READ ME FIRST guide
 and the START HERE workbook at the top of it.
@@ -157,18 +153,17 @@ Tell the person, briefly:
 ## Step D: Crosscheck
 
 **1. List the files** (names, folders, sizes, created dates, web links and who added
-each file, only; never download or read content):
+each file, only; never copy or read content):
 
 - Local folder (synced ones too): list every file under `Tax-<year>`, as paths relative
   to it. An online-only placeholder still counts as received.
-- Google Drive: list each subfolder (search `parentId = '<subfolder id>'`, content
-  snippets excluded) and the root. Keep each file's id (link:
-  `https://drive.google.com/file/d/<id>/view`), created time, and owner display name
-  and email when the listing has them (a file a helper uploads is owned by the helper).
-- OneDrive: read each folder's listing. Keep each item's web URL, created time and
-  `createdBy` display name and email.
+- Google Drive: list the files inside each subfolder and the root, without
+  content snippets. Keep each file's id and its web view link, created time, and owner
+  display name and email when the listing has them (a file a helper uploads is owned by the helper).
+- OneDrive: read each folder's listing. Keep each item's web link, created time and
+  the creator's display name and email.
 
-Skip: files in `ignore_files` (`folders.json`), names starting with `.` or `~$`, the
+Skip: files in `ignore_files` (`folders.json`), names starting with a dot, Office lock files (tilde-dollar prefix), the
 START HERE workbook, the READ ME FIRST guide, `00 For helpers.txt`,
 `00 For your preparer.txt`, `00 Upload list for your preparer.txt` and
 `00 TO-DO from your preparer.xlsx` in the root, and anything inside an old
@@ -208,12 +203,12 @@ Checklist, for each Received document set Have it? to `Yes` when it is blank, `N
 and if Notes is blank write `Found <n> file(s) in Tax folder`. Never overwrite the
 person's own Notes.
 
-Then refresh the **Files Received** sheet (`build-workbook.md` section 5), matching
-existing rows by link (Drive file id, OneDrive item URL, or local path), not by row:
+Then refresh the **Files Received** sheet (`build-workbook` section 5), matching
+existing rows by link (Drive file id, OneDrive item link, or local path), not by row:
 
 - A file already listed: update Checklist document, File name, Folder and the link if
   the file was renamed or moved; keep the person's Notes. Fill Added by if it's blank.
-- Added by (column F, `build-workbook.md` section 5): the name of who added the file,
+- Added by (column F, `build-workbook` section 5): the name of who added the file,
   from the listing, using the Start Here Helpers list name when the email matches.
   Blank when the listing doesn't say. Never write an email address there.
 - A new file: add a row (keep rows grouped in Document Checklist order, then `Not on
@@ -228,16 +223,16 @@ sheet gets links, tell the person: "The links in Files Received open each file f
 anyone who already has access to your Tax folder. Your preparer can use them once you
 share the folder with them; nobody else can."
 
-For a cloud folder, download the workbook, update it, and upload it back as a new
+For a cloud folder, open the workbook, update it, and upload it back as a new
 version of the same file. Others may have the folder too (a preparer or helpers): note
-the workbook's modified time when downloading, check it again just before uploading,
-and if it changed, download the newer copy and redo the update on it. Never upload over
-a newer version (`helpers.md`, "Working on the same organizer").
+the workbook's modified time when opening it, check it again just before uploading,
+and if it changed, open the newer copy and redo the update on it. Never upload over
+a newer version (`helpers`, "Working on the same organizer").
 
 ## Step E: Report
 
 If the root has a `00 TO-DO from your preparer.xlsx` with open items, start with
-those (`preparer-handoff.md`). Then lead with the count ("19 of 26 documents are in; 7 are missing"), then:
+those (`preparer-handoff`). Then lead with the count ("19 of 26 documents are in; 7 are missing"), then:
 
 - **Missing**: each document and which subfolder it goes in.
 - **In the wrong folder**: offer to move them (local: move the file; Drive/OneDrive: ask
@@ -263,4 +258,4 @@ added 2." Use names, not emails. Skip it when everyone's files are the person's 
 the listing doesn't say.
 
 The person can re-run the check any time ("check my tax folder again"). A helper can
-too ("check our tax folder"); see `helpers.md`.
+too ("check our tax folder"); see `helpers`.

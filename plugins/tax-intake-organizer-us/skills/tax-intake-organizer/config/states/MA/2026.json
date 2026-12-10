@@ -18,8 +18,8 @@
 {"key":"ma_commuter_max","label":"Commuter deduction (transit passes, tolls) maximum","value":750,"fmt":"currency","status":"statutory","source":"M.G.L. c. 62 §3(B)(a)(13)"},
 {"key":"ma_circuit_breaker_max","label":"Senior circuit breaker credit maximum","value":2890,"fmt":"currency","status":"verified","source":"2026 Schedule CB (DOR draft, Nov 5, 2026): $2,890"},
 {"key":"ma_eitc_pct","label":"Massachusetts EITC (share of federal EITC)","value":0.4,"fmt":"percent","status":"statutory","source":"M.G.L. c. 62 §6(h)"},
-{"key":"ma_529_single","label":"U.Fund / U.Plan 529 deduction: single","value":1000,"fmt":"currency","status":"statutory","source":"M.G.L. c. 62 §3(B)(a)(11)"},
-{"key":"ma_529_joint","label":"U.Fund / U.Plan 529 deduction: joint","value":2000,"fmt":"currency","status":"statutory","source":"M.G.L. c. 62 §3(B)(a)(11)"},
+{"key":"ma_529_single","label":"U Fund / U Plan 529 deduction: single","value":1000,"fmt":"currency","status":"statutory","source":"M.G.L. c. 62 §3(B)(a)(11)"},
+{"key":"ma_529_joint","label":"U Fund / U Plan 529 deduction: joint","value":2000,"fmt":"currency","status":"statutory","source":"M.G.L. c. 62 §3(B)(a)(11)"},
 {"key":"ma_solar_credit_max","label":"Residential renewable energy (solar, wind) credit maximum","value":1000,"fmt":"currency","status":"statutory","source":"M.G.L. c. 62 §6(d); 15% of cost"},
 {"key":"ma_septic_credit_max","label":"Title 5 septic repair credit maximum (spread over 4 years)","value":6000,"fmt":"currency","status":"statutory","source":"M.G.L. c. 62 §6(j)"}
 ],
@@ -28,7 +28,7 @@
 {"id":"ma_residency","q":"Were you a Massachusetts resident for only part of {tax_year}, or did you earn Massachusetts income (including working for a Massachusetts employer) while living in another state?","sheet":"ma","help":"Part-year residents and nonresidents file Form 1-NR/PY."},
 {"id":"ma_surtax","q":"Could your {tax_year} taxable income be over {ma_surtax_threshold}, including a large one-time gain such as selling a home, business or stock?","sheet":"ma","help":"The {ma_surtax_rate} millionaire surtax."},
 {"id":"ma_health","q":"Did you, your spouse or dependents age 18+ have health insurance while living in Massachusetts?","sheet":"ma","help":"Form MA 1099-HC from your insurer or employer is needed for Schedule HC."},
-{"id":"ma_deductions","q":"Did you rent your Massachusetts home, buy transit passes or pay tolls to commute, pay student loan interest, or contribute to a U.Fund or U.Plan 529?","sheet":"ma","help":"Massachusetts deductions that federal doesn't have."},
+{"id":"ma_deductions","q":"Did you rent your Massachusetts home, buy transit passes or pay tolls to commute, pay student loan interest, or contribute to a U Fund or U Plan 529?","sheet":"ma","help":"Massachusetts deductions that federal doesn't have."},
 {"id":"ma_credits","q":"Are you 65 or older and own or rent your home (circuit breaker), have children under 13 or a dependent 65+ or disabled, or did you install solar or repair a septic system or lead paint?","sheet":"ma","help":"Senior circuit breaker, child and family tax credit, and home credits."},
 {"id":"ma_use_tax","q":"Did you buy items online or out of state without paying Massachusetts sales tax?","sheet":"ma","help":"Massachusetts use tax is reported on Form 1."}
 ],
@@ -94,7 +94,7 @@
 {"label":"Rent paid on your Massachusetts main home","kind":"currency","help":"Half is deductible, up to {ma_rent_cap}."},
 {"label":"Commuter costs: transit passes, E-ZPass tolls, Bluebikes","kind":"currency","help":"Deduction over $150, up to {ma_commuter_max} per person."},
 {"label":"Undergraduate student loan interest paid","kind":"currency","help":"Massachusetts has its own deduction with no income limit."},
-{"label":"Contributions to U.Fund or U.Plan (Massachusetts 529)","kind":"currency","help":"Deduction up to {ma_529_single} single / {ma_529_joint} joint."},
+{"label":"Contributions to U Fund or U Plan (Massachusetts 529)","kind":"currency","help":"Deduction up to {ma_529_single} single / {ma_529_joint} joint."},
 {"label":"Age 65 or older at the end of {tax_year}?","kind":"yesno","help":"Extra {ma_age65_exemption} exemption."}
 ]
 },

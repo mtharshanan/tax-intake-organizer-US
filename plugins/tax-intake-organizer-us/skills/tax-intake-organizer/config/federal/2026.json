@@ -12,7 +12,7 @@
 {"key":"std_ded_add_married","label":"Additional std. deduction, 65+ or blind (married, each)","value":1650,"fmt":"currency","status":"verified","source":"Rev. Proc. 2025-32"},
 {"key":"std_ded_add_unmarried","label":"Additional std. deduction, 65+ or blind (single/HoH)","value":2050,"fmt":"currency","status":"verified","source":"Rev. Proc. 2025-32"},
 {"key":"senior_deduction","label":"Senior deduction per person age 65+ (2025-2028)","value":6000,"fmt":"currency","status":"statutory","source":"OBBBA sec. 70103; phases out above $75k / $150k MAGI"},
-{"key":"salt_cap","label":"State and local tax (SALT) deduction cap","value":40400,"fmt":"currency","status":"statutory","source":"OBBBA: $40,000 for 2025, +1%/yr; half for MFS; phases down above ~$505,000 MAGI"},
+{"key":"salt_cap","label":"State and local tax (SALT) deduction cap","value":40400,"fmt":"currency","status":"statutory","source":"OBBBA: $40,000 for 2025, +1%/yr; half for MFS; phases down above about $505,000 MAGI"},
 {"key":"mortgage_debt_limit","label":"Mortgage interest: acquisition debt limit","value":750000,"fmt":"currency","status":"statutory","source":"IRC 163(h), made permanent by OBBBA ($375k MFS)"},
 {"key":"charity_nonitemizer_single","label":"Charitable deduction without itemizing (single)","value":1000,"fmt":"currency","status":"statutory","source":"OBBBA, starts 2026 (cash gifts to public charities)"},
 {"key":"charity_nonitemizer_mfj","label":"Charitable deduction without itemizing (joint)","value":2000,"fmt":"currency","status":"statutory","source":"OBBBA, starts 2026"},

@@ -29,7 +29,7 @@
 {"id":"charity","q":"Did you give money or goods to charity?","sheet":"charity"},
 {"id":"gifts","q":"Did you give any one person more than {gift_exclusion} in cash or property, or pay someone's tuition or medical bills directly?","sheet":"gifts","help":"Gifts to family count, including 529 contributions, help with a down payment, and forgiven loans. Receiving a gift is not taxable income."},
 {"id":"medical","q":"Did you have large medical or dental bills not covered by insurance?","sheet":"health"},
-{"id":"marketplace","q":"Did you have health insurance through the Marketplace (HealthCare.gov or a state exchange, Form 1095-A)?","sheet":"health"},
+{"id":"marketplace","q":"Did you have health insurance through the Marketplace (the federal or a state exchange, Form 1095-A)?","sheet":"health"},
 {"id":"ira_contrib","q":"Did you contribute to a traditional or Roth IRA, or convert to a Roth?","sheet":"retirement_hsa"},
 {"id":"hsa","q":"Did you have a Health Savings Account (HSA) or a high-deductible health plan?","sheet":"retirement_hsa"},
 {"id":"trump_account","q":"Do you have a child born 2025-2028, or want to open a Trump account for a child?","sheet":"retirement_hsa"},

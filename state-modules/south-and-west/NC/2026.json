@@ -3,12 +3,12 @@
 "name":"North Carolina",
 "tax_year":2026,
 "values":[
-{"key":"nc_rate","label":"North Carolina income tax rate (flat)","value":0.0399,"fmt":"percent","status":"statutory","source":"G.S. 105-153.7 (3.99% for 2026)"},
-{"key":"nc_std_single","label":"NC standard deduction: single / MFS","value":12750,"fmt":"currency","status":"statutory","source":"G.S. 105-153.5"},
-{"key":"nc_std_joint","label":"NC standard deduction: joint / surviving spouse","value":25500,"fmt":"currency","status":"statutory","source":"G.S. 105-153.5"},
-{"key":"nc_std_hoh","label":"NC standard deduction: head of household","value":19125,"fmt":"currency","status":"statutory","source":"G.S. 105-153.5"},
-{"key":"nc_mortgage_property_cap","label":"NC itemized: mortgage interest + property tax combined cap","value":20000,"fmt":"currency","status":"statutory","source":"G.S. 105-153.5(a)(2)"},
-{"key":"nc_child_deduction_max","label":"NC child deduction, per child (by income)","value":3000,"fmt":"currency","status":"statutory","source":"G.S. 105-153.5(a1)"}
+{"key":"nc_rate","label":"North Carolina income tax rate (flat)","value":0.0399,"fmt":"percent","status":"statutory","source":"NC General Statutes 105-153.7 (3.99% for 2026)"},
+{"key":"nc_std_single","label":"NC standard deduction: single / MFS","value":12750,"fmt":"currency","status":"statutory","source":"NC General Statutes 105-153.5"},
+{"key":"nc_std_joint","label":"NC standard deduction: joint / surviving spouse","value":25500,"fmt":"currency","status":"statutory","source":"NC General Statutes 105-153.5"},
+{"key":"nc_std_hoh","label":"NC standard deduction: head of household","value":19125,"fmt":"currency","status":"statutory","source":"NC General Statutes 105-153.5"},
+{"key":"nc_mortgage_property_cap","label":"NC itemized: mortgage interest + property tax combined cap","value":20000,"fmt":"currency","status":"statutory","source":"NC General Statutes 105-153.5(a)(2)"},
+{"key":"nc_child_deduction_max","label":"NC child deduction, per child (by income)","value":3000,"fmt":"currency","status":"statutory","source":"NC General Statutes 105-153.5(a1)"}
 ],
 "notes":["North Carolina: flat {nc_rate} rate starting from federal AGI. Social Security isn't taxed by North Carolina.","NC itemized deductions cap mortgage interest plus property tax at {nc_mortgage_property_cap} combined.","Energy: North Carolina's renewable energy tax credit expired in 2015, so there is no state solar credit for {tax_year}. Utility rebates (for example Duke Energy PowerPair) generally follow the federal treatment."],
 "screening":[

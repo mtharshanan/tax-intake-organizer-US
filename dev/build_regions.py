@@ -1,28 +1,29 @@
 #!/usr/bin/env python3
-"""Generate the regional editions of the Claude plugin from the core plugin and state-modules/.
+"""Generate the state-pack plugins from state-modules/.
 
-Not shipped. The plugin directory refuses a plugin with too much text to check, so the
-Claude plugin comes as:
+Not shipped. The plugin directory refuses a plugin with too much text to check (a
+302 kB core-plus-region edition was refused; the 175 kB core passed), so the Claude
+plugin comes as:
 
   plugins/tax-intake-organizer-us/            core: federal, WA, no-income-tax states
-  plugins/tax-intake-organizer-us-<region>/   core + that region's states (generated)
+  plugins/tax-intake-organizer-us-<region>/   data-only state pack (generated)
 
-Edit the core plugin and state-modules/<region>/<ST>/<year>.json, then run this script.
-Never edit a regional plugin by hand: run_tests.py fails when one is out of date.
+Edit state-modules/<region>/<ST>/<year>.json, then run this script. Never edit a pack by
+hand: run_tests.py fails when one is out of date.
 
   python3 dev/build_regions.py           # rewrite plugins/tax-intake-organizer-us-<region>/
-  python3 dev/build_regions.py --check   # exit 1 if any regional plugin is out of date
+  python3 dev/build_regions.py --check   # exit 1 if any state pack is out of date
 """
 import argparse
 import json
 import os
 import shutil
+import textwrap
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, ".."))
 CORE = os.path.join(ROOT, "plugins", "tax-intake-organizer-us")
-CORE_SKILL_DIR = os.path.join("skills", "tax-intake-organizer")
 STATES = os.path.join(ROOT, "state-modules")
 
 NAMES = {
@@ -61,107 +62,71 @@ def state_codes_on_disk(region):
     return sorted(x for x in os.listdir(d) if os.path.isdir(os.path.join(d, x)))
 
 
-def replace_once(text, old, new, where):
-    if text.count(old) != 1:
-        sys.exit(f"build_regions: expected one {old[:50]!r} in {where}")
-    return text.replace(old, new)
-
-
-def regional_state_sections(region):
-    label, codes = REGIONS[region]
-    others = "\n".join(f"  - **{plugin_name(r)}**: {', '.join(REGIONS[r][1])}"
-                       for r in REGIONS if r != region)
-    return f"""- **State sections** are one file per state per year, `config/states/<ST>/<year>.json`.
-  This edition holds the {label} states, WA (capital gains tax only) and
-  `config/states/no_income_tax/<year>.json` (no state sheet, only a note). Its
-  regional states: {", ".join(codes)}.
-  The other 2026 modules are in the other regional editions of this organizer:
-{others}
-
-  For a state with no file here (someone who moved or worked in another region), use the
-  regional edition that has it if it's available; otherwise tell the person which one to
-  add from Claude's plugin directory. If they'd rather go on now, build with a placeholder
-  state sheet and offer a rebuild later. A state in no edition also gets a placeholder
-  sheet; say so. PA, MI, IN, OH, MD, MO, KY, OR and AL sheets also collect local tax.
-
-"""
-
-
 def build(region):
-    """Return {relative path: bytes} for one regional plugin."""
+    """Return {relative path: bytes} for one state pack: a data-only plugin whose skill
+    holds the region's config/states/<ST>/<year>.json for the core organizer to read."""
     label, codes = REGIONS[region]
     on_disk = state_codes_on_disk(region)
     if on_disk != sorted(codes):
         sys.exit(f"build_regions: state-modules/{region} has {on_disk}, expected {sorted(codes)}")
     name = plugin_name(region)
-    skill_dir = os.path.join("skills", name)
+    skill_dir = f"skills/{name}"
+    states = words(codes)
     files = {}
-    for dp, _, fs in os.walk(CORE):
-        for f in sorted(fs):
-            p = os.path.join(dp, f)
-            rel = os.path.relpath(p, CORE)
-            if rel.startswith(CORE_SKILL_DIR + os.sep):
-                rel = os.path.join(skill_dir, rel[len(CORE_SKILL_DIR) + 1:])
-            with open(p, "rb") as fh:
-                files[rel.replace(os.sep, "/")] = fh.read()
     for st in codes:
         for dp, _, fs in os.walk(os.path.join(STATES, region, st)):
             for f in sorted(fs):
                 p = os.path.join(dp, f)
-                rel = os.path.join(skill_dir, "config", "states",
-                                   os.path.relpath(p, os.path.join(STATES, region)))
+                rel = f"{skill_dir}/config/states/" + os.path.relpath(
+                    p, os.path.join(STATES, region)).replace(os.sep, "/")
                 with open(p, "rb") as fh:
-                    files[rel.replace(os.sep, "/")] = fh.read()
+                    files[rel] = fh.read()
+    with open(os.path.join(CORE, "LICENSE"), "rb") as fh:
+        files["LICENSE"] = fh.read()
+    with open(os.path.join(CORE, ".claude-plugin", "plugin.json"), encoding="utf-8") as fh:
+        core = json.load(fh)
+    pj = {
+        "name": name,
+        "displayName": f"Tax Intake Organizer (US): {DISPLAY[region]}",
+        "description": (f"State pack for the Tax Intake Organizer (US): adds the {label} state "
+                        f"modules ({states}) so the organizer builds each state's sheet, screening "
+                        "questions, document checklist and reference values. Use it together "
+                        "with the tax-intake-organizer-us plugin."),
+        "version": core["version"],
+        "author": core["author"],
+        "license": core["license"],
+        "keywords": ["tax", "tax-organizer", "state-tax"]
+                    + [NAMES[c].replace("the ", "").lower().replace(" ", "-") for c in codes],
+    }
+    files[".claude-plugin/plugin.json"] = (json.dumps(pj, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+    intro = textwrap.fill(f"State pack for the Tax Intake Organizer (US). It holds the state "
+                          f"modules for {states}.", 88)
+    files["README.md"] = (f"# Tax Intake Organizer (US): {DISPLAY[region]}\n\n{intro}\n\n"
+                          "It does nothing on its own: use it with the tax-intake-organizer-us plugin, which builds\n"
+                          "the organizer and reads these state files when the household lives or works in one of\n"
+                          "these states. Both are listed in Claude's plugin directory.\n").encode("utf-8")
+    body = textwrap.fill(f"Data only. This skill holds the state modules for {states}: one file per "
+                         f"state per year, `config/states/<ST>/<year>.json` in this skill's folder "
+                         f"(codes: {', '.join(codes)}).", 88)
+    files[f"{skill_dir}/SKILL.md"] = f"""---
+name: {name}
+description: State data for the US tax intake organizer ({label} states: {states}). Use only together with the tax-intake-organizer skill, when it builds, rebuilds or checks a tax organizer for a household that lived or worked in one of these states.
+---
 
-    sk = f"{skill_dir}/SKILL.md".replace(os.sep, "/")
-    s = files[sk].decode("utf-8")
-    s = replace_once(s, "\nname: tax-intake-organizer\n", f"\nname: {name}\n", "SKILL")
-    s = replace_once(s, "\ndescription: Build a personalized tax organizer",
-                     f"\ndescription: {label} edition, with state sections for "
-                     f"{', '.join(codes)}. Build a personalized tax organizer", "SKILL")
-    s = replace_once(s, " against the checklist (received, missing, misplaced, duplicates),",
-                     " against the checklist,", "SKILL")
-    s = replace_once(s, "tax organizer (intake workbook) in Excel", "tax organizer in Excel", "SKILL")
-    s = replace_once(s, "# Tax Intake Organizer\n",
-                     f"# Tax Intake Organizer ({label} edition)\n", "SKILL")
-    a, b = s.index("- **State sections**"), s.index("## Step 1")
-    s = s[:a] + regional_state_sections(region) + s[b:]
-    files[sk] = s.encode("utf-8")
+# Tax Intake Organizer (US): {DISPLAY[region]}
 
-    h = f"{skill_dir}/references/helpers.md".replace(os.sep, "/")
-    files[h] = replace_once(files[h].decode("utf-8"), "add the tax-intake-organizer-us plugin",
-                            f"add the {name} plugin", "helpers").encode("utf-8")
+{body}
 
-    r = f"{skill_dir}/config/states/README.md".replace(os.sep, "/")
-    files[r] = (f"State modules for this edition: {', '.join(codes)}, and WA (capital gains tax\n"
-                "only). no_income_tax/<year>.json lists states with no income tax (no sheet, only a\n"
-                "note). See the SKILL file, \"State sections\", for the other regional editions.\n"
-                ).encode("utf-8")
+When the tax-intake-organizer skill builds, rebuilds or checks an organizer and the
+household's home state or one of its other states is in this list, read that state's
+file from this skill's folder and use it exactly as the organizer's build reference
+describes for a state module (the `std` documents it names are in the organizer's
+`structure/state-documents.json`). If no file exists for the tax year, the organizer
+adds a placeholder state sheet; say so.
 
-    pj = json.loads(files[".claude-plugin/plugin.json"])
-    out = {}
-    for k, v in pj.items():
-        if k == "name":
-            v = name
-        elif k == "displayName":
-            v = f"Tax Intake Organizer (US): {DISPLAY[region]}"
-        elif k == "description":
-            v = (f"{label} edition: the full Tax Intake Organizer (US) with the state sections "
-                 f"for {words(codes)}. " + v)
-        elif k == "keywords":
-            v = v + [NAMES[c].replace("the ", "").lower().replace(" ", "-") for c in codes]
-        out[k] = v
-    files[".claude-plugin/plugin.json"] = (json.dumps(out, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
-
-    files["README.md"] = f"""# Tax Intake Organizer (US): {label} edition
-
-Builds a personalized Excel tax organizer and document checklist for federal and state
-returns, with the state sections for {words(codes)}, and optionally sets up and checks a
-Tax folder in Google Drive, OneDrive, Dropbox, Box, iCloud Drive, or a local folder.
-
-It is listed in Claude's plugin directory, with an edition for each region and a core
-edition for states with no income tax. The full description, usage notes and privacy
-policy are on the plugin's homepage, listed in its directory entry.
+Don't build anything from this skill alone. If the tax-intake-organizer skill isn't
+available, tell the person it's needed (tax-intake-organizer-us in Claude's plugin
+directory).
 """.encode("utf-8")
     return files
 

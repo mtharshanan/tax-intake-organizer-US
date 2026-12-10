@@ -16,9 +16,9 @@ Where the files live: WA and `no_income_tax` in the core plugin,
 `plugins/tax-intake-organizer-us/skills/tax-intake-organizer/config/states/`; every other
 state in `state-modules/<region>/<ST>/<year>.json` (northeast: NY NJ CT PA MA MD VA DC;
 midwest: MI IN OH IL WI MN MO IA KY; south-and-west: CA OR AZ CO UT ID GA NC SC AL MS LA).
-`dev/build_regions.py` copies the core plus each region into the regional plugins
+`dev/build_regions.py` turns each region into a data-only state-pack plugin,
 `plugins/tax-intake-organizer-us-<region>/`; run it after any change, and add a new state
-to a region in `REGIONS` there.
+to a region in `REGIONS` there. Keep each pack well under 175 KiB.
 It uses the same schema as the files in `structure/`, so adding a state is a data change only.
 
 ```json

@@ -12,7 +12,13 @@ Missouri (`MD`, `MN`, `WI`, `MO`), Utah, Kentucky, Idaho, Mississippi, Iowa (`UT
 plus `other_states`, and adds each one's module in that order (see `build-workbook.md`).
 
 A state module is one JSON file per state per year: `config/states/<ST>/<year>.json`.
-Paths here are relative to `plugins/tax-intake-organizer-us/skills/tax-intake-organizer/`.
+Paths here are relative to the skill folder of the plugin that holds the state:
+`plugins/tax-intake-organizer-us/skills/tax-intake-organizer/` for WA and
+`no_income_tax`, otherwise the state pack
+`plugins/tax-intake-organizer-us-<pack>/skills/tax-intake-organizer-us-<pack>/`
+(northeast: NY NJ CT PA MA MD VA DC; midwest: MI IN OH IL WI MN MO IA KY;
+south-and-west: CA OR AZ CO UT ID GA NC SC AL MS LA). A new state goes in the pack for
+its region; keep each pack under the size budget in `dev/run_tests.py`.
 It uses the same schema as the files in `structure/`, so adding a state is a data change only.
 
 ```json

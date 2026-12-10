@@ -16,6 +16,7 @@ Usage:
 When this file and build-workbook.md disagree, build-workbook.md wins: fix this file.
 """
 import argparse
+import glob
 import datetime as dt
 import json
 import os
@@ -30,7 +31,19 @@ from openpyxl.worksheet.datavalidation import DataValidation
 from openpyxl.worksheet.hyperlink import Hyperlink
 from openpyxl.utils import get_column_letter as L
 
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "plugins", "tax-intake-organizer-us", "skills", "tax-intake-organizer")
+PLUGINS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "plugins")
+ROOT = os.path.join(PLUGINS, "tax-intake-organizer-us", "skills", "tax-intake-organizer")
+# State packs: separate plugins whose skill folders hold more config/states/<ST>/<year>.json.
+PACKS = sorted(glob.glob(os.path.join(PLUGINS, "tax-intake-organizer-us-*", "skills", "*")))
+ROOTS = [ROOT] + PACKS
+
+
+def find(rel):
+    """Path of rel in the core skill or the first state pack that has it (core if none)."""
+    for r in ROOTS:
+        if os.path.exists(os.path.join(r, rel)):
+            return os.path.join(r, rel)
+    return os.path.join(ROOT, rel)
 
 NAVY = "1F3864"
 thin = Side(style="thin", color="BFBFBF")
@@ -53,7 +66,7 @@ NUMFMT = {"currency": '"$"#,##0;[Red]-"$"#,##0', "percent": "0.0#%", "date": "mm
 
 
 def load(rel):
-    with open(os.path.join(ROOT, rel)) as f:
+    with open(find(rel)) as f:
         return json.load(f)
 
 
@@ -76,7 +89,7 @@ def load_modules(year, codes):
     nit = load(f"config/states/no_income_tax/{year}.json")
     mods, warnings = [], []
     for st in codes:
-        p = os.path.join(ROOT, f"config/states/{st}/{year}.json")
+        p = find(f"config/states/{st}/{year}.json")
         if os.path.exists(p):
             mods.append(expand_std_docs(load(f"config/states/{st}/{year}.json")))
         elif st in nit["states"]:

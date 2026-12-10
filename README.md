@@ -76,6 +76,20 @@ solar and geothermal credit (Form IT-255), and Colorado's heat pump and EV credi
 
 ## Supported years and states
 
+State modules come in three **state packs**, separate plugins you add next to the
+organizer (the plugin directory limits how much text one plugin can hold):
+
+| State pack | States |
+|---|---|
+| `tax-intake-organizer-us-northeast` | NY, NJ, CT, PA, MA, MD, VA, DC |
+| `tax-intake-organizer-us-midwest` | MI, IN, OH, IL, WI, MN, MO, IA, KY |
+| `tax-intake-organizer-us-south-and-west` | CA, OR, AZ, CO, UT, ID, GA, NC, SC, AL, MS, LA |
+
+Washington (capital gains tax) and the no-income-tax states are in the main plugin. If
+your state's pack isn't added, Claude says which one to add and can build with a
+placeholder state sheet in the meantime. The Gemini, Copilot and Agensi editions include
+every state.
+
 - Federal: tax year 2026
 - States: California; New York, New Jersey and Connecticut (see below); Arizona, Colorado, Georgia, Illinois, North Carolina and Virginia (short
   sheets: residency, income the state treats differently, state credits, use tax);
@@ -112,7 +126,7 @@ solar and geothermal credit (Form IT-255), and Colorado's heat pump and EV credi
   Texas resident who moved from California gets the California sheet for the
   part-year California return and a note that Texas needs no return.
 
-The California module (`config/states/CA/2026.json`) adds a **California** sheet
+The California module (`config/states/CA/2026.json` in the South and West pack) adds a **California** sheet
 (part-year / nonresident status and CA-source income; income CA treats differently from
 federal such as HSA earnings, Treasury interest, other states' muni bonds, K-12 529
 withdrawals and QSBS; renter's credit; Young Child Tax Credit, CalEITC, dependent care
@@ -142,11 +156,13 @@ so a new year is a data update, not a code change. See
 
 ## Installation
 
-The plugin is in the `plugins/tax-intake-organizer-us/` folder of this repository.
+The plugin is in the `plugins/tax-intake-organizer-us/` folder of this repository, and
+the state packs in `plugins/tax-intake-organizer-us-<pack>/`.
 
 ```
 /plugin marketplace add mtharshanan/tax-intake-organizer-US
 /plugin install tax-intake-organizer-us@tax-intake-organizer-us
+/plugin install tax-intake-organizer-us-northeast@tax-intake-organizer-us    # your state's pack
 ```
 
 ## Usage

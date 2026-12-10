@@ -1,7 +1,7 @@
 {
   "name": "tax-intake-organizer-us",
   "description": "Build a personalized tax organizer: an Excel intake workbook that collects everything a tax preparer needs (W-2s, 1099s, dependents, mortgage, charity, investments, retirement, HSA, education, childcare, estimated payments) with a document checklist, for federal and state returns. Optionally sets up a Tax-<year> folder in Google Drive, OneDrive, Dropbox, Box, iCloud Drive or a local folder and crosschecks uploaded documents against the checklist. Say \"add a helper\" to share the folder with a spouse or family member who helps gather documents, and \"share with my preparer\" to send your preparer a one-page summary and the folder, or an upload list for their client portal.",
-  "version": "0.19.1",
+  "version": "0.20.0",
   "author": {
     "name": "mtharshanan"
   },

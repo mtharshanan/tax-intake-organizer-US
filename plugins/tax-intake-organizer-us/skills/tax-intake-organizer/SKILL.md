@@ -17,15 +17,20 @@ Claude builds the workbook itself with the built-in `xlsx` skill, following
   `state-documents.json` for checklist documents many states share).
 - **Year-specific numbers** (limits, thresholds, due dates) live in
   `config/federal/<year>.json`. Supported years: whatever files exist there.
-- **State sections** live in `config/states/<ST>/<year>.json`. If the state has no module for that year, the builder
-  adds a placeholder state sheet; say so. 2026 modules: CA, NY, NJ, CT, AZ, CO, GA, IL,
-  NC, PA, MI, MA, IN, VA, OH, MD, MN, WI, MO, UT, KY, ID, MS, IA, OR, SC, AL, LA, DC and
-  WA (capital gains tax only). PA, MI, IN, OH, MD, MO, KY, OR and AL sheets also collect
-  local tax (PA local earned income tax and Philadelphia Wage Tax, Michigan city tax,
-  Indiana county tax, Ohio city and school district tax, Maryland county tax, Kansas City
-  and Saint Louis earnings tax, Kentucky city and county occupational license tax, Portland
-  Metro and Multnomah County taxes, Alabama city occupational tax). States with no income tax are listed in
-  `config/states/no_income_tax/<year>.json`: they get no state sheet, only a note.
+- **State sections** are one file per state per year, `config/states/<ST>/<year>.json`.
+  This plugin holds WA (capital gains tax only) and
+  `config/states/no_income_tax/<year>.json` (no state sheet, only a note). The other
+  2026 modules come in three state packs, each a separate plugin with its own skill;
+  read the state's file from that skill's folder:
+  - **tax-intake-organizer-us-northeast**: NY, NJ, CT, PA, MA, MD, VA, DC
+  - **tax-intake-organizer-us-midwest**: MI, IN, OH, IL, WI, MN, MO, IA, KY
+  - **tax-intake-organizer-us-south-and-west**: CA, OR, AZ, CO, UT, ID, GA, NC, SC, AL,
+    MS, LA
+
+  If a state's pack isn't available, tell the person which pack to add from Claude's
+  plugin directory. If they'd rather go on now, build with a placeholder state sheet and
+  offer a rebuild once the pack is added. A state in no pack also gets a placeholder
+  sheet; say so. PA, MI, IN, OH, MD, MO, KY, OR and AL sheets also collect local tax.
 
 ## Step 1 — Interview in short rounds
 
@@ -56,9 +61,8 @@ keeps that section in). Ask follow-ups only for Yes or Not sure answers. If they
      rental is held in one (one row each on Business Entities);
    - rough numbers of W-2s and brokerage accounts (blank rows).
 3. **Home, family, savings, payments:** the rest of the screening list the same way,
-   one group each, plus each state module's `screening` questions
-   (`config/states/<ST>/<year>.json`, ids like `ca_renter`) as a short group under the
-   state's name.
+   one group each, plus each state module's `screening` questions (ids like
+   `ca_renter`) as a short group under the state's name.
 4. **Your preparer** (optional): "Do you work with a tax preparer or CPA? Their name and
    email help me tailor the handoff at the end." A name goes on the Start Here sheet; the
    email is kept in the profile only, for the share step. Also ask: "Do they use a client

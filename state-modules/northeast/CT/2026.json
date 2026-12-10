@@ -23,9 +23,9 @@
 {"id":"ct_residency","q":"Were you a Connecticut resident for only part of {tax_year}, or did you earn Connecticut income while living in another state?","sheet":"ct"},
 {"id":"ct_other_state_tax","q":"Did you live in Connecticut and work in, or earn income from, New York or another state that taxed you?","sheet":"ct","help":"Connecticut gives a credit for tax paid to the other state."},
 {"id":"ct_property","q":"Did you pay property tax to a Connecticut town on your home or a car?","sheet":"ct","help":"Property tax credit up to {ct_property_credit_max}."},
-{"id":"ct_income_adjust","q":"Did you have pension, IRA, Social Security or teacher retirement income, U.S. Treasury interest, municipal bonds from other states, or contribute to CHET (529)?","sheet":"ct","help":"Connecticut adds or subtracts these."},
+{"id":"ct_income_adjust","q":"Did you have pension, IRA, Social Security or teacher retirement income, US Treasury interest, municipal bonds from other states, or contribute to CHET (529)?","sheet":"ct","help":"Connecticut adds or subtracts these."},
 {"id":"ct_credits","q":"Do you have a modest earned income (Connecticut EITC), or K-1s showing Connecticut pass-through entity tax?","sheet":"ct"},
-{"id":"ct_use_tax","q":"Did you buy items online or out of state without paying Connecticut sales tax?","sheet":"ct"}
+{"id":"ct_use_tax","q":"Did you buy items from out-of-state sellers without paying Connecticut sales tax?","sheet":"ct"}
 ],
 "sheets":[
 {
@@ -69,7 +69,7 @@
 {"label":"IRA withdrawals","kind":"currency","help":"{ct_ira_pct} exempt below the same AGI limits."},
 {"label":"Connecticut Teachers' Retirement Board pension","kind":"currency","help":"{ct_teacher_pct} exempt."},
 {"label":"Military retirement pay","kind":"currency","help":"Fully exempt."},
-{"label":"Interest from U.S. Treasury bonds or savings bonds","kind":"currency","help":"Not taxed by Connecticut."},
+{"label":"Interest from US Treasury bonds or savings bonds","kind":"currency","help":"Not taxed by Connecticut."},
 {"label":"Federally tax-exempt interest from bonds of other states","kind":"currency","help":"Added back by Connecticut."},
 {"label":"Contributions to CHET (Connecticut 529)","kind":"currency","help":"Deduction up to {ct_529_single} single / {ct_529_joint} joint; extra carries forward 5 years."},
 {"label":"Unused CHET deduction carried from earlier years","kind":"currency"}
@@ -98,7 +98,7 @@
 "rows":[
 {"label":"Does any child qualify for the federal EITC?","kind":"yesno","help":"Connecticut EITC is {ct_eitc_pct} of the federal credit plus {ct_eitc_child_bonus} per child (up to 3)."},
 {"label":"Connecticut pass-through entity tax shown on your Schedule CT K-1","kind":"currency","help":"You get a credit of {ct_pe_credit_pct} of your share."},
-{"label":"Online or out-of-state purchases with no Connecticut sales tax (total price)","kind":"currency","help":"Connecticut use tax."}
+{"label":"Purchases from out-of-state sellers with no Connecticut sales tax (total price)","kind":"currency","help":"Connecticut use tax."}
 ]
 }
 ]

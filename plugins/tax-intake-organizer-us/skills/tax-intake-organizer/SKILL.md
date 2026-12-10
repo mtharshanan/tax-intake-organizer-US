@@ -17,7 +17,8 @@ Claude builds the workbook itself with the built-in `xlsx` skill, following
   `state-documents.json` for checklist documents many states share).
 - **Year-specific numbers** (limits, thresholds, due dates) live in
   `config/federal/<year>.json`. Supported years: whatever files exist there.
-- **State sections** are one file per state per year, `config/states/<ST>/<year>.json`.
+- **State sections** are one file per state per year, in a `config/states` subfolder
+  named by the state code.
   This plugin holds WA (capital gains tax only) and
   `config/states/no_income_tax/<year>.json` (no state sheet, only a note). The other
   2026 modules come in three state packs, each a separate plugin with its own skill;
@@ -27,9 +28,9 @@ Claude builds the workbook itself with the built-in `xlsx` skill, following
   - **tax-intake-organizer-us-south-and-west**: CA, OR, AZ, CO, UT, ID, GA, NC, SC, AL,
     MS, LA
 
-  If a state's pack isn't available, tell the person which pack to add from Claude's
-  plugin directory. If they'd rather go on now, build with a placeholder state sheet and
-  offer a rebuild once the pack is added. A state in no pack also gets a placeholder
+  If a state's pack isn't available, tell the person that state's data isn't here and
+  name the pack that covers it. If they'd rather go on now, build with a placeholder
+  state sheet and offer a rebuild once the pack is available. A state in no pack also gets a placeholder
   sheet; say so. PA, MI, IN, OH, MD, MO, KY, OR and AL sheets also collect local tax.
 
 ## Step 1 — Interview in short rounds

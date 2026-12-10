@@ -26,7 +26,7 @@
 {"id":"ut_retirement","q":"Were you (or your spouse) born on or before December 31, 1952, or did you receive Social Security or military retirement?","sheet":"ut","help":"Retirement credit up to {ut_retire_credit} per person, Social Security benefits credit, military retirement credit."},
 {"id":"ut_529","q":"Did you contribute to a my529 account (or a Utah ABLE account) in {tax_year}?","sheet":"ut","help":"Credit of {ut_rate} of contributions up to {ut_529_single} per beneficiary ({ut_529_joint} joint)."},
 {"id":"ut_credits","q":"Did you have a young child (5 or under), qualify for the federal earned income credit, or have other Utah credits (at-home parent, adoption, carryforwards)?","sheet":"ut","help":"Utah child tax credit, earned income credit ({ut_eitc_pct} of federal), at-home parent credit and others."},
-{"id":"ut_use_tax","q":"Did you buy items online or out of state without paying Utah sales tax?","sheet":"ut","help":"Utah use tax is reported on Form TC-40."}
+{"id":"ut_use_tax","q":"Did you buy items from out-of-state sellers without paying Utah sales tax?","sheet":"ut","help":"Utah use tax is reported on Form TC-40."}
 ],
 "sheets":[
 {
@@ -92,9 +92,9 @@
 {
 "type":"fields",
 "rows":[
-{"label":"Online or out-of-state purchases with no Utah sales tax (total price)","kind":"currency","help":"Use tax is reported on the TC-40."},
+{"label":"Purchases from out-of-state sellers with no Utah sales tax (total price)","kind":"currency","help":"Use tax is reported on the TC-40."},
 {"label":"Did any partnership or S corporation you own pay Utah pass-through entity tax for you?","kind":"yesno","help":"Shown on the Utah K-1 (TC-65 or TC-20S); you claim a credit for it."},
-{"label":"Interest from U.S. Treasury bonds, or municipal bonds from other states","kind":"currency","help":"U.S. bond interest is subtracted; other states' municipal bond interest is added."},
+{"label":"Interest from US Treasury bonds, or municipal bonds from other states","kind":"currency","help":"US bond interest is subtracted; other states' municipal bond interest is added."},
 {"label":"Did you receive a refund of an earlier year's Utah tax?","kind":"yesno"}
 ]
 }

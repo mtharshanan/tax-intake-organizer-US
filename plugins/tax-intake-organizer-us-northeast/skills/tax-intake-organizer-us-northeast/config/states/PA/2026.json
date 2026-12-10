@@ -23,7 +23,7 @@
 {"id":"pa_local","q":"Did you live or work in Pennsylvania in {tax_year} (local earned income tax, Local Services Tax, or Philadelphia Wage Tax)?","sheet":"pa","help":"Every resident with wages or self-employment income files a local earned income tax return."},
 {"id":"pa_income_adjust","q":"Did you have retirement plan contributions or withdrawals, a home sale, a PA 529 contribution, or job expenses your employer didn't pay back?","sheet":"pa","help":"Pennsylvania taxes 401(k) deferrals, exempts most retirement income, and still allows unreimbursed employee business expenses (Schedule UE)."},
 {"id":"pa_credits","q":"Was your household income low, are you 65 or older or disabled (Property Tax/Rent Rebate), or did you pay for childcare?","sheet":"pa","help":"Tax forgiveness (Schedule SP), Working Pennsylvanians Tax Credit, the PA childcare credit and the Property Tax/Rent Rebate program."},
-{"id":"pa_use_tax","q":"Did you buy items online or out of state without paying Pennsylvania sales tax?","sheet":"pa","help":"Pennsylvania use tax is reported on the PA-40."}
+{"id":"pa_use_tax","q":"Did you buy items from out-of-state sellers without paying Pennsylvania sales tax?","sheet":"pa","help":"Pennsylvania use tax is reported on the PA-40."}
 ],
 "sheets":[
 {
@@ -90,7 +90,7 @@
 {"label":"401(k), 403(b) and 457 deferrals this year","kind":"currency","help":"Taxed by Pennsylvania now, so later withdrawals are partly tax-free. Usually Box 16 on the W-2 already includes them."},
 {"label":"Retirement distributions after reaching retirement age, and pensions","kind":"currency","help":"Generally not taxed by Pennsylvania (already on Retirement Income)."},
 {"label":"Early retirement distributions (before retirement age)","kind":"currency","help":"Taxed only on the part above what you already paid PA tax on."},
-{"label":"Interest from U.S. Treasury bonds or savings bonds","kind":"currency","help":"Not taxed by Pennsylvania."},
+{"label":"Interest from US Treasury bonds or savings bonds","kind":"currency","help":"Not taxed by Pennsylvania."},
 {"label":"PA 529 or ABLE contributions (per beneficiary)","kind":"currency","help":"Deduction up to {pa_529_max} per beneficiary per taxpayer, for any state's 529 plan."},
 {"label":"HSA contributions made through payroll","kind":"currency","help":"Pennsylvania allows these."}
 ]
@@ -123,7 +123,7 @@
 {
 "type":"fields",
 "rows":[
-{"label":"Online or out-of-state purchases with no Pennsylvania sales tax (total price)","kind":"currency","help":"Pennsylvania use tax."},
+{"label":"Purchases from out-of-state sellers with no Pennsylvania sales tax (total price)","kind":"currency","help":"Pennsylvania use tax."},
 {"label":"Did any partnership or S corporation you own pay Pennsylvania tax for you (nonresident withholding)?","kind":"yesno","help":"Shown on your PA Schedule RK-1 or NRK-1."}
 ]
 }

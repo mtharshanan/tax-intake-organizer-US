@@ -21,7 +21,7 @@
 {"id":"ky_local","q":"Did you live or work in a Kentucky city or county with an occupational license tax (Louisville, Lexington, Northern Kentucky and many others)?","sheet":"ky","help":"Local occupational taxes apply where you work; self-employment and rental profits are taxed where the business is."},
 {"id":"ky_retirement","q":"Did you receive a pension, IRA, annuity or military retirement income?","sheet":"ky","help":"Excluded up to {ky_pension_excl} per person (more for government service before 1998); military retirement fully."},
 {"id":"ky_credits","q":"Were you 65+ or blind, did you pay childcare or college tuition, or is your household income near the poverty line?","sheet":"ky","help":"Personal tax credit {ky_personal_credit}, childcare credit {ky_care_pct} of federal, tuition credit, family size tax credit."},
-{"id":"ky_use_tax","q":"Did you buy items online or out of state without paying Kentucky sales tax?","sheet":"ky","help":"Kentucky use tax is reported on Form 740."}
+{"id":"ky_use_tax","q":"Did you buy items from out-of-state sellers without paying Kentucky sales tax?","sheet":"ky","help":"Kentucky use tax is reported on Form 740."}
 ],
 "sheets":[
 {
@@ -81,7 +81,7 @@
 {"label":"Government pension (federal, state or local): years of service before January 1, 1998","kind":"number","help":"The part of the pension earned before 1998 can be excluded above {ky_pension_excl}. Ask the pension plan for a service history."},
 {"label":"Military retirement or Survivor Benefit Plan income","kind":"currency","help":"Fully excluded in Kentucky."},
 {"label":"Active-duty military pay","kind":"currency","help":"Excluded in Kentucky."},
-{"label":"Interest from U.S. Treasury bonds or savings bonds","kind":"currency","help":"Not taxed by Kentucky."},
+{"label":"Interest from US Treasury bonds or savings bonds","kind":"currency","help":"Not taxed by Kentucky."},
 {"label":"Interest from other states' municipal bonds","kind":"currency","help":"Taxed by Kentucky (added back)."},
 {"label":"Did you claim the federal deductions for tips, overtime or car loan interest?","kind":"yesno","help":"Kentucky doesn't allow them; they're added back."}
 ]
@@ -101,7 +101,7 @@
 {
 "type":"fields",
 "rows":[
-{"label":"Online or out-of-state purchases with no Kentucky sales tax (total price)","kind":"currency","help":"Use tax is reported on Form 740."},
+{"label":"Purchases from out-of-state sellers with no Kentucky sales tax (total price)","kind":"currency","help":"Use tax is reported on Form 740."},
 {"label":"Did you receive a refund of an earlier year's Kentucky tax?","kind":"yesno"}
 ]
 }

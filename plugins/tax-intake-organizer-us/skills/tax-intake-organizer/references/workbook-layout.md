@@ -13,8 +13,8 @@
 | Investments | if `sold_investments` / `crypto` / `stock_comp` | 1099-B / 1099-DA summary, crypto, RSU/ESPP/ISO, loss carryover |
 | Retirement Income | if `retirement_dist` / `social_security` | 1099-R table, QCDs, rollovers, IRA basis, SSA-1099 |
 | Self-Employment | if `self_employed` | One column per Schedule C business (sole prop / single-member LLC): info, income, 1099s, expense categories, vehicle, home office |
-| Business Entities | if `business_entity` | One row per LLC, partnership, S/C corp: type, ownership %, EIN, how it is reported, K-1 status, state LLC fee |
-| Rental & Investment Prop | if `rental` | One column per property (`counts.rental_properties`). Schedule E: details, income, mortgage, property tax, HOA, operating expenses, improvements, depreciation; one column per property |
+| Business Entities | if `business_entity` | One row per LLC, partnership, S or C corporation: type, ownership percent, EIN, how it is reported, K-1 status, state LLC fee |
+| Rental & Investment Prop | if `rental` | One column per property (the rental_properties count). Schedule E: details, income, mortgage, property tax, HOA, operating expenses, improvements, depreciation; one column per property |
 | Other Income | if `k1`, `unemployment`, `other_income`, `foreign`, `household_employee` | 1099-G, K-1s, misc income, gambling, FBAR, household employee |
 | Home & Vehicles | if `home`, `home_sale`, `car_loan`, `vehicle_reg`, `energy` | 1098 table, property tax, DMV registration per vehicle, home sale, solar credit carryforward, energy rebates and SREC income, car loan interest |
 | Charitable Giving | if `charity` | Cash and non-cash gift tables, mileage, carryover |
@@ -26,7 +26,7 @@
 | CA Entities | if CA and `business_entity` | One row per entity: CA return type, 800-dollar annual tax, LLC fee, CA total income, PTE election and credit, 592-B withholding |
 | New York | if NY is set | Residency and statutory resident test, NYC and Yonkers, income NY treats differently, NY credits and college tuition table, STAR, MCTMT and NYC UBT, use tax |
 | NY Workdays | if NY and `ny_residency` / `ny_remote` | One row per job: days in NY, at home, elsewhere, employer-required home office, NY share estimate; other NY-source income |
-| Other state sheets (NJ, CT, AZ, CO, GA, IL, NC, VA, PA, MI, MA, IN, OH, MD, MN, WI, MO, UT, KY, ID, MS, IA, OR, SC, AL, LA, DC) | if that state is set | Residency, income the state treats differently, state credits, use tax, and local tax where the state has it. Each sheet is defined in `config/states/<ST>/<year>.json`; summaries per state are in the repository's `docs/state-modules` |
+| Other state sheets (NJ, CT, AZ, CO, GA, IL, NC, VA, PA, MI, MA, IN, OH, MD, MN, WI, MO, UT, KY, ID, MS, IA, OR, SC, AL, LA, DC) | if that state is set | Residency, income the state treats differently, state credits, use tax, and local tax where the state has it. Each sheet is defined in that state's module for the tax year, which comes from the state pack that covers the state |
 | Washington | if WA and `wa_cap_gains` | Capital gains tax: taxable and exempt long-term gains, charity, payments |
 | (none) | no-income-tax state | Start Here shows the state as having no income tax return; a note is on the Limits sheet |
 | State - XX | if a state without a module is set | Placeholder notes table |

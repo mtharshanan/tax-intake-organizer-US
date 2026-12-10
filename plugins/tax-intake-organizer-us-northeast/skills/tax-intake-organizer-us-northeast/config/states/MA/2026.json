@@ -30,7 +30,7 @@
 {"id":"ma_health","q":"Did you, your spouse or dependents age 18+ have health insurance while living in Massachusetts?","sheet":"ma","help":"Form MA 1099-HC from your insurer or employer is needed for Schedule HC."},
 {"id":"ma_deductions","q":"Did you rent your Massachusetts home, buy transit passes or pay tolls to commute, pay student loan interest, or contribute to a U Fund or U Plan 529?","sheet":"ma","help":"Massachusetts deductions that federal doesn't have."},
 {"id":"ma_credits","q":"Are you 65 or older and own or rent your home (circuit breaker), have children under 13 or a dependent 65+ or disabled, or did you install solar or repair a septic system or lead paint?","sheet":"ma","help":"Senior circuit breaker, child and family tax credit, and home credits."},
-{"id":"ma_use_tax","q":"Did you buy items online or out of state without paying Massachusetts sales tax?","sheet":"ma","help":"Massachusetts use tax is reported on Form 1."}
+{"id":"ma_use_tax","q":"Did you buy items from out-of-state sellers without paying Massachusetts sales tax?","sheet":"ma","help":"Massachusetts use tax is reported on Form 1."}
 ],
 "sheets":[
 {
@@ -89,7 +89,7 @@
 "rows":[
 {"label":"Short-term capital gains (assets held one year or less)","kind":"currency","help":"Taxed at {ma_stcg_rate}. Already on Investments."},
 {"label":"Massachusetts or federal government pension","kind":"currency","help":"Not taxed by Massachusetts."},
-{"label":"Interest from U.S. Treasury bonds or savings bonds","kind":"currency","help":"Not taxed by Massachusetts."},
+{"label":"Interest from US Treasury bonds or savings bonds","kind":"currency","help":"Not taxed by Massachusetts."},
 {"label":"Federally tax-exempt interest from bonds of other states","kind":"currency","help":"Added back by Massachusetts."},
 {"label":"Rent paid on your Massachusetts main home","kind":"currency","help":"Half is deductible, up to {ma_rent_cap}."},
 {"label":"Commuter costs: transit passes, E-ZPass tolls, Bluebikes","kind":"currency","help":"Deduction over $150, up to {ma_commuter_max} per person."},
@@ -115,7 +115,7 @@
 {
 "type":"fields",
 "rows":[
-{"label":"Online or out-of-state purchases with no Massachusetts sales tax (total price)","kind":"currency","help":"Massachusetts use tax."},
+{"label":"Purchases from out-of-state sellers with no Massachusetts sales tax (total price)","kind":"currency","help":"Massachusetts use tax."},
 {"label":"Did any partnership or S corporation you own elect the Massachusetts pass-through entity excise (PTE)?","kind":"yesno","help":"Your K-1 or a separate statement shows your credit."}
 ]
 }

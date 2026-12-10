@@ -10,11 +10,11 @@
 {"key":"nc_mortgage_property_cap","label":"NC itemized: mortgage interest + property tax combined cap","value":20000,"fmt":"currency","status":"statutory","source":"NC General Statutes 105-153.5(a)(2)"},
 {"key":"nc_child_deduction_max","label":"NC child deduction, per child (by income)","value":3000,"fmt":"currency","status":"statutory","source":"NC General Statutes 105-153.5(a1)"}
 ],
-"notes":["North Carolina: flat {nc_rate} rate starting from federal AGI. Social Security isn't taxed by North Carolina.","NC itemized deductions cap mortgage interest plus property tax at {nc_mortgage_property_cap} combined.","Energy: North Carolina's renewable energy tax credit expired in 2015, so there is no state solar credit for {tax_year}. Utility rebates (for example Duke Energy PowerPair) generally follow the federal treatment."],
+"notes":["North Carolina: flat {nc_rate} rate starting from federal AGI. Social Security isn't taxed by North Carolina.","NC itemized deductions cap mortgage interest plus property tax at {nc_mortgage_property_cap} combined.","Energy: North Carolina's renewable energy tax credit expired in 2015, so there is no state solar credit for {tax_year}. Utility rebates generally follow the federal treatment."],
 "screening":[
 {"id":"nc_residency","q":"Were you a North Carolina resident for only part of {tax_year}, or did you earn North Carolina income while living in another state?","sheet":"nc"},
-{"id":"nc_income_adjust","q":"Did you have a government pension with service before August 1989 (Bailey), military retirement, U.S. government bond interest, or municipal bonds from other states?","sheet":"nc","help":"North Carolina subtracts or adds these."},
-{"id":"nc_use_tax","q":"Did you buy items online or out of state without paying North Carolina sales tax?","sheet":"nc","help":"North Carolina use tax is reported on Form D-400."}
+{"id":"nc_income_adjust","q":"Did you have a government pension with service before August 1989 (Bailey), military retirement, US government bond interest, or municipal bonds from other states?","sheet":"nc","help":"North Carolina subtracts or adds these."},
+{"id":"nc_use_tax","q":"Did you buy items from out-of-state sellers without paying North Carolina sales tax?","sheet":"nc","help":"North Carolina use tax is reported on Form D-400."}
 ],
 "sheets":[
 {
@@ -42,7 +42,7 @@
 "rows":[
 {"label":"Government retirement benefits vested before Aug 12, 1989 (Bailey settlement)","kind":"currency","help":"Not taxed by North Carolina; your pension plan can confirm eligibility."},
 {"label":"Military retirement pay","kind":"currency","help":"Generally exempt with 20+ years of service or a medical retirement."},
-{"label":"Interest from U.S. Treasury bonds or savings bonds","kind":"currency","help":"Not taxed by North Carolina."},
+{"label":"Interest from US Treasury bonds or savings bonds","kind":"currency","help":"Not taxed by North Carolina."},
 {"label":"Municipal bond interest from states other than North Carolina","kind":"currency","help":"Taxed by North Carolina."}
 ]
 },
@@ -50,7 +50,7 @@
 {
 "type":"fields",
 "rows":[
-{"label":"Online or out-of-state purchases with no NC sales tax (total price)","kind":"currency","help":"North Carolina use tax."},
+{"label":"Purchases from out-of-state sellers with no NC sales tax (total price)","kind":"currency","help":"North Carolina use tax."},
 {"label":"Number of children who qualify for the federal child tax credit","kind":"number","help":"North Carolina gives a child deduction up to {nc_child_deduction_max} per child, depending on income."}
 ]
 },

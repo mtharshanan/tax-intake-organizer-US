@@ -18,7 +18,7 @@
 {"id":"ia_retirement","q":"Were you (or your spouse) 55 or older, disabled, or a surviving spouse, and did you receive a pension, IRA, 401(k) or annuity, or military retirement?","sheet":"ia","help":"Iowa excludes all retirement income at 55 or older; military retirement at any age."},
 {"id":"ia_529","q":"Did you contribute to an Iowa 529 plan (ISave 529, Iowa Advisor 529) or an IAble account in {tax_year}?","sheet":"ia","help":"Deduction up to {ia_529} per beneficiary account."},
 {"id":"ia_credits","q":"Did you pay K-12 tuition or textbooks, childcare, or qualify for the federal earned income credit?","sheet":"ia","help":"Tuition and textbook credit up to {ia_tuition_max} per child, childcare credit, Iowa earned income credit ({ia_eitc_pct} of federal)."},
-{"id":"ia_use_tax","q":"Did you buy items online or out of state without paying Iowa sales tax?","sheet":"ia","help":"Iowa use tax is reported on the IA 1040."}
+{"id":"ia_use_tax","q":"Did you buy items from out-of-state sellers without paying Iowa sales tax?","sheet":"ia","help":"Iowa use tax is reported on the IA 1040."}
 ],
 "sheets":[
 {
@@ -65,7 +65,7 @@
 "type":"fields",
 "both":true,
 "rows":[
-{"label":"Interest from U.S. Treasury bonds or savings bonds","kind":"currency","help":"Not taxed by Iowa."},
+{"label":"Interest from US Treasury bonds or savings bonds","kind":"currency","help":"Not taxed by Iowa."},
 {"label":"Interest from other states' municipal bonds (and most Iowa municipal bonds)","kind":"currency","help":"Generally taxed by Iowa."},
 {"label":"Gain on sale of employer stock received as an employee-owner (ESOP)","kind":"currency","help":"Iowa excludes it from 2025."},
 {"label":"Active-duty or National Guard pay","kind":"currency","help":"Iowa excludes active-duty military pay."}
@@ -101,7 +101,7 @@
 {
 "type":"fields",
 "rows":[
-{"label":"Online or out-of-state purchases with no Iowa sales tax (total price)","kind":"currency","help":"Use tax is reported on the IA 1040."},
+{"label":"Purchases from out-of-state sellers with no Iowa sales tax (total price)","kind":"currency","help":"Use tax is reported on the IA 1040."},
 {"label":"Did any partnership or S corporation you own pay Iowa pass-through entity tax for you?","kind":"yesno","help":"Shown on the Iowa K-1; you claim a credit for it."},
 {"label":"Did you receive a refund of an earlier year's Iowa tax?","kind":"yesno"}
 ]

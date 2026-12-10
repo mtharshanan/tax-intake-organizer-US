@@ -16,7 +16,7 @@
 {"id":"la_residency","q":"Were you a Louisiana resident for only part of {tax_year}, or did you earn Louisiana income while living in another state?","sheet":"la","help":"Part-year residents and nonresidents file Form IT-540B."},
 {"id":"la_retirement","q":"Were you 65 or older, or did you receive a pension, IRA, 401(k), annuity or military retirement?","sheet":"la","help":"Government and military pensions aren't taxed; 65+ excludes up to {la_retire_65} of other retirement income."},
 {"id":"la_deductions","q":"Did you contribute to a START 529 plan, pay school tuition or childcare, or donate to a Louisiana school tuition organization?","sheet":"la","help":"529 deduction up to {la_529_single} per beneficiary; school readiness, childcare and tuition donation items."},
-{"id":"la_use_tax","q":"Did you buy items online or out of state without paying Louisiana sales tax?","sheet":"la","help":"Louisiana consumer use tax is reported on Form IT-540."}
+{"id":"la_use_tax","q":"Did you buy items from out-of-state sellers without paying Louisiana sales tax?","sheet":"la","help":"Louisiana consumer use tax is reported on Form IT-540."}
 ],
 "sheets":[
 {
@@ -46,7 +46,7 @@
 {"label":"Louisiana state or local government pension (LASERS, TRSL, LSERS, municipal or parochial plans)","kind":"currency","help":"Most are exempt; name the plan."},
 {"label":"Other pension, IRA, 401(k) or annuity income","kind":"currency","help":"Each person 65 or older excludes up to {la_retire_65}."},
 {"label":"Active-duty military pay earned outside Louisiana","kind":"currency","help":"Partly or fully exempt in Louisiana."},
-{"label":"Interest from U.S. Treasury bonds or savings bonds","kind":"currency","help":"Not taxed by Louisiana."},
+{"label":"Interest from US Treasury bonds or savings bonds","kind":"currency","help":"Not taxed by Louisiana."},
 {"label":"Interest from other states' municipal bonds","kind":"currency","help":"Taxed by Louisiana (added back)."},
 {"label":"Did you claim the federal deductions for tips, overtime or car loan interest?","kind":"yesno","help":"Louisiana's treatment for {tax_year}: verify."}
 ]
@@ -80,7 +80,7 @@
 {
 "type":"fields",
 "rows":[
-{"label":"Online or out-of-state purchases with no Louisiana sales tax (total price)","kind":"currency","help":"Consumer use tax is reported on Form IT-540."},
+{"label":"Purchases from out-of-state sellers with no Louisiana sales tax (total price)","kind":"currency","help":"Consumer use tax is reported on Form IT-540."},
 {"label":"Did you receive a refund of an earlier year's Louisiana tax?","kind":"yesno"}
 ]
 }

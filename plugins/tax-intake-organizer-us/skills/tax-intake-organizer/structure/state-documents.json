@@ -2,7 +2,7 @@
 "_about":"Checklist documents that many state modules share. A state file lists one as {\"std\": \"<id>\", \"needs\": [...]}: the row takes every field below, plus the state's own fields (always its needs). See references/build-workbook section 1.",
 "documents":{
 "other_state_return":{"doc":"Other state's tax return","what":"Return filed with any other state you lived in or earned income in","from":"You / prior preparer","folder":"personal","match":["other state return","nonresident return","resident return"]},
-"use_tax_receipts":{"doc":"Out-of-state purchase receipts","what":"Items bought online or out of state with no sales tax (use tax)","from":"You","folder":"personal","match":["use tax","out of state purchase"]},
+"use_tax_receipts":{"doc":"Out-of-state purchase receipts","what":"Items bought from out-of-state sellers with no sales tax (use tax)","from":"You","folder":"personal","match":["use tax","out of state purchase"]},
 "plan_529_statements":{"doc":"529 plan year-end statements","what":"Contributions and withdrawals for the year (for the state 529 deduction)","from":"529 plan","folder":"education","match":["529"]},
 "military_retirement":{"doc":"Military retirement statement (1099-R from DFAS)","what":"Military retirement or Survivor Benefit Plan income for the state subtraction","from":"DFAS","folder":"income","match":["dfas","military retirement","survivor benefit"]},
 "tax_exempt_interest_by_state":{"doc":"Tax-exempt interest by state","what":"Brokerage supplement listing municipal bond interest and dividends by state","from":"Brokerage","folder":"investments","match":["by state","state breakdown","muni","tax-exempt"]},

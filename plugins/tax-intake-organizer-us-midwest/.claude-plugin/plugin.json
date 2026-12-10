@@ -1,5 +1,6 @@
 {
   "name": "tax-intake-organizer-us-midwest",
+  "displayName": "Tax Intake Organizer (US): Midwest States and Kentucky",
   "description": "State pack for the Tax Intake Organizer (US): adds the Midwest and Kentucky state modules (Michigan, Indiana, Ohio, Illinois, Wisconsin, Minnesota, Missouri, Iowa and Kentucky) so the organizer builds each state's sheet, screening questions, document checklist and reference values. Use it together with the tax-intake-organizer-us plugin.",
   "version": "0.20.0",
   "author": {

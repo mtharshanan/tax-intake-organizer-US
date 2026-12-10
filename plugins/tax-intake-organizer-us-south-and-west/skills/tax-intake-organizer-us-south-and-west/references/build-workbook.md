@@ -63,7 +63,7 @@ contain `{key}`. Replace:
 - `{tax_year}`; `{due_1}`..`{due_4}` = the estimated payment dates written like
   `Apr 15, 2026`; `{state_name}` = the first state's `name`.
 - Every `values[].key` from the federal and state files. Format by `fmt`: `currency` →
-  `$7,500` (no cents), `percent` → `0.5%` (value 0.005), anything else, or no `fmt`, as
+  7,500 with a dollar sign in front (no cents), `percent` → `0.5%` (value 0.005), anything else, or no `fmt`, as
   written.
 - Leave any unknown `{key}` as is (it shows up, which makes a renamed key easy to spot).
 
@@ -125,13 +125,13 @@ builds and updates.
 This applies to the Screening "Fill in sheet" column and the Start Here "Sheets in this
 workbook" list.
 
-Number formats: currency `"$"#,##0;[Red]-"$"#,##0`, percent `0.0#%` (so 4.45% and 4.95% show both decimals), date `mm/dd/yyyy`,
+Number formats: currency = a quoted dollar sign then `#,##0`, and for negatives `[Red]-`, the quoted dollar sign and `#,##0` again (two sections joined by a semicolon), percent `0.0#%` (so 4.45% and 4.95% show both decimals), date `mm/dd/yyyy`,
 number `#,##0`. Hide gridlines on every sheet. Every sheet: landscape, fit to 1 page
 wide, any number of pages tall.
 
 A field or column with no `kind` is `text`. Data validation by `kind`: `yesno` → list `Yes,No`; `choice` → list of its `options`;
 `date` → date after 1900-01-01 with the error "Enter a date like 04/15/2026"; `currency`
-and `number` → decimal ≥ 0 with "Enter a number (no $ sign needed)". Text and percent:
+and `number` → decimal ≥ 0 with "Enter a number (no dollar sign needed)". Text and percent:
 no validation.
 
 Column widths: each block asks for widths; a column's width is the largest any block on
@@ -166,7 +166,8 @@ Freeze panes at A4.
      `rowformula` columns as formula cells (help font, wrapped), all others input cells
      with their validation.
   4. `rowformula`: in `formula`, `{cK}` = this row's cell in column K (1-based), and
-     `{rK}` = column K's whole data range as an absolute range (e.g. `$F$6:$F$13`).
+     `{rK}` = column K's whole data range as an absolute range (e.g. column F, rows 6 to 13, with a dollar sign before each column letter and
+     row number).
   5. If `"total": true`: a row with "Total" (bold) in column A and, under every currency
      column, `=SUM(<that column's data range>)` as a formula cell in currency format.
      Name each total cell `T_<tableid>_<column number>`.
@@ -211,8 +212,9 @@ Needed? | Have it? | Notes | Save in folder | Files`. One row per document:
 - E input, list `Yes,No,Requested,N/A`. F input (text).
 - G `Tax-<year>/<folder name>` from `folders.json` (help style), blank if no folder.
 - H formula cell (number format `#,##0`, centered):
-  `=COUNTIF('Files Received'!$A:$A,A<row>)`, the number of files listed for this
-  document on the Files Received sheet.
+  a COUNTIF over the whole of column A of the Files Received sheet (absolute: dollar
+  signs before both A's), counting cells equal to this row's column A: the number of
+  files listed for this document on the Files Received sheet.
 
 Conditional formatting on A:G of the data rows: red fill F8CBAD when D="Needed" and E is
 not "Yes"; green fill C6EFCE when D="Needed" and E="Yes"; grey font A6A6A6 when
@@ -378,7 +380,7 @@ anything by row number or position**. Match by text, as below.
 2. **Screening answers.** In the old Screening sheet, find the header row by its text
    (`Question`, `Answer`, `How many?`), then read each row's question text and answer.
    Match old to new by question text after normalizing both: fill the new question's
-   placeholders as for this build, then in both texts drop dollar amounts (`$7,500`),
+   placeholders as for this build, then in both texts drop dollar amounts (like 7,500 dollars),
    other numbers and `%`, drop punctuation, lowercase, and collapse spaces. Carry an
    answer only when it is `Yes`, `No` or `Not sure`. Never match by row number, `#`, or
    position: a new question in the middle of the list (as Q24 energy upgrades was in

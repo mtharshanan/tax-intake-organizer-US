@@ -102,9 +102,10 @@ as "not included". Don't add any other software; the built-in `xlsx` skill has w
 
 Two rules that have caused real bugs:
 
-- **Sheet links:** set the cell value to the tab name first, then
-  `cell.hyperlink = Hyperlink(ref=cell.coordinate, location="'<tab>'!A1", display=<tab>)`,
-  with the name always in single quotes (apostrophes doubled) and no `#`. This jumps to
+- **Sheet links:** set the cell value to the tab name first, then give the cell an
+  openpyxl `Hyperlink` object whose `ref` is the cell's own coordinate, whose `location`
+  is the quoted tab name followed by `!A1`, and whose `display` is the tab name: the name
+  always in single quotes (apostrophes doubled) and no leading hash. This jumps to
   the tab in Excel and in a converted Google Sheet (an `.xlsx` opened directly in Google
   Sheets doesn't follow any tab link; tell Sheets users to use File > Save as Google
   Sheets). Never a plain text link to the tab (Google

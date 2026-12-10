@@ -3,12 +3,12 @@
 Optional. Works with any preparer. A preparer who uses the
 `tax-preparer-assistant` plugin gets a few extras (a To-Do file and questions in the
 organizer), but nothing here needs it. The files involved are defined in
-`references/file-contract.md`; follow it exactly.
+`references/file-contract`; follow it exactly.
 
 ## "Share with my preparer"
 
-1. **Run a fresh folder check first** (`document-folder.md` Step D) so the summary is
-   current. If there's no Tax folder yet, offer to make one (Step 5 in SKILL.md), or skip
+1. **Run a fresh folder check first** (`document-folder` Step D) so the summary is
+   current. If there's no Tax folder yet, offer to make one (Step 5 in SKILL file), or skip
    to step 4 and share just the organizer.
 2. **Ask who and how**, in one message: the preparer's name and email (skip what the
    profile or the Start Here sheet already has; just confirm it), and how they want the
@@ -34,7 +34,7 @@ organizer), but nothing here needs it. The files involved are defined in
      enter the preparer's email > "Can edit" > Send). Don't change permissions through a
      connector unless the connector has a share tool and the person says yes.
    - **Dropbox, Box or iCloud Drive, shared folder**: give that service's steps (as in
-     `helpers.md` step 4) with the preparer's email and edit access, and ask them to say
+     `helpers` step 4) with the preparer's email and edit access, and ask them to say
      when it's done. Nothing is shared from here.
    - **Portal**: follow "Uploading to a portal" below.
    - **Zip**: on a computer, right-click `Tax-<year>` > Compress (Mac) or Send to >
@@ -47,7 +47,7 @@ organizer), but nothing here needs it. The files involved are defined in
 5. **Offer a short note to the preparer** (shown, never sent automatically): who they
    are, the folder link or "uploaded <n> files to your portal", and "see 00 For your preparer.txt
    at the top of the folder". No document details in the email.
-6. **Helpers** (`helpers.md`) can run this step too. A helper who isn't the folder's
+6. **Helpers** (`helpers`) can run this step too. A helper who isn't the folder's
    owner may not be able to share it; if the share fails, give the steps for the owner
    to do it, and still write the summary and the note. Helpers are never shared with
    here, and the preparer is never added to the Helpers list.
@@ -62,7 +62,7 @@ prepares the list and the steps, and the person uploads.
 1. **Tidy names first.** Uploads usually lose their folders, so from the fresh folder
    check flag: unrecognised names (`scan001.pdf`), the same name in two folders, and
    names with an amount, SSN or account number. Offer new names in the
-   `<Form> - <Sender> - <Person>` pattern (`document-folder.md` Step C). With a yes,
+   `<Form> - <Sender> - <Person>` pattern (`document-folder` Step C). With a yes,
    rename local files; for a cloud folder, give the names to change. Never rename
    without a yes.
 2. **Write `00 Upload list for your preparer.txt`** in the `Tax-<year>` root, show it,

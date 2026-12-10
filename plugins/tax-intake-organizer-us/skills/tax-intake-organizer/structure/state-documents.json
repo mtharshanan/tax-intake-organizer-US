@@ -1,5 +1,5 @@
 {
-"_about":"Checklist documents that many state modules share. A state file lists one as {\"std\": \"<id>\", \"needs\": [...]}: the row takes every field below, plus the state's own fields (always its needs). See references/build-workbook.md section 1.",
+"_about":"Checklist documents that many state modules share. A state file lists one as {\"std\": \"<id>\", \"needs\": [...]}: the row takes every field below, plus the state's own fields (always its needs). See references/build-workbook section 1.",
 "documents":{
 "other_state_return":{"doc":"Other state's tax return","what":"Return filed with any other state you lived in or earned income in","from":"You / prior preparer","folder":"personal","match":["other state return","nonresident return","resident return"]},
 "use_tax_receipts":{"doc":"Out-of-state purchase receipts","what":"Items bought online or out of state with no sales tax (use tax)","from":"You","folder":"personal","match":["use tax","out of state purchase"]},

@@ -1,9 +1,9 @@
 ---
-name: tax-intake-organizer-us-expenses
+name: tax-expenses-review-us
 description: Expenses Review for US taxes, on its own or with the tax intake organizer. Reads a household's own bank, credit card and brokerage statements (with their permission), finds the tax-related spending and income (rental and business expenses by property, charity, medical, childcare, education and 529, IRA and HSA contributions, estimated tax payments), and builds a "<year> Expenses Review" workbook with a payee map, every transaction and a summary by category and by property, and can copy the confirmed totals into a tax organizer. Use when someone says "review my bank statements", "find deductible expenses in my statements", "expenses review", "categorize my transactions for taxes", "refresh my expenses review" or "copy my expenses to the organizer".
 ---
 
-# Tax Intake Organizer (US): Expenses Review
+# Tax Expenses Review (US)
 
 Builds a "<year> Expenses Review" workbook from the person's own statements and, when
 they've checked it, copies the confirmed totals into their tax organizer. Follow

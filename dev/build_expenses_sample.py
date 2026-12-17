@@ -22,8 +22,8 @@ from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.worksheet.datavalidation import DataValidation
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ADDON = os.path.join(HERE, "..", "plugins", "tax-intake-organizer-us-expenses", "skills",
-                     "tax-intake-organizer-us-expenses")
+ADDON = os.path.join(HERE, "..", "plugins", "tax-expenses-review-us", "skills",
+                     "tax-expenses-review-us")
 S = json.load(open(os.path.join(ADDON, "structure", "expenses-review.json"), encoding="utf-8"))
 YEAR = 2026
 CATS = {c["id"]: c for c in S["categories"]}

@@ -1,4 +1,4 @@
-# Tax Intake Organizer (US): Expenses Review
+# Tax Expenses Review (US)
 
 Works on its own or with the Tax Intake Organizer (US). Say "review my bank
 statements" and, after you agree and see the list of files, Claude reads the bank,

@@ -32,10 +32,10 @@ Claude builds the workbook itself with the built-in `xlsx` skill, following
   name the pack that covers it. If they'd rather go on now, build with a placeholder
   state sheet and offer a rebuild once the pack is available. A state in no pack also gets a placeholder
   sheet; say so. PA, MI, IN, OH, MD, MO, KY, OR and AL sheets also collect local tax.
-- **Expenses Review** comes in the add-on tax-intake-organizer-us-expenses (its own
-  skill): it reads the person's bank, card and brokerage statements, with their
+- **Expenses Review** comes in the separate plugin tax-expenses-review-us (Tax
+  Expenses Review (US), its own skill): it reads the person's bank, card and brokerage statements, with their
   permission, and copies the tax-related totals they confirm into the organizer. If the
-  person asks for that and the add-on isn't available, name it; don't read statements.
+  person asks for that and that plugin isn't available, name it; don't read statements.
 
 ## Step 1 — Interview in short rounds
 

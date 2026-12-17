@@ -33,8 +33,8 @@ PLUGIN = os.path.join(ROOT, "plugins", "tax-intake-organizer-us")
 SKILL = os.path.join(PLUGIN, "skills", "tax-intake-organizer")
 SHARED_DIRS = ["structure", "config", "examples", "references"]
 # The Expenses Review add-on (a separate Claude plugin) goes into every edition's one skill.
-EXPENSES = os.path.join(ROOT, "plugins", "tax-intake-organizer-us-expenses", "skills",
-                        "tax-intake-organizer-us-expenses")
+EXPENSES = os.path.join(ROOT, "plugins", "tax-expenses-review-us", "skills",
+                        "tax-expenses-review-us")
 EXPENSES_DIRS = ["structure", "references"]
 # The core Claude plugin holds only WA and the no-income-tax states; the regional
 # modules live in state-modules/<region>/ (the directory's text limit). The editions have

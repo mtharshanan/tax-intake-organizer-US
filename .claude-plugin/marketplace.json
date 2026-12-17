@@ -50,6 +50,17 @@
         "url": "https://github.com/mtharshanan"
       },
       "homepage": "https://github.com/mtharshanan/tax-intake-organizer-US"
+    },
+    {
+      "name": "tax-expenses-review-us",
+      "source": "./plugins/tax-expenses-review-us",
+      "description": "Expenses Review: finds tax-related spending in your own bank, card and brokerage statements, by category and by rental property or business. Works on its own or next to tax-intake-organizer-us.",
+      "category": "productivity",
+      "author": {
+        "name": "mtharshanan",
+        "url": "https://github.com/mtharshanan"
+      },
+      "homepage": "https://github.com/mtharshanan/tax-intake-organizer-US"
     }
   ]
 }

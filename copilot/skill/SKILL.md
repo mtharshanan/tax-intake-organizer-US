@@ -28,6 +28,8 @@ limits or due dates from memory.
   `references/preparer-handoff.md`, `references/helpers.md`,
   `references/file-contract.md`: shared rules for the folder, the crosscheck, the
   preparer summary and helpers.
+- `references/expenses-review.md` and `structure/expenses-review.json`: the optional
+  Expenses Review from bank, card and brokerage statements (Step 8).
 - `references/copilot-differences.md`: **read this before using any shared reference.**
   The shared references were written for an assistant that can create folders, edit
   files in place and share them. You can't do all of that; this file says what to do
@@ -122,6 +124,15 @@ with `copilot-differences.md` "Sharing with a preparer". If they mention a
 
 When the person wants a spouse or family member to help gather documents, follow
 `references/helpers.md` with `copilot-differences.md` "Helpers".
+
+## Step 8: Expenses Review (optional)
+
+When the person asks to review their bank, card or brokerage statements for tax-related
+spending ("review my bank statements", "expenses review"), follow
+`references/expenses-review.md` with `structure/expenses-review.json`, and
+`copilot-differences.md` "Tax folder" for where the statements are and where the workbook is saved.
+Ask before reading any statement, keep account numbers to the last 4, and copy totals
+into the organizer only after the person confirms them.
 
 ## Rebuilding a filled-in organizer
 

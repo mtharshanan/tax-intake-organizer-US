@@ -32,6 +32,10 @@ Claude builds the workbook itself with the built-in `xlsx` skill, following
   name the pack that covers it. If they'd rather go on now, build with a placeholder
   state sheet and offer a rebuild once the pack is available. A state in no pack also gets a placeholder
   sheet; say so. PA, MI, IN, OH, MD, MO, KY, OR and AL sheets also collect local tax.
+- **Expenses Review** comes in the add-on tax-intake-organizer-us-expenses (its own
+  skill): it reads the person's bank, card and brokerage statements, with their
+  permission, and copies the tax-related totals they confirm into the organizer. If the
+  person asks for that and the add-on isn't available, name it; don't read statements.
 
 ## Step 1 — Interview in short rounds
 
@@ -145,6 +149,10 @@ Tell the person:
   preparer's name if known: "share with Pat"). I'll write a one-page summary for them
   and help you send everything.
 
+If they have rentals, a business, charity, childcare or education costs, add one
+line: "Have bank or card statements? An Expenses Review can find the tax-related
+spending in them."
+
 Then offer the folder setup in one line (Step 5). Once there's a folder, mention once
 that they can say "add a helper" if someone else helps gather documents.
 
@@ -169,7 +177,8 @@ If yes, follow `references/document-folder`. In short:
    needed documents (federal plus state) with the rules in
    `references/document-folder` Step D. Report Received / Missing, files in the wrong
    folder, duplicates, wrong-year files, and unrecognised files, and tick off the
-   checklist in the organizer. Then refresh the **Files Received** sheet: one row per
+   checklist in the organizer. Files in a `10 Bank Statements` subfolder are for the
+   Expenses Review: count them there, not as unrecognised. Then refresh the **Files Received** sheet: one row per
    file with a link to it (the Drive or OneDrive web view link, or a relative path for a local folder), its folder and created
    date. Keep the person's notes and hand-set Have it? values, add new files, and mark
    vanished files in Notes instead of deleting rows. Tell the person the links only open

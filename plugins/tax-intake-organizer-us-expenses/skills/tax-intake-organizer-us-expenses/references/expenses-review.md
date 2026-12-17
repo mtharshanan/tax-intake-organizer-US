@@ -1,5 +1,7 @@
 # Expenses Review ("review my bank statements")
 
+Works on its own or with the tax organizer; sections 1, 2 and 8 say what changes.
+
 Reads the person's own bank, credit card and brokerage statements and builds one
 workbook, the "<year> Expenses Review", that finds the tax-related spending and income
 in them: rental and business expenses by property or business, charity, medical,
@@ -40,7 +42,10 @@ add their statements there:
 - Brokerage accounts: the monthly or year-end statements; the 1099s still go in
   `03 Investments`.
 
-No organizer folder yet? Use any folder the person names; the rest is the same.
+No organizer folder? Use any folder the person names, or statements they attach, and
+save the workbook next to them; the rest is the same. Without the organizer, ask for
+the rental property and business names (section 2) and stop after section 7: the
+Summary is the result to hand to a preparer.
 
 When the organizer's folder check runs, files in this subfolder are statements for this
 review, not checklist documents: don't list them as unrecognised.
@@ -157,7 +162,8 @@ When the person says the Payee Map is done ("copy my expenses to the organizer")
    working on a shared organizer.
 4. Mark those categories Copied to organizer? = Yes, and say which sheets changed.
 
-No organizer yet? Offer to build one first; the totals wait in the Summary.
+No organizer? Say the Summary is ready to hand to their preparer as it is, and mention
+once that the Tax Intake Organizer (US) can take the totals.
 
 ## 9. Privacy and sharing
 

@@ -1,0 +1,18 @@
+{
+  "name": "tax-intake-organizer-us-expenses",
+  "displayName": "Tax Intake Organizer (US): Expenses Review",
+  "description": "Expenses Review add-on for the Tax Intake Organizer (US): reads your own bank, credit card and brokerage statements with your permission, finds tax-related spending and income by category and by rental property or business, builds a year's Expenses Review workbook for you to confirm, and copies the confirmed totals into your tax organizer. Use it together with the tax-intake-organizer-us plugin.",
+  "version": "0.22.0",
+  "author": {
+    "name": "mtharshanan"
+  },
+  "license": "MIT",
+  "keywords": [
+    "tax",
+    "tax-organizer",
+    "expenses",
+    "bank-statements",
+    "rental-property",
+    "deductions"
+  ]
+}

@@ -50,6 +50,17 @@
         "url": "https://github.com/mtharshanan"
       },
       "homepage": "https://github.com/mtharshanan/tax-intake-organizer-US"
+    },
+    {
+      "name": "tax-intake-organizer-us-expenses",
+      "source": "./plugins/tax-intake-organizer-us-expenses",
+      "description": "Expenses Review add-on for the Tax Intake Organizer (US): finds tax-related spending in your own bank, card and brokerage statements and copies the totals you confirm into the organizer. Add it next to tax-intake-organizer-us.",
+      "category": "productivity",
+      "author": {
+        "name": "mtharshanan",
+        "url": "https://github.com/mtharshanan"
+      },
+      "homepage": "https://github.com/mtharshanan/tax-intake-organizer-US"
     }
   ]
 }

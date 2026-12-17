@@ -32,6 +32,10 @@ ROOT = os.path.normpath(os.path.join(HERE, ".."))
 PLUGIN = os.path.join(ROOT, "plugins", "tax-intake-organizer-us")
 SKILL = os.path.join(PLUGIN, "skills", "tax-intake-organizer")
 SHARED_DIRS = ["structure", "config", "examples", "references"]
+# The Expenses Review add-on (a separate Claude plugin) goes into every edition's one skill.
+EXPENSES = os.path.join(ROOT, "plugins", "tax-intake-organizer-us-expenses", "skills",
+                        "tax-intake-organizer-us-expenses")
+EXPENSES_DIRS = ["structure", "references"]
 # The core Claude plugin holds only WA and the no-income-tax states; the regional
 # modules live in state-modules/<region>/ (the directory's text limit). The editions have
 # no such limit, so they get every state in one skill, in config/states/.
@@ -93,8 +97,12 @@ EDITIONS = {
 
 
 def version():
-    with open(os.path.join(PLUGIN, ".claude-plugin", "plugin.json"), encoding="utf-8") as f:
-        return json.load(f)["version"]
+    """The newest of the core and Expenses Review plugin versions: an edition holds both."""
+    vs = []
+    for p in (PLUGIN, os.path.join(EXPENSES, "..", "..")):
+        with open(os.path.join(p, ".claude-plugin", "plugin.json"), encoding="utf-8") as f:
+            vs.append(json.load(f)["version"])
+    return max(vs, key=lambda v: tuple(int(x) for x in v.split(".")))
 
 
 def years():
@@ -129,6 +137,7 @@ def collect(edition):
     top, own = ed["top"], os.path.join(ROOT, edition, "skill")
     files = {}
     for base, d, prefix in ([(SKILL, d, "") for d in SHARED_DIRS]
+                            + [(EXPENSES, d, "") for d in EXPENSES_DIRS]
                             + [(s, "", "config/states/") for s in STATE_DIRS]):
         for dp, _, fs in os.walk(os.path.join(base, d)):
             for f in sorted(fs):

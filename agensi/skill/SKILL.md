@@ -34,6 +34,8 @@ of this skill can't be read, stop and say so.
   `references/preparer-handoff.md`, `references/helpers.md`,
   `references/file-contract.md`: rules for the folder, the crosscheck, the preparer
   summary and helpers.
+- `references/expenses-review.md` and `structure/expenses-review.json`: the optional
+  Expenses Review from bank, card and brokerage statements (Step 8).
 - `references/assistant-differences.md`: **read this before using any other
   reference.** It says how to match each step to what you can do in this assistant
   (run code, reach files or cloud storage, draft email), and what to do instead when
@@ -159,6 +161,15 @@ sheet, read it when they check their folder and lead with the open items.
 When the person says "add a helper" (or wants a spouse or family member to help gather
 documents), follow `references/helpers.md` with `assistant-differences.md` "Helpers".
 Never send an email yourself; the person sends the invite.
+
+## Step 8: Expenses Review (optional)
+
+When the person asks to review their bank, card or brokerage statements for tax-related
+spending ("review my bank statements", "expenses review"), follow
+`references/expenses-review.md` with `structure/expenses-review.json`, and
+`assistant-differences.md` "Tax folder" for where the statements are and where the workbook is saved.
+Ask before reading any statement, keep account numbers to the last 4, and copy totals
+into the organizer only after the person confirms them.
 
 ## Rebuilding a filled-in organizer
 

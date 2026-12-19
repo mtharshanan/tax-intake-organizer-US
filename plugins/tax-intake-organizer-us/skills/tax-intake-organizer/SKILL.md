@@ -22,7 +22,9 @@ Claude builds the workbook itself with the built-in `xlsx` skill, following
   This plugin holds WA (capital gains tax only) and
   `config/states/no_income_tax/<year>.json` (no state sheet, only a note). The other
   2026 modules come in three state packs, each a separate plugin with its own skill;
-  read the state's file from that skill's folder:
+  read the state's file from that skill's folder. This plugin lists the three packs as
+  dependencies, so Claude Code adds them along with it; in Claude chat and Cowork a pack
+  may still need adding on its own:
   - **tax-intake-organizer-us-northeast**: NY, NJ, CT, PA, MA, MD, VA, DC
   - **tax-intake-organizer-us-midwest**: MI, IN, OH, IL, WI, MN, MO, IA, KY
   - **tax-intake-organizer-us-south-and-west**: CA, OR, AZ, CO, UT, ID, GA, NC, SC, AL,

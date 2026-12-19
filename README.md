@@ -105,8 +105,10 @@ organizer (the plugin directory limits how much text one plugin can hold):
 | `tax-intake-organizer-us-midwest` | MI, IN, OH, IL, WI, MN, MO, IA, KY |
 | `tax-intake-organizer-us-south-and-west` | CA, OR, AZ, CO, UT, ID, GA, NC, SC, AL, MS, LA |
 
-Washington (capital gains tax) and the no-income-tax states are in the main plugin. If
-your state's pack isn't added, Claude says which one to add and can build with a
+Washington (capital gains tax) and the no-income-tax states are in the main plugin. The
+main plugin lists the three packs as dependencies, so installing it in Claude Code adds
+them too. In Claude chat and Cowork, add the pack for your state from the directory as
+well. If your state's pack isn't added, Claude says which one to add and can build with a
 placeholder state sheet in the meantime. The Gemini, Copilot and Agensi editions include
 every state.
 
@@ -183,8 +185,7 @@ The plugin is in `plugins/tax-intake-organizer-us/`, Tax Expenses Review in
 
 ```
 /plugin marketplace add mtharshanan/tax-intake-organizer-US
-/plugin install tax-intake-organizer-us@tax-intake-organizer-us
-/plugin install tax-intake-organizer-us-northeast@tax-intake-organizer-us   # your state's pack: -northeast, -midwest or -south-and-west
+/plugin install tax-intake-organizer-us@tax-intake-organizer-us   # also adds the three state packs
 /plugin install tax-expenses-review-us@tax-intake-organizer-us     # optional: Expenses Review
 ```
 

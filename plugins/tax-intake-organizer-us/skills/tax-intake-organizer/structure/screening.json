@@ -31,7 +31,7 @@
 {"id":"medical","q":"Did you have large medical or dental bills not covered by insurance?","sheet":"health"},
 {"id":"marketplace","q":"Did you have health insurance through the Marketplace (the federal or a state exchange, Form 1095-A)?","sheet":"health"},
 {"id":"ira_contrib","q":"Did you contribute to a traditional or Roth IRA, or convert to a Roth?","sheet":"retirement_hsa"},
-{"id":"hsa","q":"Did you have a Health Savings Account (HSA) or a high-deductible health plan?","sheet":"retirement_hsa"},
+{"id":"hsa","q":"Did you have a Health Savings Account (HSA) or a high-deductible health plan?","sheet":"retirement_hsa","help":"Yes also adds an HSA Ledger sheet to track medical receipts."},
 {"id":"trump_account","q":"Do you have a child born 2025-2028, or want to open a Trump account for a child?","sheet":"retirement_hsa"},
 {"id":"childcare","q":"Did you pay for daycare, preschool, after-school care, or summer day camp?","sheet":"education"},
 {"id":"college_student","q":"Do you have a child in college, or an adult child (19 or older) you still support?","sheet":"dependents","help":"A full-time student under 24 can still be your qualifying child. Other adult dependents may qualify for a $500 credit."},

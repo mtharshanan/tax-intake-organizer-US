@@ -2,8 +2,11 @@
 
 The same tax organizer as the Claude plugin, packaged as a free skill for the
 [Agensi](https://www.agensi.io) marketplace. People connect their AI assistant (Claude,
-ChatGPT, Codex, Cursor and others) to Agensi once, and the skill loads from there in its
-latest version.
+ChatGPT, Claude Code, Codex, Cursor, Muse and others) to Agensi once, and the skill loads
+from there in its latest version.
+
+**Muse:** tested 2026-12-28 with v0.23.0, connected to Agensi's MCP server with OAuth
+sign-in: it loaded the skill and rebuilt an organizer in Google Drive.
 
 This folder is separate from the Claude plugin. Nothing here is read by the Claude plugin
 directory, which only reads `plugins/tax-intake-organizer-us/`.
@@ -37,11 +40,12 @@ This writes `dist/tax-intake-organizer-agensi-<version>.zip`. Its main folder,
 2. Upload the `.zip`. Agensi finds `SKILL.md` and fills in the name, summary, version
    and tags from its front matter.
 3. Fill in the listing:
-   - **Title:** Tax Intake Organizer (US)
+   - **Title:** Tax Organizer & Document Checklist (US) (the live title; don't rename it)
    - **Category:** Finance & Accounting
    - **Price:** Free
    - **Description:** use the text below. Agensi doesn't allow links to other sites
-     (GitHub, other versions) in a listing, so it has none.
+     (GitHub, other versions) in a listing, so it has none. Tags, use cases and the
+     changelog are below it.
 4. Submit. Every new listing gets Agensi's security scan and a review by a person.
 5. Before announcing it, test it: connect Claude to Agensi (agensi.io/docs/mcp-setup),
    ask for a tax organizer, and check that the assistant reads the state and federal
@@ -52,27 +56,73 @@ To update it, rebuild the `.zip` and upload it as a new version of the same list
 
 ### Listing description
 
-> Build a personalized tax organizer for your tax preparer. Your assistant asks a short
-> set of questions (filing status, income, home, family, savings, states) and builds an
-> Excel workbook with only the sheets that apply to you: W-2s, 1099s, self-employment,
-> rentals, LLCs and partnerships, mortgage and property tax, charity, investments,
-> retirement and HSA, education, childcare, estimated payments and more, plus a document
-> checklist tailored to your answers.
+> Build a tax organizer for your tax preparer, and see which forms you're still waiting for.
+> Free. Federal plus 29 states and DC, tax year 2026.
 >
-> Covers federal and 29 states plus DC (including local taxes in PA, MI, IN, OH, MD,
-> MO, KY, OR and AL), WA capital gains tax, states with no income tax, and people who
-> moved or worked in more than one state. Tax year 2026.
+> Your assistant asks a few short rounds of questions and builds an Excel workbook with only
+> the sheets that apply to you, plus a document checklist tailored to your answers.
 >
-> Optional: set up a Tax folder (Google Drive, OneDrive, Dropbox, Box, iCloud Drive or
-> your computer), check your documents against the checklist by file name, invite a
-> family member to help, and write a one-page summary for your preparer.
+> **Forms tracker (new).** For each document you need, the checklist shows when it usually
+> arrives, whether it's received, waiting or late, and the next step. List the forms you
+> got last year and they're added too, so nothing is forgotten.
 >
-> Privacy first: documents are matched by file name only and never opened without your
-> permission; the organizer asks for the last 4 digits of an SSN at most and never
-> account numbers or passwords. It collects information for your preparer; it is not
-> tax advice and doesn't calculate your tax.
+> **What it covers.** W-2s and 1099s, self-employed and Schedule C income and expenses,
+> rental properties, LLCs, partnerships and K-1s, investments and crypto, mortgage and
+> property tax, charity, medical, retirement income, IRAs and backdoor Roth, an HSA with a
+> receipts ledger (new), 529 plans, education, childcare, foreign accounts, estimated
+> payments and gifts. State sheets include local taxes in PA, MI, IN, OH, MD, MO, KY, OR and
+> AL, WA capital gains, and people who moved or worked in more than one state.
 >
-> Works best in an assistant that can run code to create Excel files.
+> **Tax folder (optional).** Set up a folder in Google Drive, OneDrive, Dropbox, Box, iCloud
+> Drive or on your computer. Your assistant checks it against the checklist by file name.
+> Invite a family member to help, and send your preparer a one-page summary.
+>
+> **Expenses Review (optional, new).** If you ask for it, your assistant reads the bank, card
+> and brokerage statements you choose and totals the tax-related spending by category, and by
+> rental property or business. You confirm the totals before any go into your organizer.
+>
+> **Privacy.** Tax documents are matched by file name and never opened unless you agree. Bank
+> statements are read only when you ask for an Expenses Review. The organizer asks for the
+> last 4 digits of an SSN at most, and never full account numbers or passwords.
+>
+> It organizes information for your preparer. It doesn't calculate your tax or give tax
+> advice, and it doesn't scan your inbox. Works best in an assistant that can run code to
+> create Excel files.
+
+### Compatibility
+
+> Works with Claude, ChatGPT, Claude Code, Codex, Cursor and Muse. Your assistant must be
+> able to run code (Python) to create the Excel file. The Tax folder also needs access to
+> your files, or to cloud storage such as Google Drive or OneDrive.
+
+### Tags
+
+tax organizer, tax checklist, tax documents, self-employed, Schedule C, rental property,
+1099, W-2, HSA, 529, multi-state
+
+### Use cases
+
+- **Freelancer with a rental:** "Build my 2026 tax organizer. I freelance, own a rental condo
+  and moved from New York to New Jersey. Last year I got two 1099-NECs, a 1098 and a 1099-INT."
+- **Helping a parent:** "I'm helping my mom with her taxes. She has Social Security, a pension
+  and a brokerage account. Set up a tax folder we can share and tell me what's still missing."
+- **Mid-season check:** "Check my tax folder. Which forms are late, and what do I do next?"
+
+### Changelog for 0.23.0 (the live listing was 0.19.0)
+
+> - Forms tracker: the Document Checklist now shows when each form usually arrives, its status
+>   (waiting, received, late, not coming) and the next step. Start Here counts them.
+> - Last year's forms: list them, or point to last year's folder, and they're added to the
+>   checklist. File names only.
+> - HSA Ledger: a new sheet for medical receipts, with totals reimbursed and not reimbursed.
+>   It appears only if you have an HSA.
+> - Preparer summary: missing forms now show their expected date and whether they're late.
+> - Expenses Review (added in 0.22.0): optional. Reads the bank, card and brokerage statements
+>   you choose, only when you ask, and totals tax-related spending for you to confirm.
+> - Folder check: a W-2 from an employer starting with G is no longer mistaken for a W-2G.
+> - Rebuilding an organizer you already filled in keeps your answers, entries and waived forms.
+> - Still free and still organization only: no tax calculation, no tax advice, no inbox
+>   scanning.
 
 ## What's different from the Claude plugin
 

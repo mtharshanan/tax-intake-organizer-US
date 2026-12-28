@@ -43,7 +43,9 @@ Ask Claude for a tax organizer and it will:
    LLCs? ...), with tap-to-select choices where your app has them, and how many rental
    properties and businesses you have. Prefer one list? Say "just give me all the questions."
 2. Build a workbook with only the sheets that apply to you
-3. Generate a document checklist that updates as you change your answers
+3. Generate a document checklist that updates as you change your answers, with a **forms
+   tracker**: when each form usually arrives, what's received, waiting or late, and the next
+   step. List last year's forms and they're added too
 4. Show the year's key limits (IRA, HSA, 401(k), SALT cap, and more) with sources
 5. Optionally, set up a **Tax-2026 folder** in Google Drive, OneDrive, Dropbox, Box,
    iCloud Drive, or a folder on your computer, with subfolders for each kind of document (Income, Investments,
@@ -61,7 +63,7 @@ Sheets cover: taxpayer info and filing status, dependents (including college stu
 and overtime deductions), interest and dividends, investment sales and crypto, retirement
 income and Social Security, self-employment, LLCs, partnerships and S corps, rental and investment property (mortgage, property tax, HOA, expenses), other income (1099-G, K-1,
 foreign accounts), home and mortgage, solar and energy credits carried forward and energy rebates, DMV vehicle registration, car loan interest, charitable giving, gifts to family (Form 709), health
-coverage and medical, IRA/HSA/Trump accounts, education, 529 plans and childcare, estimated payments
+coverage and medical, IRA/HSA/Trump accounts, an HSA receipts ledger, education, 529 plans and childcare, estimated payments
 and prior-year details, questions for your preparer, and a California section (see below).
 
 It collects information. It does not calculate your tax or replace your preparer.
@@ -327,8 +329,9 @@ Full policy: [Privacy](PRIVACY.md).
 ## Gemini, Copilot and Agensi editions
 
 The same organizer is also packaged as a skill for the Gemini app, for Microsoft
-Copilot, and for the Agensi skills marketplace (for Claude, ChatGPT, Codex, Cursor and
-other assistants), from the same data files. See [gemini/README.md](gemini/README.md),
+Copilot, and for the Agensi skills marketplace (for Claude, ChatGPT, Claude Code, Codex,
+Cursor, Muse and other assistants), from the same data files. The assistant must be able
+to run code (Python) to create the Excel file. See [gemini/README.md](gemini/README.md),
 [copilot/README.md](copilot/README.md) and [agensi/README.md](agensi/README.md). They live outside the plugin folder and don't
 change the Claude plugin.
 

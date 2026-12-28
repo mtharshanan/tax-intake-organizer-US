@@ -5,6 +5,10 @@ It interviews the person, builds the organizer workbook (`.xlsx`, which converts
 Google Sheet), lays out a Tax folder, checks the documents in it by file name, and writes
 the one-page summary for the preparer.
 
+**Status:** tested 2026-12-06 in the Gemini app on the web: the `.zip` uploaded, Gemini
+used the skill on its own, and it built a 16-sheet California organizer. v0.23.0 (forms
+tracker and HSA Ledger) passes the package checks but hasn't been tested in Gemini yet.
+
 This folder is separate from the Claude plugin. Nothing here is read by the Claude plugin
 directory, which only reads `plugins/tax-intake-organizer-us/`.
 
@@ -34,18 +38,25 @@ committed. `python3 dev/build_editions.py gemini --check` runs the checks only;
 
 ## Add it to Gemini
 
-1. On the web, open gemini.google.com > Customize > Skills (also in the Gemini Mac and
-   phone apps).
+1. On the web, open gemini.google.com > Customize > Skills (also in the Gemini Mac app).
 2. Create > Upload, and choose the `.zip`.
 3. In a chat, ask for a tax organizer, or @mention the skill.
 
-To update it, delete the old skill and upload the new `.zip`.
+To update it, open the skill's More menu, choose **Replace skill** and upload the whole
+new `.zip`. A skill can hold up to 100 MB of files, and its scripts can't use the internet
+(this skill has none).
+
+Skills replace Gems. Google moved adult personal accounts in November and December 2026,
+and has announced March 2027 for Workspace business, enterprise and non-profit accounts
+and June 2027 for education.
 
 ## Share it
 
 Gemini shares a skill from its Skills page on the web: Share, then Viewer access for
-people who'll only use it. Gemini keeps the shared copy in Google Drive. GitHub stays the
-source: rebuild the `.zip` from here for each release rather than editing the shared copy.
+people who'll only use it, or Editor access for people who'll change it. Gemini keeps the
+shared copy in Google Drive. GitHub stays the source: rebuild the `.zip` from here for
+each release rather than editing the shared copy.
+We know of no public marketplace for personal Gemini skills.
 
 ## What's different from the Claude plugin
 

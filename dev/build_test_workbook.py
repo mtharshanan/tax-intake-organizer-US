@@ -49,6 +49,7 @@ def find(rel):
     return os.path.join(ROOT, rel)
 
 NAVY = "1F3864"
+LATE = "Late — follow up"
 thin = Side(style="thin", color="BFBFBF")
 BORDER = Border(left=thin, right=thin, top=thin, bottom=thin)
 F_TITLE = Font(name="Calibri", size=16, bold=True, color=NAVY)
@@ -110,6 +111,14 @@ def load_modules(year, codes):
     return mods, warnings
 
 
+def add_tracking(docs):
+    """build-workbook.md section 1 step 5: dates and next steps for state-listed documents."""
+    extra = load("structure/state-documents.json").get("tracking", {})
+    for d in docs:
+        for k, v in extra.get(d["doc"], {}).items():
+            d.setdefault(k, v)
+
+
 def merge(fed, mods):
     questions = list(load("structure/screening.json")["questions"])
     sheets = list(load("structure/sheets.json")["sheets"])
@@ -129,7 +138,47 @@ def merge(fed, mods):
                     ex["needs"] = "always"
                 else:
                     ex["needs"] = list(ex["needs"]) + [n for n in d["needs"] if n not in ex["needs"]]
+    add_tracking(docs)
     return questions, sheets, docs
+
+
+# ---------------------------------------------------------------- file names (document-folder.md Step D.2)
+def compact(t):
+    return re.sub(r"[^a-z0-9&]", "", t.lower())
+
+
+def in_name(kw, name):
+    """Keyword in a file name, compared in compact form. A keyword with a digit that ends in
+    a letter (W-2G, 1099-B) must end at the end of a word, so "W-2 - Google" isn't a W-2G."""
+    k = compact(kw)
+    if not (re.search(r"\d", k) and k[-1].isalpha()):
+        return k in compact(name)
+    return re.search(r"[^a-z0-9&]*".join(map(re.escape, k)) + r"(?![a-z])", name.lower()) is not None
+
+
+def recognise(name, docs, combined=None):
+    """Names of the checklist documents a file name (or a typed form name) counts for."""
+    out = next((list(names) for kw, names in (combined or {}).items() if in_name(kw, name)), [])
+    best = max(((len(compact(k)), -i, d["doc"]) for i, d in enumerate(docs) for k in d.get("match", [])
+                if in_name(k, name)), default=None)
+    if best and best[2] not in out:
+        out.append(best[2])
+    return out
+
+
+def seed_last_year(docs, profile):
+    """build-workbook.md section 5, "Last year's forms"."""
+    for f in (profile or {}).get("last_year_forms", []):
+        got = recognise(f["form"], docs)
+        d = next((x for x in docs if got and x["doc"] == got[0]), None) or \
+            next((x for x in docs if x["doc"] == f["form"]), None)
+        if d is None:
+            d = {"doc": f["form"], "what": "On last year's list", "from": "", "needs": "last_year",
+                 "folder": "unsorted", "next": "own"}
+            docs.append(d)
+        d["last_year"] = True
+        d["payers"] = d.get("payers", []) + [p for p in f.get("payers", []) if p not in d.get("payers", [])]
+    return docs
 
 
 def included(sheet, profile):
@@ -320,6 +369,8 @@ def draw_sheet(wb, sheet, ph, profile, year, dvs):
                                          else m.group(0), expr)
                         c.value = expr
                         style_formula(c)
+                        if f.get("fmt") in NUMFMT:
+                            c.number_format = NUMFMT[f["fmt"]]
                     else:
                         style_input(c, kind)
                         dvs.add(ws, c.coordinate, kind, f.get("options"))
@@ -337,7 +388,7 @@ def draw_sheet(wb, sheet, ph, profile, year, dvs):
                     h.font = F_HELP
                     h.alignment = Alignment(wrap_text=True, vertical="top")
                 r += 1
-            for col, w in ((1, 52), (2, 18), (3, 18), (4, 50)):
+            for col, w in enumerate(b.get("widths", (52, 18, 18, 50)), 1):
                 want(widths, col, w)
             r += 1
         elif t == "table":
@@ -380,6 +431,9 @@ def draw_sheet(wb, sheet, ph, profile, year, dvs):
                         style_input(c, kind)
                         dvs.add(ws, c.coordinate, kind, col.get("options"))
             r += nrows
+            if b.get("names"):
+                for k in range(1, len(cols) + 1):
+                    add_name(wb, f"R_{b['id']}_{k}", absref(ws, k, r0, k, r1))
             if b.get("total"):
                 ws.cell(r, 1, "Total").font = F_BOLD
                 for k, col in enumerate(cols, 1):
@@ -454,14 +508,32 @@ def build_screening(wb, questions, sheet_tab, inc_ids, profile, ph, year):
     return ws, (5, r - 1)
 
 
-def build_checklist(wb, docs, folders, qids, ph, year):
+def expected_text(e):
+    """Formula piece for a form date: "By <date>", or "Usually ..." when it isn't verified."""
+    when = f'TEXT(Y_{e["key"]},"mmm d, yyyy")'
+    if e.get("start"):
+        return f'"Usually {fmt_date(e["start"]).split(",")[0]} to "&{when}'
+    return ('"By "&' if e.get("status") == "verified" else '"Usually by "&') + when
+
+
+def next_step(d, steps):
+    if d.get("next"):
+        return steps[d["next"]]
+    frm = d.get("from", "")
+    return steps["own"] if not frm or frm.startswith("You") else f"Request a copy from: {frm}"
+
+
+def build_checklist(wb, docs, folders, qids, ph, year, fed, today="TODAY()"):
     ws = wb.create_sheet("Document Checklist")
     sheet_setup(ws)
     title(ws, "Document Checklist",
           "Built from your Screening answers. Mark each needed document when you have it. If you keep scans in "
-          "a Tax folder, save each one in the folder shown in the last column.", year)
+          "a Tax folder, save each one in the folder shown under Save in folder. Status follows Have it?: pick "
+          "Requested to stop a late reminder, or N/A if a form isn't coming.", year)
     header_row(ws, 4, ["Document", "What it covers", "Who sends it", "Needed?", "Have it?", "Notes",
-                       "Save in folder", "Files"])
+                       "Save in folder", "Files", "Expected by", "Status", "Next step", "Source"])
+    steps = load("structure/documents.json")["next_steps"]
+    dates = {e["key"][4:]: e for e in fed.get("form_dates", [])}
     fmap = {f["id"]: f["name"] for f in folders["folders"]}
     dv = DataValidation(type="list", formula1='"Yes,No,Requested,N/A"', allow_blank=True)
     ws.add_data_validation(dv)
@@ -474,7 +546,7 @@ def build_checklist(wb, docs, folders, qids, ph, year):
             c = ws.cell(r, col, fill(d.get(key, ""), ph))
             c.font = F_HELP
             c.alignment = Alignment(wrap_text=True, vertical="top")
-        if d["needs"] == "always":
+        if d["needs"] in ("always", "last_year"):
             fx = '="Needed"'
         else:
             for n in d["needs"]:
@@ -483,27 +555,47 @@ def build_checklist(wb, docs, folders, qids, ph, year):
             names = [f"Q_{n}" for n in d["needs"]]
             yes = ",".join(f'{q}="Yes",{q}="Not sure"' for q in names)
             no = ",".join(f'{q}="No"' for q in names)
-            fx = f'=IF(OR({yes}),"Needed",IF(AND({no}),"Not needed","Answer screening"))'
+            fx = f'=IF(OR($L{r}="Last year",{yes}),"Needed",IF(AND({no}),"Not needed","Answer screening"))'
         style_formula(ws.cell(r, 4, fx))
         style_input(ws.cell(r, 5), "choice")
         dv.add(f"E{r}")
         style_input(ws.cell(r, 6), "text")
+        if d.get("payers"):
+            ws.cell(r, 6).value = "Last year: " + "; ".join(d["payers"])
         g = ws.cell(r, 7, f"Tax-{year}/{fmap[d['folder']]}" if d.get("folder") in fmap else None)
         g.font = F_HELP
         h = ws.cell(r, 8, f"=COUNTIF('Files Received'!$A:$A,A{r})")
         style_formula(h)
         h.number_format = NUMFMT["number"]
         h.alignment = Alignment(horizontal="center")
+        due = dates[d["due"]] if d.get("due") else None
+        x = expected_text(due) if due else '"No set date"'
+        ws.cell(r, 9, f'=IF(D{r}="Needed",{x},"")')
+        late = f'IF(Y_{due["key"]}<{today},"{LATE}","Waiting")' if due else '"Waiting"'
+        ws.cell(r, 10, f'=IF(D{r}<>"Needed",D{r},IF(E{r}="Yes","Received",IF(E{r}="N/A","Waived / not coming",'
+                       f'IF(E{r}="Requested","Waiting",{late}))))')
+        ws.cell(r, 11, fill(next_step(d, steps), ph))
+        ws.cell(r, 12, "Last year" if d.get("last_year") else "Screening")
+        style_formula(ws.cell(r, 9))
+        style_formula(ws.cell(r, 10))
+        for col in (9, 10, 11, 12):
+            ws.cell(r, col).alignment = Alignment(wrap_text=True, vertical="top")
+        for col in (11, 12):
+            ws.cell(r, col).font = F_HELP
         r += 1
     last = r - 1
     rng = f"A5:G{last}"
-    ws.conditional_formatting.add(rng, FormulaRule(formula=['AND($D5="Needed",$E5<>"Yes")'], fill=FILL_RED))
+    ws.conditional_formatting.add(f"J5:J{last}", FormulaRule(
+        formula=['LEFT($J5,4)="Late"'], fill=PatternFill("solid", bgColor="C00000"), font=Font(color="FFFFFF", bold=True)))
+    ws.conditional_formatting.add(rng, FormulaRule(formula=['AND($D5="Needed",$E5<>"Yes",$E5<>"N/A")'], fill=FILL_RED))
     ws.conditional_formatting.add(rng, FormulaRule(formula=['AND($D5="Needed",$E5="Yes")'], fill=FILL_GREEN))
-    ws.conditional_formatting.add(rng, FormulaRule(formula=['$D5="Not needed"'], font=Font(color="A6A6A6")))
+    ws.conditional_formatting.add(f"A5:L{last}", FormulaRule(
+        formula=['OR($D5="Not needed",AND($D5="Needed",$E5="N/A"))'], font=Font(color="A6A6A6")))
     add_name(wb, "DOC_NEEDED", absref(ws, 4, 5, 4, last))
     add_name(wb, "DOC_HAVE", absref(ws, 5, 5, 5, last))
-    set_widths(ws, {1: 42, 2: 48, 3: 26, 4: 16, 5: 12, 6: 30, 7: 34, 8: 8})
-    ws.freeze_panes = "A5"
+    add_name(wb, "DOC_STATUS", absref(ws, 10, 5, 10, last))
+    set_widths(ws, {1: 42, 2: 48, 3: 26, 4: 16, 5: 12, 6: 30, 7: 34, 8: 8, 9: 24, 10: 20, 11: 48, 12: 12})
+    ws.freeze_panes = "B5"
     return ws
 
 
@@ -548,6 +640,19 @@ def build_limits(wb, fed, mods, ph, year):
             r += 1
 
     group("Federal", fed["values"])
+    ws.cell(r, 1, "When forms usually arrive").font = F_HEAD
+    r += 1
+    for e in fed.get("form_dates", []):
+        style_label(ws.cell(r, 1, e["label"]))
+        c = ws.cell(r, 2, dt.date.fromisoformat(e["value"]))
+        c.font, c.number_format, c.alignment = F_BOLD, "mmm d, yyyy", Alignment(horizontal="left")
+        add_name(wb, f"Y_{e['key']}", absref(ws, 2, r))
+        s = ws.cell(r, 3, e.get("status"))
+        if e.get("status") == "verify":
+            s.fill = FILL_RED
+        src = ws.cell(r, 4, e.get("source"))
+        src.font, src.alignment = F_HELP, Alignment(wrap_text=True, vertical="top")
+        r += 1
     for m in mods:
         if m.get("values"):
             group(m["name"], m["values"])
@@ -606,7 +711,8 @@ def build_start(wb, ws, fed, mods, profile, year, scr_rng, order_tabs, not_inc_t
     line("1. Answer every question on the Screening sheet (Yes / No / Not sure).")
     line("2. Fill in the yellow cells on each sheet the Screening sheet points you to. Leave anything that doesn't apply blank.")
     line("3. Gather the documents marked Needed on the Document Checklist, and mark them as you get them.")
-    line("Using a Tax folder? Save each document in the numbered folder shown in the checklist's last column, then ask Claude to \"check my tax folder\" to see what's received and what's still missing.", F_HELP, 2)
+    line("Using a Tax folder? Save each document in the numbered folder shown under Save in folder, then ask Claude to \"check my tax folder\" to see what's received and what's still missing.", F_HELP, 2)
+    line("Status on the checklist follows Have it?. Yes = received, Requested = keep waiting with no late reminder, N/A = not coming this year.", F_HELP, 2)
     line("4. Write anything you're unsure about on Questions for Preparer.")
     line("5. When you're done, say \"share with my preparer\" in Claude. Claude writes a one-page summary for your preparer and helps you share the Tax folder or upload it to their secure portal.")
     line("Someone helping you gather documents? Say \"add a helper\" in Claude to share the Tax folder with them.", F_HELP, 2)
@@ -641,8 +747,13 @@ def build_start(wb, ws, fed, mods, profile, year, scr_rng, order_tabs, not_inc_t
         style_formula(ws.cell(r, 2, fx))
         r += 1
     style_label(ws.cell(r, 1, "Documents still missing"))
-    style_formula(ws.cell(r, 2, f"=B{r - 2}-B{r - 1}"))
-    r += 2
+    style_formula(ws.cell(r, 2, f"=B{r + 1}+B{r + 2}"))
+    r += 1
+    for lbl, crit in (("    Waiting", "Waiting"), ("    Late, follow up", "Late*"), ("Waived / not coming", "Waived*")):
+        style_label(ws.cell(r, 1, lbl))
+        style_formula(ws.cell(r, 2, f'=COUNTIF(DOC_STATUS,"{crit}")'))
+        r += 1
+    r += 1
     head("Key dates")
     dates = [(f"Q{i} estimated payment", d) for i, d in enumerate(fed["estimated_payment_due_dates"], 1)]
     dates += [("Filing deadline", fed["filing_deadline"]), ("Extended deadline", fed["extension_deadline"])]
@@ -669,7 +780,7 @@ def build_start(wb, ws, fed, mods, profile, year, scr_rng, order_tabs, not_inc_t
 
 
 # ---------------------------------------------------------------- build
-def build(profile, year, out, blank=False):
+def build(profile, year, out, blank=False, today="TODAY()"):
     fed = load(f"config/federal/{year}.json")
     codes = []
     if profile:
@@ -678,11 +789,14 @@ def build(profile, year, out, blank=False):
                 codes.append(st)
     mods, warnings = load_modules(year, codes)
     questions, sheets, docs = merge(fed, mods)
+    docs = seed_last_year(docs, None if blank else profile)
     ph = build_placeholders(fed, mods)
     folders = load("structure/folders.json")
     prof = None if blank else profile
     inc = [s for s in sheets if included(s, prof)]
-    not_inc = [s for s in sheets if not included(s, prof)]
+    asked = {q["sheet"] for q in questions}
+    # A left-out sheet no screening question points to (HSA Ledger) isn't listed.
+    not_inc = [s for s in sheets if not included(s, prof) and s["id"] in asked]
     inc_ids = {s["id"] for s in inc}
     sheet_tab = {s["id"]: fill(s["tab"], ph) for s in sheets}
     tabs = [sheet_tab[s["id"]] for s in inc]
@@ -697,7 +811,7 @@ def build(profile, year, out, blank=False):
     start.title = "Start Here"
     dvs = Validations()
     scr, scr_rng = build_screening(wb, questions, sheet_tab, inc_ids, prof, ph, year)
-    build_checklist(wb, docs, folders, {q["id"] for q in questions}, ph, year)
+    build_checklist(wb, docs, folders, {q["id"] for q in questions}, ph, year, fed, today)
     build_files_received(wb, year)
     build_limits_later = []
     for s in inc:

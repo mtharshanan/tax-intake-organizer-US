@@ -49,5 +49,17 @@
 {"key":"ss_wage_base","label":"Social Security wage base","value":184500,"fmt":"currency","status":"verified","source":"SSA 2026 COLA fact sheet (Oct 2025)"},
 {"key":"energy_credits_status","label":"Home energy credits (25C and 25D)","value":"Ended for property placed in service after Dec 31, 2025; unused 25D credit from earlier years still carries forward","status":"statutory","source":"OBBBA (P.L. 119-21) secs. 70505-70506; IRC 25D(c) carryforward"}
 ],
+"form_dates":[
+{"key":"due_w2","label":"Form W-2","value":"2027-02-01","fmt":"date","status":"verified","source":"IRS 2026 General Instructions for Forms W-2 and W-3 (Jan 31 is a Sunday)"},
+{"key":"due_jan","label":"Most 1099s (INT, DIV, R, G, K, NEC, MISC, C, Q, SA), W-2G, 1098, 1098-T, 1098-E","value":"2027-02-01","fmt":"date","status":"verified","source":"IRS General Instructions for Certain Information Returns; weekend rule in 2026 Pub. 1099"},
+{"key":"due_ssa","label":"Form SSA-1099","value":"2027-02-01","fmt":"date","status":"verified","source":"SSA: sent each January, replacements online from Feb 1"},
+{"key":"due_broker","label":"Forms 1099-B, 1099-DA, 1099-S and consolidated brokerage 1099","value":"2027-02-16","fmt":"date","status":"verified","source":"2026 Pub. 1099 (Feb 15 is a federal holiday); corrected forms can follow"},
+{"key":"due_car_loan","label":"Car loan interest statement","value":"2027-02-01","fmt":"date","status":"verify","source":"IRC 6050AA (OBBBA); new for 2026"},
+{"key":"due_1095a","label":"Form 1095-A","value":"2027-02-15","fmt":"date","status":"verify","source":"HealthCare.gov: by mail by mid-February, often online earlier; state marketplaces vary"},
+{"key":"due_1095bc","label":"Forms 1095-B and 1095-C","value":"2027-03-02","fmt":"date","status":"verified","source":"IRS 2026 Instructions for Form 1095-C; may be sent only on request"},
+{"key":"due_state_health","label":"State health coverage forms (MA 1099-HC, CA FTB 3895)","value":"2027-02-01","fmt":"date","status":"verify","source":"State rule is Jan 31; weekend shift assumed"},
+{"key":"due_k1","label":"Schedule K-1","value":"2027-04-15","fmt":"date","start":"2027-03-15","status":"verify","source":"Partnership and S corporation returns are due Mar 15, trusts Apr 15; often later when the entity extends"},
+{"key":"due_5498","label":"Forms 5498 and 5498-SA","value":"2027-06-01","fmt":"date","status":"verified","source":"IRS instructions: May 31 (a holiday in 2027), after the filing deadline"}
+],
 "notes":["Clean vehicle (EV) credits ended for vehicles acquired after Sept 30, 2025.","Energy-efficient home improvement (25C) and residential clean energy (25D) credits ended for property placed in service after Dec 31, 2025. Unused 25D credit from earlier years can still be used in 2026 and later (verify); the 25C credit never carried forward.","Utility energy-conservation subsidies (IRC 136) and state Home Energy Rebates (IRS Announcement 2024-19) aren't income but reduce the cost basis of the home and any credit figured on it. SREC sales are generally income (verify).","Trump accounts: contributions allowed starting July 4, 2026; $1,000 federal pilot deposit for children born 2025-2028 (elected on Form 4547)."]
 }

@@ -9,7 +9,8 @@ writes the one-page summary for the preparer.
 account: the skill installed, Copilot used it on its own, and it built the full organizer
 (Start Here, Screening, Document Checklist, Files Received, Limits and the California
 sheet) with working formulas. Copilot Chat on a work account without a Copilot licence
-(Basic) accepts the upload but never loads the skill.
+(Basic) accepts the upload but never loads the skill. v0.23.0 (forms tracker and HSA
+Ledger) passes the package checks but hasn't been tested in Copilot yet.
 
 This folder is separate from the Claude plugin. Nothing here is read by the Claude plugin
 directory, which only reads `plugins/tax-intake-organizer-us/`.
@@ -39,7 +40,7 @@ requires. `LICENSE` is packaged as `LICENSE.txt` because Copilot only takes list
 types. The state files are merged into one `config/states-<year>.json` per year, keyed by
 state code, with the paths in the copied text changed to match: a personal skill may have
 at most 20 files besides `SKILL.md`, and no path may be more than 3 levels deep. The
-package is 17 files. `dist/` isn't committed. `python3 dev/build_editions.py copilot --check` runs the
+package is 19 files (18 besides `SKILL.md`). `dist/` isn't committed. `python3 dev/build_editions.py copilot --check` runs the
 checks only (front matter, file types, file count, folder depth, size); `dev/run_tests.py`
 runs them too.
 

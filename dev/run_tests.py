@@ -16,9 +16,13 @@ What it does:
     the section 6 rules: no formula errors, no {placeholder} left, every Y_ / Q_ / T_
     name used in a formula exists, sheet links in the location form, Start Here and
     Screening agree on what's not included, and every Files count is 0.
+ 4. Runs dev/test_tracker.py: forms tracker, last year's forms, folder check, HSA Ledger
+    and rebuilding older organizers (skipped with --no-recalc).
+LibreOffice runs side by side, up to four at a time.
 Exit code 1 on any failure.
 """
 import argparse
+import concurrent.futures as cf
 import glob
 import json
 import os
@@ -154,9 +158,10 @@ def lint_federal(fed_keys):
 
 # ---------------------------------------------------------------- 3. check a build
 def recalc(path):
-    out = tempfile.mkdtemp()
-    r = subprocess.run(["soffice", "--headless", "--calc", "--convert-to", "xlsx", "--outdir", out, path],
+    out, prof = tempfile.mkdtemp(), tempfile.mkdtemp()  # own profile: calls run side by side
+    r = subprocess.run(["soffice", f"-env:UserInstallation=file://{prof}", "--headless", "--calc", "--convert-to", "xlsx", "--outdir", out, path],
                        capture_output=True, text=True, timeout=180)
+    shutil.rmtree(prof, ignore_errors=True)
     res = os.path.join(out, os.path.basename(path))
     if not os.path.exists(res):
         fail(f"{os.path.basename(path)}: LibreOffice recalc failed: {r.stderr[-300:]}")
@@ -165,10 +170,10 @@ def recalc(path):
 
 
 ERR = ("#REF!", "#NAME?", "#VALUE!", "#DIV/0!", "#N/A", "#NUM!", "#NULL!")
-NAME_RE = re.compile(r"\b([QYT]_[A-Za-z0-9_]+)\b")
+NAME_RE = re.compile(r"\b([QYTR]_[A-Za-z0-9_]+)\b")
 
 
-def check(path, label, do_recalc=True):
+def check(path, label, rc):
     wb = load_workbook(path)
     names = set(wb.defined_names.keys())
     # formulas reference only existing names; no leftover placeholders
@@ -206,7 +211,6 @@ def check(path, label, do_recalc=True):
         if not any(c.value == t and c.hyperlink is not None for c in start["A"]):
             fail(f"{label}: Start Here has no link to {t}")
     # recalculated values
-    rc = recalc(path) if do_recalc else None
     if not rc:
         return
     wv = load_workbook(rc, data_only=True)
@@ -276,6 +280,33 @@ def lint_one_package(PLUGIN):
         fail(f"package: {pname} non-image files total {total / 1024:.1f} KiB, over 500 KiB")
 
 
+def lint_tracker():
+    """form_dates are complete, and every `due` and `next` exists."""
+    import datetime as dt
+    dates = {}
+    for e in B.load(f"config/federal/{YEAR}.json")["form_dates"]:
+        for k in ("key", "label", "value", "status", "source"):
+            if not e.get(k):
+                fail(f"form_dates: {e.get('key')} has no {k}")
+        dt.date.fromisoformat(e["value"])
+        if e["status"] not in ("verified", "verify"):
+            fail(f"form_dates: {e['key']} status {e['status']}")
+        dates[e["key"]] = e
+    std = B.load("structure/state-documents.json")
+    steps = B.load("structure/documents.json")["next_steps"]
+    docs = B.load("structure/documents.json")["documents"]
+    for d in docs + list(std["documents"].values()) + list(std["tracking"].values()):
+        if d.get("due") and "due_" + d["due"] not in dates:
+            fail(f"tracker: unknown due {d['due']}")
+        if d.get("next") and d["next"] not in steps:
+            fail(f"tracker: unknown next {d['next']}")
+    known = {d.get("doc") for st in state_codes() for d in
+             B.expand_std_docs(B.load(f"config/states/{st}/{YEAR}.json")).get("documents", [])}
+    for name in std["tracking"]:
+        if name not in known:
+            fail(f"tracker: no state lists {name!r}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--states")
@@ -296,6 +327,7 @@ def main():
     if subprocess.run([sys.executable, os.path.join(HERE, "build_editions.py"), "--check"]).returncode:
         fail("editions: dev/build_editions.py --check failed")
     lint_federal(fed_keys)
+    lint_tracker()
     for st in states:
         lint(st, fed_keys, fed_sheet_ids, folder_ids, fed_qids)
 
@@ -305,6 +337,7 @@ def main():
     ex = B.load("examples/sample-profile.json")
     builds.append(("example-profile", ex, False))
     print("Build and check")
+    built = []
     for name, prof, blank in builds:
         path = os.path.join(out, f"test-{name}.xlsx")
         try:
@@ -312,9 +345,16 @@ def main():
         except Exception as e:  # noqa: BLE001
             fail(f"{name}: build error {type(e).__name__}: {e}")
             continue
-        n = check(path, name, not a.no_recalc)
+        built.append((name, path, info))
+    with cf.ThreadPoolExecutor(min(4, os.cpu_count() or 2)) as ex:
+        rcs = list(ex.map(lambda b: None if a.no_recalc else recalc(b[1]), built))
+    for (name, path, info), rc in zip(built, rcs):
+        n = check(path, name, rc)
         print(f"  {name}: {len(info['sheets'])} sheets, {info['questions']} questions, "
               f"{info['documents']} documents" + ("" if a.no_recalc else f", formula errors {n}"))
+    if not a.no_recalc:
+        import test_tracker
+        test_tracker.run(fail)
     print()
     if FAILS:
         print(f"{len(FAILS)} problem(s)")

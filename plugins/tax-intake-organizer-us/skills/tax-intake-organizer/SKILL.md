@@ -74,6 +74,11 @@ keeps that section in). Ask follow-ups only for Yes or Not sure answers. If they
    portal? (TaxDome, SmartVault, ShareFile, Canopy, their tax software's portal, or
    other; a link if you have one.)" "No preparer" or "not yet" is fine; skip it.
 
+**Last year's forms** (optional, ask once after the questions): "Want me to add the
+forms you got last year, so nothing is forgotten? List them (for example W-2 from Acme), or
+point me at last year's tax folder and I'll use the file names only." Names of forms and
+payers only; never open last year's files. No is fine and changes nothing.
+
 If they just want a blank organizer to hand to clients, skip the interview and build
 with every sheet included and no answers.
 
@@ -96,6 +101,8 @@ Write a profile JSON (same shape as `examples/sample-profile.json`):
   (`first_name`, `last_name`, `filing_status`, `resident_state`)
 - `counts`: `rental_properties`, `businesses`, `business_entities` (1-12). These set the
   number of property/business columns and entity rows, and show on the Screening sheet.
+- `last_year_forms` (optional): a list of `form` and `payers` (names only), from last year's
+  forms. If one belongs to a question answered No, ask whether that answer is still right.
 - `rows`: table id → number of blank rows (e.g. `{"w2": 3, "deps": 2}`)
 
 Then build the workbook by following `references/build-workbook` step by step:
@@ -104,28 +111,16 @@ Screening, Document Checklist, Limits and Start Here sheets. Sheets whose screen
 questions are all "No" are left out; Start Here and the Screening sheet both list them
 as "not included". Don't add any other software; the built-in `xlsx` skill has what's needed.
 
-Two rules that have caused real bugs:
-
-- **Sheet links:** set the cell value to the tab name first, then give the cell an
-  openpyxl `Hyperlink` object whose `ref` is the cell's own coordinate, whose `location`
-  is the quoted tab name followed by `!A1`, and whose `display` is the tab name: the name
-  always in single quotes (apostrophes doubled) and no leading hash. This jumps to
-  the tab in Excel and in a converted Google Sheet (an `.xlsx` opened directly in Google
-  Sheets doesn't follow any tab link; tell Sheets users to use File > Save as Google
-  Sheets). Never a plain text link to the tab (Google
-  Sheets shows the name but the click goes nowhere) or a `HYPERLINK()` formula.
-- **File links** on Files Received point outside the workbook: setting the file's
-  web view link directly as the hyperlink is right there.
-- **Optional value fields:** in the year files, every value has `key`, `label` and
-  `value`, but `fmt`, `status` and `source` may be missing. No `fmt` = write the value
-  as is; no `status` or `source` = leave the cell blank. Never index them directly.
+Two things that have caused real bugs, both in `build-workbook`: write links to tabs exactly
+as "Internal links" says (links to files on Files Received are plain web links), and read
+`fmt`, `status` and `source` as optional ("Value entries").
 
 **Rebuilding an organizer the person already filled in** (new plugin version, changed
 counts, an added state): follow `references/build-workbook` section 7. Match old
-answers and counts to questions by question text, never by row position; carry typed
+answers and counts to questions by their `Q_` name, then question text, never by row position; carry typed
 cells only into sheets whose layout is unchanged, and tell the person which sheets
-changed and what was added; carry the checklist's "Have it?" and "Notes" by document
-name; and list any new questions for them to answer.
+changed and what was added; carry the checklist's "Have it?", "Notes" and last year's forms by document
+name; keep every HSA Ledger row; and list any new questions for them to answer.
 
 **Privacy:** never put full SSNs, bank account numbers, or passwords in the workbook,
 even if the person offers them. The organizer asks for the last 4 digits only.
@@ -141,6 +136,8 @@ form, Files Received counts, Limits values without `fmt` and rebuild carry-over)
 Tell the person:
 
 - Which sheets to fill in and that yellow cells are theirs to fill.
+- That the Document Checklist shows when each form usually arrives, what's late and the
+  next step; Have it? = Requested stops a late reminder and N/A waives a form.
 - That values marked `verify` on the Limits sheet are best guesses to confirm.
 - If they use Google Sheets: the sheet links work after File > Save as Google Sheets;
   the tabs at the bottom always work.
@@ -173,16 +170,12 @@ If yes, follow `references/document-folder`. In short:
    to use this folder.txt" (the guide text template is in `folders.json`).
 3. Ask them to add documents to the subfolders shown in the checklist's "Save in folder"
    column, named by form and sender, unsure ones in `09 Unsorted`.
-4. When they say so, list the folder's file names and crosscheck them against the
-   needed documents (federal plus state) with the rules in
-   `references/document-folder` Step D. Report Received / Missing, files in the wrong
-   folder, duplicates, wrong-year files, and unrecognised files, and tick off the
-   checklist in the organizer. Files in a `10 Bank Statements` subfolder are for the
-   Expenses Review: count them there, not as unrecognised. Then refresh the **Files Received** sheet: one row per
-   file with a link to it (the Drive or OneDrive web view link, or a relative path for a local folder), its folder and created
-   date. Keep the person's notes and hand-set Have it? values, add new files, and mark
-   vanished files in Notes instead of deleting rows. Tell the person the links only open
-   for people who have access to the folder.
+4. When they say so, crosscheck the folder's file names with the rules in
+   `references/document-folder` Step D and report as in Step E: received, late, waiting,
+   in the wrong folder, duplicates, wrong year, unrecognised. Tick off the checklist and
+   refresh **Files Received**. Files in a `10 Bank Statements` subfolder are for the
+   Expenses Review: count them there, not as unrecognised. File links open only for people
+   who have access to the folder.
 
 **Privacy:** match by file and folder names only. Never open, copy, or read an
 uploaded document unless the person explicitly agrees after you ask, and then report

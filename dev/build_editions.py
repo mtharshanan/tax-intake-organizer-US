@@ -78,8 +78,8 @@ EDITIONS = {
     # its folder (one wrapping folder is fine), name in the front matter, text files
     # only, no executables or bundled dependencies, 50 MB by website upload. The
     # buyer's assistant receives SKILL.md plus up to 200 other text files, within
-    # 6 million characters per listing. Buyers use Claude, ChatGPT, Codex, Cursor and
-    # others, so text written into files names no assistant.
+    # 6 million characters per listing. Buyers use Claude, ChatGPT, Claude Code, Codex,
+    # Cursor, Muse and others, so text written into files names no assistant.
     "agensi": {
         "assistant": "your assistant",
         "note_tag": "Assistant",

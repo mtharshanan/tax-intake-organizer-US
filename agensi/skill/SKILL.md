@@ -1,9 +1,9 @@
 ---
 name: tax-intake-organizer
-description: Build a personalized tax organizer (an Excel intake workbook that also works as a Google Sheet) that collects everything a tax preparer needs from a US taxpayer, for federal and state returns, plus a document checklist. Also lays out a Tax folder, checks the documents in it by file name, writes a one-page summary for the preparer, and helps family members gather documents. Use when someone asks for a tax organizer, tax intake form, tax checklist, "what do I need for my tax preparer/CPA", says "check my tax folder", "share with my preparer", "add a helper" or "open our tax folder".
-summary: Interviews a US taxpayer and builds a tailored Excel tax organizer and document checklist for their preparer, federal plus 29 states and DC.
+description: Build a personalized tax organizer (an Excel intake workbook that also works as a Google Sheet) that collects everything a tax preparer needs from a US taxpayer, for federal and state returns, plus a document checklist. Also lays out a Tax folder, checks the documents in it by file name, tracks which forms are still waiting or late, writes a one-page summary for the preparer, and helps family members gather documents. Use when someone asks for a tax organizer, tax intake form, tax checklist, "what do I need for my tax preparer/CPA", says "check my tax folder", "what forms am I still missing", "share with my preparer", "add a helper" or "open our tax folder".
+summary: Interviews a US taxpayer and builds a tailored Excel tax organizer, document checklist and forms tracker for their preparer, federal plus 29 states and DC.
 version: {{VERSION}}
-tags: [tax, taxes, tax-preparation, excel, checklist, personal-finance]
+tags: [tax, taxes, tax-preparation, excel, checklist, self-employed, schedule-c, rental-property, 1099, hsa, personal-finance]
 ---
 
 # Tax Intake Organizer
@@ -75,6 +75,11 @@ message.
 4. **Their preparer** (optional): name and email, and whether they use a client portal
    (TaxDome, SmartVault, ShareFile, Canopy, their tax software's portal, or other).
 
+**Last year's forms** (optional, ask once after the questions): "Want me to add the
+forms you got last year, so nothing is forgotten? List them (for example W-2 from Acme), or
+point me at last year's tax folder and I'll use the file names only." Names of forms and
+payers only; never open last year's files. No is fine and changes nothing.
+
 If they want a blank organizer to hand to clients, skip the interview and build with
 every sheet and no answers.
 
@@ -89,8 +94,8 @@ left it out and why.
 ## Step 2: Write the profile and build
 
 Write a profile in the shape of `examples/sample-profile.json` (household name, state,
-other states, answers, prefill, counts, rows, optional preparer name, email, portal and
-portal link). Show the person a short summary of it (states, filing status, the sheets
+other states, answers, prefill, counts, rows, optional `last_year_forms` with form and payer
+names, preparer name, email, portal and portal link). Show the person a short summary of it (states, filing status, the sheets
 that will be included) and fix anything they correct.
 
 Then build the workbook exactly as `references/build-workbook.md` sections 1 to 5 say:
@@ -123,6 +128,8 @@ the person the file, saved where they asked or as a download.
 Tell the person, briefly:
 
 - Which sheets to fill in, and that yellow cells are theirs to fill.
+- That the Document Checklist shows when each form usually arrives, what's late and the
+  next step; Have it? = Requested stops a late reminder and N/A waives a form.
 - That values marked `verify` on the Limits sheet are best guesses to confirm.
 - Google Sheets users: open the file in Drive and choose **File > Save as Google
   Sheets**, then use the new copy; the links between sheets work there. The tabs along
@@ -175,7 +182,15 @@ into the organizer only after the person confirms them.
 
 When the person has an organizer they already filled in and asks for a rebuild (changed
 answers or counts, an added state, a new version of this skill), follow
-`references/build-workbook.md` section 7: match old answers and typed cells by question
-text and sheet layout, never by row position, carry the checklist's "Have it?" and
+`references/build-workbook.md` section 7: match old answers by
+their `Q_` name and typed cells by sheet layout, never by row position; keep waived forms,
+last year's forms and every HSA Ledger row, carry the checklist's "Have it?" and
 "Notes" by document name, keep any Questions from Preparer sheet, and tell them which
 sheets changed and which new questions to answer.
+
+## What's new in 0.23.0
+
+If asked what changed: a forms tracker on the Document Checklist (when each form usually
+arrives, its status and the next step), last year's forms added by name, an HSA Ledger for
+medical receipts, and missing forms with dates in the preparer summary. It is still free and
+organization only: no tax calculation, no tax advice, no inbox scanning.

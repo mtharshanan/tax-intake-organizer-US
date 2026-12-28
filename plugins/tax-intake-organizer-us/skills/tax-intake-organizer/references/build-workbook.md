@@ -11,7 +11,7 @@ data files, so follow this spec exactly rather than improvising:
 | Document Checklist rows | `structure/documents.json` |
 | Tax folder layout (for the "Save in folder" column) | `structure/folders.json` |
 | Checklist documents many states share | `structure/state-documents.json` |
-| Year values, due dates, notes | `config/federal/<year>.json` |
+| Year values, due dates, form dates, notes | `config/federal/<year>.json` |
 | State questions, sheets, documents, values | `config/states/<ST>/<year>.json`, `config/states/no_income_tax/<year>.json` |
 | The household | the profile (see SKILL file Step 2) |
 | A rebuild of a filled-in organizer | the old workbook (see section 7) |
@@ -50,7 +50,9 @@ example `v.get("fmt")`), never `v["fmt"]`, which crashes on a missing one.
    A state document written as `{"std": "<id>", "needs": [...]}` is shorthand for a
    document many states share: take every field of `documents.<id>` in
    `structure/state-documents.json`, then the state entry's own fields (its `needs`).
-   Expand it before the merge above.
+   Expand it before the merge above. After the merge, a document with no `due` or
+   `next` takes them from `tracking.<doc name>` in the same file, if it is there.
+   Then add last year's forms ("Last year's forms", section 5).
 6. A sheet is **included** unless it has `applies_if` and every listed screening answer
    in the profile is exactly `"No"`. With no profile, or for a blank organizer,
    include every sheet.
@@ -95,32 +97,18 @@ Every link to another sheet in this workbook is written like this:
 3. Use the link font: color 0563C1, underlined.
 
 **Quoting rule:** always wrap the tab name in single quotes, and double any apostrophe
-inside it: `'Home & Vehicles'!A1`, `'Interest & Dividends'!A1`, `'Plain'!A1`. The
-quotes are required for names with spaces, `&`, `-` or other punctuation and harmless
-for plain names. `location` has **no** leading `#`. Write `&` as a plain `&` (openpyxl
+inside it: `'Home & Vehicles'!A1`, `'Plain'!A1`. `location` has **no** leading `#`. Write `&` as a plain `&` (openpyxl
 escapes it in the file).
 
-Why this form (tested 2026-12-02 by uploading a test file to Google Drive with
-conversion to Google Sheets and exporting it back):
+Never use a plain text hyperlink to the tab or a HYPERLINK() formula: Google Sheets treats
+both as outside links, so clicking doesn't move to the tab. A link on a cell with no value,
+or without `display`, can show Google's internal sheet id instead of a name.
 
-- **`location` link (above):** Excel jumps to the tab. Google Sheets imports it as an
-  internal link to that tab and shows the cell value. Use it.
-- **A plain text hyperlink pointing at the tab** (the 0.10.0 draft rule): Google Sheets
-  imports it as an external link, so the name shows but clicking does not move to the
-  tab. Never use it.
-- **A HYPERLINK() formula pointing at the tab:** Excel jumps; Google Sheets treats the
-  target as an outside link, not a tab. Don't use it.
-- A `location` link on a cell with no value, or without `display`, can show Google's
-  internal sheet id instead of a name. Always set the value first and set `display`.
-
-**Google Sheets needs a converted file.** Mahendra click-tested this on 2026-12-02: the
-`location` links jump to their tabs in desktop Excel and in a file converted to a Google
-Sheet, but **not** in an `.xlsx` opened directly in Google Sheets (Drive's Office
-editing mode), where no internal link style jumps. So when the person uses Google
-Sheets, tell them: "To make the sheet links work in Google Sheets, open the file and
-choose File > Save as Google Sheets, then use the new copy." The sheet tabs along the
-bottom of the window always work, in every app. Keep the `.xlsx` as the file Claude
-builds and updates.
+**Google Sheets needs a converted file.** These links jump in desktop Excel and in a file
+converted to a Google Sheet, not in an `.xlsx` opened directly in Google Sheets. Tell Google
+Sheets users: "To make the sheet links work in Google Sheets, open the file and choose
+File > Save as Google Sheets, then use the new copy." The tabs along the bottom always work.
+Keep the `.xlsx` as the file Claude builds and updates.
 
 This applies to the Screening "Fill in sheet" column and the Start Here "Sheets in this
 workbook" list.
@@ -148,9 +136,10 @@ Freeze panes at A4.
   `"both": true`, `Question | You | Spouse | Notes / help`. One row per field: label in A
   (label style), input cell(s) in B (and C when `both`), help text in D. Without `both`,
   merge B:C on the header and on every field row. Widths A 52, B 18, C 18, D 50.
+  - A block with `widths` uses those four column widths instead.
   - `kind: "formula"`: a formula cell instead of an input. In `formula`, replace each
     `{fieldid}` with `N(<cell>)`, where `<cell>` is that field's cell in the **same
-    column** (so the You and Spouse columns each check their own numbers).
+    column** (so the You and Spouse columns each check their own numbers). With `fmt`, use that number format.
   - Prefill: if the field has an `id` that is in the profile's `prefill`, write the
     value (a two-item list fills You and Spouse).
   - Skip one blank row after the block.
@@ -171,6 +160,7 @@ Freeze panes at A4.
   5. If `"total": true`: a row with "Total" (bold) in column A and, under every currency
      column, `=SUM(<that column's data range>)` as a formula cell in currency format.
      Name each total cell `T_<tableid>_<column number>`.
+     If `"names": true`: name each column's data range `R_<tableid>_<column number>`.
   6. Column widths: each column's `width`, default 15. Skip one blank row after.
 
 ## 5. Fixed sheets
@@ -203,12 +193,15 @@ Widths A 5, B 70, C 12, D 11, E 30, F 55. Freeze at A5.
 
 Title "Document Checklist". Intro: "Built from your Screening answers. Mark each needed
 document when you have it. If you keep scans in a Tax folder, save each one in the
-folder shown in the last column." Header: `Document | What it covers | Who sends it |
-Needed? | Have it? | Notes | Save in folder | Files`. One row per document:
+folder shown under Save in folder. Status follows Have it?: pick Requested to stop a late
+reminder, or N/A if a form isn't coming." Header: `Document | What it covers | Who sends it |
+Needed? | Have it? | Notes | Save in folder | Files | Expected by | Status | Next step |
+Source`. One row per document:
 
 - A doc (bordered), B `what` and C `from` (help style).
 - D formula cell. `needs: "always"` → `="Needed"`. Otherwise, with q1..qn the `Q_` names:
-  `=IF(OR(q1="Yes",q1="Not sure",q2="Yes",...),"Needed",IF(AND(q1="No",q2="No",...),"Not needed","Answer screening"))`
+  `=IF(OR(q1="Yes",q1="Not sure",q2="Yes",...),"Needed",IF(AND(q1="No",q2="No",...),"Not needed","Answer screening"))`,
+  with this row's `L="Last year"` (column L) as the first item inside the OR.
 - E input, list `Yes,No,Requested,N/A`. F input (text).
 - G `Tax-<year>/<folder name>` from `folders.json` (help style), blank if no folder.
 - H formula cell (number format `#,##0`, centered):
@@ -216,11 +209,35 @@ Needed? | Have it? | Notes | Save in folder | Files`. One row per document:
   signs before both A's), counting cells equal to this row's column A: the number of
   files listed for this document on the Files Received sheet.
 
-Conditional formatting on A:G of the data rows: red fill F8CBAD when D="Needed" and E is
-not "Yes"; green fill C6EFCE when D="Needed" and E="Yes"; grey font A6A6A6 when
-D="Not needed". Define `DOC_NEEDED` = the D data range and `DOC_HAVE` = the E data range.
-Widths A 42, B 48, C 26, D 16, E 12, F 30, G 34, H 8. Freeze at A5. Column G keeps
-its meaning and position; H is added after it.
+- I, J: the tracker, both formula cells. The document's `due` is a `form_dates` key in the
+  year file without its `due_`; its date is the named Limits cell `Y_due_<due>`. Never type
+  a date into the checklist or use one that isn't in the year file.
+  - I `Expected by`: blank unless D is "Needed". Then `By <date>` when the entry's status is
+    `verified`, else `Usually by <date>`, or `Usually <start> to <date>` when it has a
+    `start` (written like `Mar 15`). `<date>` is `TEXT(Y_due_<due>,"mmm d, yyyy")`. No
+    `due`: `No set date`.
+  - J `Status`, first match wins: D isn't "Needed" → D's text; E is Yes → `Received`; E is
+    N/A → `Waived / not coming`; E is Requested → `Waiting`; the date is before TODAY() →
+    `Late — follow up`; else `Waiting`. No `due`: never late. So Have it? is the person's
+    override; never type over a Status formula.
+- K `Next step` (help style): the text of the document's `next` in `next_steps`
+  (`documents.json`). No `next`: the `own` text when `from` is blank or starts with "You",
+  else `Request a copy from: <from>`.
+- L `Source` (help style): `Last year` for a form from last year's list, else `Screening`.
+
+Conditional formatting: J dark red C00000 with white bold text when it starts with "Late".
+On A:G, red fill F8CBAD when D="Needed" and E is not "Yes" or "N/A"; green fill C6EFCE when
+D="Needed" and E="Yes". On A:L, grey font A6A6A6 when D="Not needed", or D="Needed" and
+E="N/A". Define `DOC_NEEDED`, `DOC_HAVE` and `DOC_STATUS` = the D, E and J data ranges.
+Widths A 42, B 48, C 26, D 16, E 12, F 30, G 34, H 8, I 24, J 20, K 48, L 12. Freeze at B5.
+
+**Last year's forms.** For each entry in the profile's `last_year_forms`, find its
+checklist row by matching `form` like a file name (`document-folder` Step D.2), else by the
+exact document name. Write `Last year` in Source, which makes the row Needed even when
+Screening says No, and `Last year: <payer>; <payer>` in Notes when payers were given. No
+matching row: add one at the end named as the person wrote it, What "On last year's list",
+folder `unsorted`, `="Needed"`, no date, next step `own`. With no list, nothing changes. A
+form that isn't coming this year is waived with N/A; don't delete rows.
 
 ### Files Received
 
@@ -228,7 +245,8 @@ Always built (the checklist's `Files` formula points at it), even with no Tax fo
 Title "Files Received". Intro: "One row per file found in your Tax folder, with a link
 to open it. Updated each time Claude checks the folder. The Notes column is yours."
 Header (row 4): `Checklist document | File | Folder | Date added | Notes | Added by`.
-Data rows start at row 5:
+Data rows start at row 5. After a folder check, A3 (help style) says `Folder last checked:
+<date>`.
 
 - A: the matched checklist document's name, exactly as in Document Checklist column A
   (so the `Files` count finds it), or `Not on checklist` for a file that matched no
@@ -276,7 +294,9 @@ Your preparer applies the actual rules." Header `Item | Value | Status | Source`
 heading "Federal", then one row per federal value: label, value (bold, number format by
 `fmt`; no `fmt` = the value as is, no number format), status (red fill if `verify`;
 blank if there is no `status`), source (help style; blank if there is no `source`).
-Name every numeric value cell `Y_<key>`, with or without `fmt`. Then one group per state that has `values`, headed by its `name`. Then "Notes
+Name every numeric value cell `Y_<key>`, with or without `fmt`. Then the heading "When forms
+usually arrive" and one row per `form_dates` entry, the same four columns: the value as a real
+date (`mmm d, yyyy`, left-aligned) named `Y_<key>`. Then one group per state that has `values`, headed by its `name`. Then "Notes
 for this year": the federal `notes` and each state's `notes` (placeholders filled), one
 "• " line each. Last, "Status key: " + `_status_legend`. Widths A 58, B 22, C 11, D 70.
 
@@ -292,7 +312,8 @@ for this year": the federal `notes` and each state's `notes` (placeholders fille
   1. Answer every question on the Screening sheet (Yes / No / Not sure).
   2. Fill in the yellow cells on each sheet the Screening sheet points you to. Leave anything that doesn't apply blank.
   3. Gather the documents marked Needed on the Document Checklist, and mark them as you get them.
-     (indented) Using a Tax folder? Save each document in the numbered folder shown in the checklist's last column, then ask Claude to "check my tax folder" to see what's received and what's still missing.
+     (indented) Using a Tax folder? Save each document in the numbered folder shown under Save in folder, then ask Claude to "check my tax folder" to see what's received and what's still missing.
+     (indented) Status on the checklist follows Have it?. Yes = received, Requested = keep waiting with no late reminder, N/A = not coming this year.
   4. Write anything you're unsure about on Questions for Preparer.
   5. When you're done, say "share with my preparer" in Claude. Claude writes a one-page summary for your preparer and helps you share the Tax folder or upload it to their secure portal.
   (indented, under 5) Someone helping you gather documents? Say "add a helper" in Claude to share the Tax folder with them.
@@ -313,7 +334,8 @@ for this year": the federal `notes` and each state's `notes` (placeholders fille
   `=COUNTA(<C range>)&" of "&ROWS(<C range>)`; Documents needed
   `=COUNTIF(DOC_NEEDED,"Needed")`; Documents received
   `=COUNTIFS(DOC_NEEDED,"Needed",DOC_HAVE,"Yes")`; Documents still missing (the
-  difference).
+  next two added); Waiting `=COUNTIF(DOC_STATUS,"Waiting")` and Late, follow up `"Late*"`
+  (both labels indented four spaces); Waived / not coming `"Waived*"`.
 - "Key dates": Q1-Q4 estimated payments, filing deadline, extended deadline, as dates
   formatted `mmm d, yyyy`.
 - "Sheets in this workbook": one line per sheet, in workbook order, listing the same
@@ -326,6 +348,7 @@ for this year": the federal `notes` and each state's `notes` (placeholders fille
     column E uses. After them, one help-style line: "Sheets marked not included were
     left out because every screening answer for them is No. Change the answer to Yes or
     Not sure and ask for a rebuild to add them."
+  - A left-out sheet that no screening question points to (HSA Ledger) isn't listed.
   - A blank organizer includes every sheet, so it has no "not included" lines.
 - Last line (help style): "This organizer collects information for your preparer. It
   does not calculate your tax."
@@ -342,19 +365,17 @@ Save as `<household_name> <year> Tax Organizer.xlsx` (or `Blank Tax Organizer
   question; the state's questions must be on Screening).
 - The Needed? column matches the answers given, and the property / business / entity
   columns match the counts.
-- Sheet links: inspect every link on Start Here and in Screening column E. Each one is in
-  the `location` form of "Internal links" (section 3): the cell value is the tab name,
-  the hyperlink's `location` is the quoted tab name plus `!A1` (quoting rule applied, no
-  leading hash), its `target` is empty, and `display` is the tab name. Then tell the person:
+- Tracker: every Needed row has Expected by, Status and Next step; every Not needed row has a
+  blank Expected by; the Waiting, Late, Received and Waived counts on Start Here add up to
+  Documents needed; every `Y_due_` name used exists. HSA Ledger is there only when `hsa`
+  isn't No, and its totals are 0 while it is empty.
+- Sheet links: every link on Start Here and in Screening column E is in the exact form of
+  "Internal links" (section 3), and shows a tab name, not a sheet id. Then tell the person:
   "Open the workbook in Excel, or in Google Sheets after File > Save as Google Sheets,
   and click two sheet names on Start Here, for example Screening and Document Checklist.
   Each should jump to that tab. If not, tell me; the tabs at the bottom always work."
-- Start Here shows names, not sheet ids, for every sheet link, and its "not
-  included" lines are exactly the sheets Screening column E marks `(<tab>: not
+- Start Here's "not included" lines are exactly the sheets Screening column E marks `(<tab>: not
   included)`.
-- Every value in the Limits sheet builds even if `fmt`, `status` or `source` is missing
-  (the federal `energy_credits_status`, `az_std_ded` and `ca_filing_deadline` have no
-  `fmt`, so a 2026 build with AZ or CA exercises this).
 - Files Received: every file in the Tax folder (after the Step D skips) appears once, or
   once per document for a consolidated form, with a link that opens it; each checklist
   `Files` count equals the number of Files Received rows naming that document; and
@@ -378,23 +399,25 @@ anything by row number or position**. Match by text, as below.
    section 6 checks. If the new file would take the old one's name, rename the old one
    first to `<name> (before rebuild).xlsx`.
 2. **Screening answers.** In the old Screening sheet, find the header row by its text
-   (`Question`, `Answer`, `How many?`), then read each row's question text and answer.
-   Match old to new by question text after normalizing both: fill the new question's
-   placeholders as for this build, then in both texts drop dollar amounts (like 7,500 dollars),
+   (`Question`, `Answer`, `How many?`), then read each row. Each answer cell has the
+   defined name `Q_<id>`: match by that id. Only for a row without one, match by question
+   text after normalizing both: fill the new question's
+   placeholders as for this build, then in both texts drop dollar amounts,
    other numbers and `%`, drop punctuation, lowercase, and collapse spaces. Carry an
-   answer only when it is `Yes`, `No` or `Not sure`. Never match by row number, `#`, or
-   position: a new question in the middle of the list (as Q24 energy upgrades was in
-   0.8.0) would shift every answer after it.
-3. **Counts.** Carry `How many?` the same way, by matched question text.
+   answer only when it is `Yes`, `No` or `Not sure`. Never match by row number or `#`.
+3. **Counts.** Carry `How many?` the same way.
 4. **Update the profile, then build.** Put the carried answers and counts into the
    profile (anything the person tells you now wins), with `Preparer:` and `Portal:` from
    the old Start Here A2, then build as usual. Answers and
    counts decide which sheets are included and how many columns they get, so they must
-   be in place before the sheets are drawn.
+   be in place before the sheets are drawn. Count each old table's rows into the profile's
+   `rows`, so a table the person or an earlier build made longer stays that long, and put every
+   checklist row whose Source is `Last year` into `last_year_forms`.
 5. **Typed input cells, sheet by sheet.** A typed cell is an input-style cell (fill
    FFF2CC) with a value. Pair sheets by tab name. Carry a sheet's typed cells to the same
    addresses only when its layout is unchanged: the same column A labels top to bottom,
-   and the same number of used rows and columns. Copy values only into cells that are
+   and the same number of used rows and columns. A label that only got reworded and plainly
+   asks for the same thing counts as the same; name it in the report. Copy values only into cells that are
    input cells in the new sheet; never overwrite a formula, label or header. A carried
    entry wins over a `prefill` value unless the person gave a new one this time.
    If a sheet's layout changed (new field, new row, another property column, a state
@@ -403,8 +426,9 @@ anything by row number or position**. Match by text, as below.
    re-enter, rather than guessing where they belong. Also report any old sheet that is
    no longer included and had typed cells.
 6. **Document Checklist.** Match rows by the `Document` text (trimmed, case-insensitive)
-   and carry `Have it?` and `Notes`. Report old documents with entries that no longer
-   appear. Never carry or overwrite the `Files` column; it is a formula.
+   and carry `Have it?` and `Notes`. That keeps waived and requested forms, since Status
+   follows Have it?. Report old documents with entries that no longer
+   appear. Never carry or overwrite `Files`, `Expected by` or `Status`; they are formulas.
    **Files Received** doesn't use the layout rule: carry its rows by link (the same Drive
    file id or OneDrive item link; for a local folder, the same path), keeping the
    person's Notes. If the Tax folder is reachable, refresh it as in

@@ -771,6 +771,42 @@
 ]
 },
 {
+"id":"hsa_ledger",
+"tab":"HSA Ledger",
+"title":"HSA Receipts Ledger",
+"applies_if":["hsa"],
+"intro":"Track medical receipts here so you and your preparer can support money taken from the HSA.",
+"blocks":[
+{
+"type":"fields",
+"widths":[44,14,14,16],
+"rows":[
+{"label":"Total expenses listed","kind":"formula","fmt":"currency","formula":"=SUM(R_hsa_ledger_3)"},
+{"label":"Reimbursed to you from the HSA","kind":"formula","fmt":"currency","formula":"=SUMIFS(R_hsa_ledger_3,R_hsa_ledger_4,\"Out of pocket\",R_hsa_ledger_5,\"Yes\")"},
+{"label":"Paid out of pocket, not reimbursed yet","kind":"formula","fmt":"currency","formula":"=SUMIFS(R_hsa_ledger_3,R_hsa_ledger_4,\"Out of pocket\")-SUMIFS(R_hsa_ledger_3,R_hsa_ledger_4,\"Out of pocket\",R_hsa_ledger_5,\"Yes\")"},
+{"label":"Expenses with no receipt in the folder","kind":"formula","fmt":"number","formula":"=COUNTIFS(R_hsa_ledger_3,\">0\")-COUNTIFS(R_hsa_ledger_3,\">0\",R_hsa_ledger_6,\"Yes\")"},
+{"label":"Expenses with Paid from left blank","kind":"formula","fmt":"number","formula":"=COUNTIFS(R_hsa_ledger_3,\">0\")-COUNTIFS(R_hsa_ledger_3,\">0\",R_hsa_ledger_4,\"HSA\")-COUNTIFS(R_hsa_ledger_3,\">0\",R_hsa_ledger_4,\"Out of pocket\")"}
+]
+},
+{"type":"note","text":"One row per expense. An expense counts as not reimbursed until Reimbursed is Yes. Expenses from earlier years that you still track can go here too."},
+{
+"type":"table",
+"id":"hsa_ledger",
+"rows":25,
+"names":true,
+"columns":[
+{"name":"Provider / description","width":44},
+{"name":"Date","kind":"date","width":14},
+{"name":"Amount","kind":"currency","width":14},
+{"name":"Paid from","kind":"choice","options":["HSA","Out of pocket"],"width":16},
+{"name":"Reimbursed?","kind":"yesno","width":14},
+{"name":"Receipt in folder?","kind":"yesno","width":14},
+{"name":"Notes","width":40}
+]
+}
+]
+},
+{
 "id":"education",
 "tab":"Education & Childcare",
 "title":"Education, Childcare & Educator Expenses",

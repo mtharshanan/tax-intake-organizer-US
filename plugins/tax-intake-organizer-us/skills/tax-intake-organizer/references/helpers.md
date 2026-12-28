@@ -64,47 +64,44 @@ the folder."
 ### Invite email
 
 Plain words, no document details, amounts or identifiers. Fill in the helper's first
-name, the person's name, the year and the folder link:
+name, the person's name, the year and the folder link (the text below, without the quote
+marks at the start of each line):
 
-```
-Subject: Our Tax-<year> folder
-
-Hi <helper>,
-
-I've shared our Tax-<year> folder with you so we can gather the documents for our
-<year> taxes together: <folder link>
-
-To help:
-1. Open "00 For helpers.txt" at the top of the folder. It has the short version of
-   everything below.
-2. Save documents (PDFs, photos or saved copies) into the numbered subfolder that fits.
-   The organizer's Document Checklist says which folder each one goes in. Not sure?
-   Use 09 Unsorted.
-3. Name each file by form and who sent it, for example "W-2 - Acme - Jane.pdf".
-4. Fill in the yellow cells in "<workbook>" for anything you know.
-
-If you use Claude with the same tax organizer, say "open our tax folder" and paste the
-link above. It picks up our organizer as it is, with no setup questions, and can check
-what's still missing.
-
-Please don't put full Social Security numbers, account numbers or passwords in the
-organizer or in file names.
-
-Thanks,
-<name>
-```
+> Subject: Our Tax-<year> folder
+>
+> Hi <helper>,
+>
+> I've shared our Tax-<year> folder with you so we can gather the documents for our
+> <year> taxes together: <folder link>
+>
+> To help:
+> 1. Open "00 For helpers.txt" at the top of the folder. It has the short version of
+>    everything below.
+> 2. Save documents (PDFs, photos or saved copies) into the numbered subfolder that fits.
+>    The organizer's Document Checklist says which folder each one goes in. Not sure?
+>    Use 09 Unsorted.
+> 3. Name each file by form and who sent it, for example "W-2 - Acme - Jane.pdf".
+> 4. Fill in the yellow cells in "<workbook>" for anything you know.
+>
+> If you use Claude with the same tax organizer, say "open our tax folder" and paste the
+> link above. It picks up our organizer as it is, with no setup questions, and can check
+> what's still missing.
+>
+> Please don't put full Social Security numbers, account numbers or passwords in the
+> organizer or in file names.
+>
+> Thanks,
+> <name>
 
 **Optional how-to-get-it line (ask first).** If the helper doesn't have the organizer in
 Claude yet, the person may want the invite to say how to get it. Ask: "Add a line telling
 <helper> how to add this organizer to Claude? It names the plugin." Only on a yes,
 replace the "If you use Claude ..." paragraph with:
 
-```
-If you use Claude: add the tax-intake-organizer-us plugin (from Claude's
-plugin directory), then say "open our tax
-folder" and paste the link above. It picks up our organizer as it is, with no setup
-questions, and can check what's still missing.
-```
+> If you use Claude: add the tax-intake-organizer-us plugin (from Claude's
+> plugin directory), then say "open our tax
+> folder" and paste the link above. It picks up our organizer as it is, with no setup
+> questions, and can check what's still missing.
 
 Never add this line on your own, and never put it in `00 For helpers.txt` or any other
 file. (It is disclosed in the plugin's README.)

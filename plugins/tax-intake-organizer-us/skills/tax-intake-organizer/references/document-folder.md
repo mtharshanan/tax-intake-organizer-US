@@ -14,21 +14,13 @@ the files differs.
 
 ## Folder layout
 
-```
-Tax-2026/
-  00 READ ME FIRST - How to use this folder.txt   four numbered steps, folder list
-  00 START HERE - Tax Organizer 2026 (Name).xlsx  the workbook
-  00 For helpers.txt                              only once a helper is added
-  01 Personal & Prior Year/     ID, last year's return, IRS letters, estimated payments
-  02 Income/                    W-2, 1099-INT / DIV / R / G, SSA-1099, K-1
-  03 Investments/               1099-B, 1099-DA, stock plan statements
-  04 Business/                  1099-NEC / K / MISC, business records, entity returns
-  05 Home & Property/           1098, property tax, rentals, home sale, DMV, car loan
-  06 Deductions & Health/       charity, medical, 1095-A, IRA and HSA forms
-  07 Education & Childcare/     1098-T, 1098-E, 529, childcare
-  08 Gifts/                     Form 709, gift records
-  09 Unsorted/                  anything the person isn't sure about
-```
+`Tax-2026/` holds:
+
+- `00 READ ME FIRST - How to use this folder.txt`: four numbered steps, folder list
+- `00 START HERE - Tax Organizer 2026 (Name).xlsx`: the workbook
+- `00 For helpers.txt`: only once a helper is added
+- `01 Personal & Prior Year/` to `09 Unsorted/`: the document subfolders. `folders.json`
+  `holds` says what goes in each.
 
 The workbook and the guide sit in the `Tax-<year>` root, not in a subfolder, so they're
 the first thing the person sees when they open the folder. Their "00 " prefix sorts them
@@ -178,6 +170,8 @@ extension, then:
 - Find every document `match` keyword whose compact form appears in the name. The
   **longest** such keyword wins, and the file is that document. If none matches but a
   combined keyword did, the file is the last document in that combined list.
+- A keyword with a digit that ends in a letter (`W-2G`, `1099-B`) counts only when that letter
+  ends a word in the name: `W-2 - Google` is a W-2, not a W-2G.
 - No match: **not recognised**.
 
 **3. Sort the results.**
@@ -201,9 +195,15 @@ extension, then:
 Checklist, for each Received document set Have it? to `Yes` when it is blank, `No` or
 `Requested` (never change any other value, so a Have it? the person set by hand stays),
 and if Notes is blank write `Found <n> file(s) in Tax folder`. Never overwrite the
-person's own Notes.
+person's own Notes. Status follows Have it? by itself; never write in it.
 
-Then refresh the **Files Received** sheet (`build-workbook` section 5), matching
+A row whose Notes start with `Last year:` lists the payers to expect. Set Yes only when at
+least that many files count for it. With fewer, leave Have it? as it is and report "1 of 2
+W-2s in" with the payers no file name mentions. If the person says a payer isn't coming, take
+it off that note.
+
+Then refresh the **Files Received** sheet (`build-workbook` section 5) and its "Folder last
+checked" date, matching
 existing rows by link (Drive file id, OneDrive item link, or local path), not by row:
 
 - A file already listed: update Checklist document, File name, Folder and the link if
@@ -234,7 +234,9 @@ a newer version (`helpers`, "Working on the same organizer").
 If the root has a `00 TO-DO from your preparer.xlsx` with open items, start with
 those (`preparer-handoff`). Then lead with the count ("19 of 26 documents are in; 7 are missing"), then:
 
-- **Missing**: each document and which subfolder it goes in.
+- **Late**, then **waiting**: each missing document with its Expected by, Next step and
+  subfolder. Recalculate first, since Status depends on today's date. A date that says
+  "Usually" is typical, not a deadline; say it that way.
 - **In the wrong folder**: offer to move them (local: move the file; Drive/OneDrive: ask
   first, and skip any file the connector says can't be moved).
 - **Possible duplicates**: list them; let the person decide. Never delete.

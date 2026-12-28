@@ -15,6 +15,11 @@ Each tax year is one JSON file. A routine update needs no code changes.
    Main sources: the IRS inflation-adjustments news release and Rev. Proc. (October),
    the retirement plan limits notice (November), the HSA Rev. Proc. (spring), and the
    SSA wage base announcement (October).
+   Then update `form_dates` (when forms usually arrive). Keep the keys. `value` is the date
+   a form counts as late after; `start` opens a window. Move weekend and holiday dates to the
+   next business day here, never in a workbook formula. `verified` shows as "By", `verify`
+   as "Usually by". Main sources: IRS Publication 1099, the W-2 and 1095-C instructions, SSA
+   and HealthCare.gov.
 4. Review `notes` for provisions that started or expired. Watch especially the
    2025-2028 provisions (senior deduction, tips, overtime, car loan interest), which
    end after tax year 2028. Also check the energy credit notes: unused 25D credit

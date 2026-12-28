@@ -16,8 +16,10 @@ organizer), but nothing here needs it. The files involved are defined in
    profile, on Start Here (`Portal:`) or in an existing upload list answers "how".
 3. **Write `00 For your preparer.txt`** in the `Tax-<year>` root using the template in
    `structure/folders.json` (`for_preparer_template`). Fill in the household name, year,
-   contract version, organizer file name, today's date, received and needed counts, the
-   missing documents, and how many questions are on Questions for Preparer.
+   contract version, organizer file name, today's date, received and needed counts (waived
+   documents left out of both), the
+   missing documents with their Expected by and whether each is late or waiting (as in
+   `(By Feb 1, 2027; late)`), and how many questions are on Questions for Preparer.
    - Show the person the whole text before saving. Don't add plugin names, links or
      any other promotion to it.
    - No amounts, SSNs or account numbers. Document names only.
@@ -67,22 +69,13 @@ prepares the list and the steps, and the person uploads.
    without a yes.
 2. **Write `00 Upload list for your preparer.txt`** in the `Tax-<year>` root, show it,
    then save (replace the old one but keep its "Uploaded earlier" lines):
-   ```
-   UPLOAD LIST FOR YOUR PREPARER: <Name>, tax year <year>
-   Portal: <portal> <link if given>
-   Made: <date>
-
-   To upload (<n> files, new since <last date> | all files):
-   Summary and organizer
-     00 For your preparer.txt
-     <organizer file name>
-   Income
-     W-2 - Acme - Alex.pdf
-   ...
-   Uploaded earlier:
-     <date>: <n> files
-       Income/W-2 - Acme - Alex.pdf
-   ```
+   - `UPLOAD LIST FOR YOUR PREPARER: <Name>, tax year <year>`, then `Portal: <portal>
+     <link if given>` and `Made: <date>`.
+   - `To upload (<n> files, new since <last date>)`, or `all files` the first time. Under it,
+     `Summary and organizer` with `00 For your preparer.txt` and the organizer file name, then
+     each subfolder name (`Income` ...) with its file names, indented.
+   - `Uploaded earlier:` with one `<date>: <n> files` line per upload and its files as
+     `Income/W-2 - Acme - Alex.pdf`, indented.
    Group by subfolder name without its number, in folder order. List one copy of a
    possible duplicate. Leave out files already under "Uploaded earlier" (same folder and
    name), but always list the summary and organizer: they change. File names only, never

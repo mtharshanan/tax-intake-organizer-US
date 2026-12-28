@@ -11,16 +11,15 @@ Contract version: **1** (tax year 2026 onward).
 
 ## 1. Client folder
 
-```
-Tax-<year>/
-  00 READ ME FIRST - How to use this folder.txt     written by the organizer
-  00 START HERE - Tax Organizer <year> (<Name>).xlsx  the organizer workbook
-  00 TO-DO from your preparer.xlsx                  written by the preparer plugin
-  00 For your preparer.txt                          written by the organizer's share step
-  00 For helpers.txt                                written by the organizer's add-a-helper step
-  00 Upload list for your preparer.txt              written by the share step, portal only
-  01 Personal & Prior Year/ ... 09 Unsorted/        document subfolders
-```
+`Tax-<year>/` holds:
+
+- `00 READ ME FIRST - How to use this folder.txt`: written by the organizer
+- `00 START HERE - Tax Organizer <year> (<Name>).xlsx`: the organizer workbook
+- `00 TO-DO from your preparer.xlsx`: written by the preparer plugin
+- `00 For your preparer.txt`: written by the organizer's share step
+- `00 For helpers.txt`: written by the organizer's add-a-helper step
+- `00 Upload list for your preparer.txt`: written by the share step, portal only
+- `01 Personal & Prior Year/` ... `09 Unsorted/`: document subfolders
 
 - Subfolder names and the documents that belong in each come from the organizer's
   `structure/folders.json` and `structure/documents.json`. The preparer plugin reads
@@ -88,6 +87,11 @@ The `Document Checklist` sheet has a header row (row 4 in organizer 0.9) with, i
 order: Document, What it covers, Who sends it, Needed?, Have it?, Notes, Save in folder.
 Organizer 0.10 adds an eighth column, `Files` (a formula: how many files the folder check
 found for that document). Readers that look columns up by header text need no change.
+US organizer 0.23 adds `Expected by` (text), `Status` (`Not needed`, `Waiting`, `Received`,
+`Late — follow up`, `Waived / not coming`, or `Answer screening`), `Next step` and `Source`
+(`Screening` or `Last year`) after it. This is an addition within contract version 1:
+`Have it?` still holds the client's own answer (`N/A` = waived), and Status is a formula that
+depends on today's date, so recalculate before reading it.
 Readers find the header row and each column by header text, not position. `Needed?` is
 a formula: read the saved value (`Needed`, `Not needed`, `Answer screening`); if it is
 empty, recalculate first. `Save in folder` gives each document's subfolder, including
@@ -106,6 +110,10 @@ added the file, when the storage shows it; never an email). Written only by the
 organizer's folder check; the
 preparer plugin may read it and never writes to it. This is an addition within contract
 version 1.
+
+From US organizer 0.23 an `HSA Ledger` sheet may be present (when `Q_hsa` isn't `No`): the
+client's medical receipts and what the HSA has reimbursed. US only; the Canadian organizer
+has none. Readers may ignore it.
 
 `Questions from Preparer` columns: `#`, `Sheet`, `Item`, `Question`, `Why it matters`,
 `What to send`, `Your answer` (yellow, client fills), `Status` (Open / Answered / Done).
@@ -131,18 +139,17 @@ their folder and says "Your preparer has <n> open items."
 
 Plain text, under 60 lines, readable by a preparer **without** either plugin:
 
-```
-FOR YOUR PREPARER: <Name>, tax year <year>
-Contract: 1
-Organizer: 00 START HERE - Tax Organizer <year> (<Name>).xlsx
-Folder last checked: <date>
+Lines, in order:
 
-Received: <n> of <m> needed documents
-Still missing:
-  - <document>
-...
-Client questions for you: <n> (see the Questions for Preparer sheet)
-```
+1. `FOR YOUR PREPARER: <Name>, tax year <year>`
+2. `Contract: 1`
+3. `Organizer: 00 START HERE - Tax Organizer <year> (<Name>).xlsx`
+4. `Folder last checked: <date>`
+5. A blank line, then `Received: <n> of <m> needed documents`
+6. `Still missing:`, then one `  - <document>` line each. US organizer 0.23 adds the date and
+   status after the name, as in `  - Form W-2 (By Feb 1, 2027; late)`, leaves waived
+   documents out of the counts, and drops this part when nothing is missing
+7. `Client questions for you: <n> (see the Questions for Preparer sheet)`
 
 The file holds only the client's own summary. It never names or links either plugin.
 

@@ -11,6 +11,9 @@ reads or runs it, and it is never used for a taxpayer's organizer.
 - `run_tests.py` lints every state file, builds a blank organizer, one all-Yes
   organizer per state, one with every state at once and the example profile, then
   recalculates each in LibreOffice and checks the `build-workbook.md` section 6 rules.
+- `test_tracker.py` checks the forms tracker, last year's forms, the folder check, the HSA
+  Ledger and rebuilding organizers filled in with v0.19 and v0.22 (`fixtures/`, fictional).
+  `run_tests.py` runs it too.
 
 ```
 python3 dev/run_tests.py                    # everything (about 20 seconds)

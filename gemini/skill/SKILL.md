@@ -60,6 +60,11 @@ give me all the questions" or answer ahead, ask everything left in one message.
    under the state's name.
 4. **Their preparer** (optional): name and email, and whether they use a client portal.
 
+**Last year's forms** (optional, ask once after the questions): "Want me to add the
+forms you got last year, so nothing is forgotten? List them (for example W-2 from Acme), or
+point me at last year's tax folder and I'll use the file names only." Names of forms and
+payers only; never open last year's files. No is fine and changes nothing.
+
 If they want a blank organizer to hand to clients, skip the interview and build with
 every sheet and no answers.
 
@@ -74,7 +79,7 @@ left it out and why.
 ## Step 2: Write the profile and build
 
 Write a profile in the shape of `examples/sample-profile.json` (household name, state,
-other states, answers, prefill, counts, rows, optional preparer name, email and portal).
+other states, answers, prefill, counts, rows, optional `last_year_forms` with form and payer names, preparer name, email and portal).
 Show the person a short summary of it (states, filing status, the sheets that will be
 included) and fix anything they correct.
 
@@ -95,6 +100,8 @@ person the file to download, and offer to save it to their Google Drive.
 Tell the person, briefly:
 
 - Which sheets to fill in, and that yellow cells are theirs to fill.
+- That the Document Checklist shows when each form usually arrives, what's late and the
+  next step; Have it? = Requested stops a late reminder and N/A waives a form.
 - That values marked `verify` on the Limits sheet are best guesses to confirm.
 - Google Sheets users: open the file in Drive and choose **File > Save as Google
   Sheets**, then use the new copy; the links between sheets work there. The tabs along
@@ -138,6 +145,7 @@ into the organizer only after the person confirms them.
 
 When the person attaches an organizer they already filled in and asks for a rebuild
 (changed answers or counts, an added state, a new version of this skill), follow
-`references/build-workbook.md` section 7: match old answers and typed cells by
-question text and sheet layout, never by row position, and tell them which sheets
+`references/build-workbook.md` section 7: match old answers by
+their `Q_` name and typed cells by sheet layout, never by row position; keep waived forms,
+last year's forms and every HSA Ledger row, and tell them which sheets
 changed. Give the new file a new name; never ask them to delete the old one first.

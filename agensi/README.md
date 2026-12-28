@@ -2,8 +2,11 @@
 
 The same tax organizer as the Claude plugin, packaged as a free skill for the
 [Agensi](https://www.agensi.io) marketplace. People connect their AI assistant (Claude,
-ChatGPT, Codex, Cursor and others) to Agensi once, and the skill loads from there in its
-latest version.
+ChatGPT, Claude Code, Codex, Cursor, Muse and others) to Agensi once, and the skill loads
+from there in its latest version.
+
+**Muse:** tested 2026-12-28 with v0.23.0, connected to Agensi's MCP server with OAuth
+sign-in: it loaded the skill and rebuilt an organizer in Google Drive.
 
 This folder is separate from the Claude plugin. Nothing here is read by the Claude plugin
 directory, which only reads `plugins/tax-intake-organizer-us/`.
@@ -85,6 +88,12 @@ To update it, rebuild the `.zip` and upload it as a new version of the same list
 > It organizes information for your preparer. It doesn't calculate your tax or give tax
 > advice, and it doesn't scan your inbox. Works best in an assistant that can run code to
 > create Excel files.
+
+### Compatibility
+
+> Works with Claude, ChatGPT, Claude Code, Codex, Cursor and Muse. Your assistant must be
+> able to run code (Python) to create the Excel file. The Tax folder also needs access to
+> your files, or to cloud storage such as Google Drive or OneDrive.
 
 ### Tags
 

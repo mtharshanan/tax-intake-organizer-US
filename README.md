@@ -329,8 +329,9 @@ Full policy: [Privacy](PRIVACY.md).
 ## Gemini, Copilot and Agensi editions
 
 The same organizer is also packaged as a skill for the Gemini app, for Microsoft
-Copilot, and for the Agensi skills marketplace (for Claude, ChatGPT, Codex, Cursor and
-other assistants), from the same data files. See [gemini/README.md](gemini/README.md),
+Copilot, and for the Agensi skills marketplace (for Claude, ChatGPT, Claude Code, Codex,
+Cursor, Muse and other assistants), from the same data files. The assistant must be able
+to run code (Python) to create the Excel file. See [gemini/README.md](gemini/README.md),
 [copilot/README.md](copilot/README.md) and [agensi/README.md](agensi/README.md). They live outside the plugin folder and don't
 change the Claude plugin.
 

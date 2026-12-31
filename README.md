@@ -219,7 +219,9 @@ folder), creates the folders, and
 puts two files at the top of `Tax-2026`: **00 READ ME FIRST - How to use this folder**
 (four steps: fill in the organizer, add documents to the numbered folders, ask Claude to
 check, send to your preparer) and **00 START HERE - Tax Organizer 2026**, the workbook.
-It checks the folder whenever you ask, and lists every file it finds on a **Files
+It checks the folder whenever you ask. If a file name is unclear (`scan001.pdf`, or two
+W-2s with the same name), Claude asks what it is, who sent it and whether it's a corrected
+version instead of guessing. It lists every file it finds on a **Files
 Received** sheet with a link to open it (links work only for people who have access to
 the folder). Google Drive needs the
 Google Drive connector and OneDrive needs the Microsoft 365 connector; without them,

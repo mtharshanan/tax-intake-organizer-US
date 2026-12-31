@@ -87,12 +87,60 @@ def profile(**kw):
 
 
 # ---------------------------------------------------------------- folder check (document-folder.md Step D)
-def folder_check(wb, files, docs, today):
-    """files: relative paths. Returns {doc: [files]}, [unrecognised], {doc: "n of m"}."""
+def words_in(words, name):
+    return [w for w in words if re.search(rf"(?<![a-z0-9]){re.escape(w)}(?![a-z0-9])", name.lower())]
+
+
+def unclear(files, docs, payers=()):
+    """Step D.2 "Ask about unclear names". files: {relative path: size}; payers: documents with a
+    `Last year:` list. Returns {path: set of "what", "who", "version"}."""
+    cfg = B.load("structure/folders.json")
+    lists, comb = cfg["unclear_names"], cfg["combined_forms"]["keywords"]
+    folder = {f["id"]: f["name"] for f in cfg["folders"]}
+    by_doc = {d["doc"]: d for d in docs}
+    stem = {f: os.path.splitext(os.path.basename(f))[0] for f in files}
+    got = {f: B.recognise(s, docs, comb) for f, s in stem.items()}
+    out = {}
+
+    def base(s):
+        s = re.sub(r"(\s*\(\d+\)|[\s_-]*copy(\s*\d+)?)$", "", s.lower())
+        for w in lists["corrected"][:-1] + lists["maybe_corrected"]:
+            s = re.sub(rf"(?<![a-z0-9]){w}(?![a-z0-9])", "", s)
+        return B.compact(s)
+
+    for f, s in stem.items():
+        ask = out.setdefault(f, set())
+        hits = [(B.compact(k), d["doc"], k) for d in docs for k in d.get("match", []) if B.in_name(k, s)]
+        combined = any(B.in_name(k, s) for k in comb)
+        forms = [(k, d) for k, d, _ in hits if re.search(r"\d", k)]
+        if not got[f]:
+            ask.add("what")
+        elif not combined:
+            vague = all(raw in lists["vague_words"] for _, _, raw in hits)
+            if vague and os.path.dirname(f) != folder[by_doc[got[f][0]]["folder"]]:
+                ask.add("what")
+            if any(d != e and k not in j and j not in k for k, d in forms for j, e in forms):
+                ask.add("what")
+        for d in got[f]:
+            if any(base(s) == B.compact(k) for k in by_doc[d]["match"]) and \
+                    (d in payers or any(d in got[g] and base(stem[g]) != base(s) for g in files if g != f)):
+                ask.add("who")
+        if not words_in(lists["corrected"], s) and (
+                words_in(lists["maybe_corrected"], s)
+                or any(base(stem[g]) == base(s) and files[g] != files[f] and got[f]
+                       and not words_in(lists["corrected"], stem[g]) for g in files if g != f)):
+            ask.add("version")
+    return {f: a for f, a in out.items() if a}
+
+
+def folder_check(wb, files, docs, today, said=None, replaced=None):
+    """files: relative paths; said: {file: [documents]} the person answered; replaced: {older file:
+    corrected file}. Returns {doc: [files]}, [unrecognised], {doc: "n of m"}."""
+    said, replaced = said or {}, replaced or {}
     comb = B.load("structure/folders.json")["combined_forms"]["keywords"]
     ws, found, unknown, partial = wb["Document Checklist"], {}, [], {}
     for f in files:
-        got = B.recognise(os.path.splitext(os.path.basename(f))[0], docs, comb)
+        got = said.get(f) or B.recognise(os.path.splitext(os.path.basename(f))[0], docs, comb)
         for d in got:
             found.setdefault(d, []).append(f)
         if not got:
@@ -100,7 +148,7 @@ def folder_check(wb, files, docs, today):
     for doc, row in rows_by_doc(ws).items():
         if doc not in found:
             continue
-        n, notes = len(found[doc]), row["Notes"]
+        n, notes = len([f for f in found[doc] if f not in replaced]), row["Notes"]
         payers = [p for p in (notes or "").removeprefix("Last year:").split(";") if p.strip()] \
             if (notes or "").startswith("Last year:") else []
         if n < len(payers):
@@ -118,6 +166,8 @@ def folder_check(wb, files, docs, today):
             for c, v in enumerate((doc, os.path.basename(f), os.path.dirname(f) or "(top of Tax folder)"), 1):
                 fr.cell(r, c).value = v
             fr.cell(r, 2).hyperlink = f
+            if f in replaced:
+                fr.cell(r, 5).value = f"[Claude: replaced by {os.path.basename(replaced[f])}]"
             r += 1
     return found, unknown, partial
 
@@ -309,6 +359,13 @@ def run(fail):
                                       "03 Investments/Consolidated 1099 - Fidelity.pdf"],
                                docs_for(seeded), "Feb 10, 2027")
     both.save(path("check2"))
+    fixed = load_workbook(path("seeded"))
+    acme, acme_c, scan = ("02 Income/W-2 - Acme - Alex.pdf", "02 Income/W-2 - Acme - Alex - corrected.pdf",
+                          "09 Unsorted/scan001.pdf")
+    _, _, part3 = folder_check(fixed, [acme, acme_c], docs_for(seeded), "Feb 10, 2027", replaced={acme: acme_c})
+    _, unk4, part4 = folder_check(fixed, [acme, acme_c, scan], docs_for(seeded), "Feb 10, 2027",
+                                  said={scan: [W2]}, replaced={acme: acme_c})
+    fixed.save(path("check3"))
 
     B.build(base, YEAR, path("ledger"))
     wb = load_workbook(path("ledger"))
@@ -390,8 +447,51 @@ def run(fail):
     dl = docs_for(base)
     for name, want in (("W-2 - Google", [W2]), ("W-2G - Casino", ["Form W-2G and gambling records"]),
                        ("1099-G - EDD", ["Form 1099-G"]), ("1099 - Goldman", []), ("1099INT Chase", [INT]),
-                       ("Form 1098 - Edison Bank", ["Form 1098 Mortgage interest"])):
+                       ("Form 1098 - Edison Bank", ["Form 1098 Mortgage interest"]),
+                       # a form number beats words in the sender's name; plain numbers may be addresses
+                       ("W-2 - Mercy Hospital", [W2]), ("W-2 - Coinbase", [W2]), ("Mercy Hospital W2 2026", [W2]),
+                       ("W-2 - Charity Navigator", [W2]), ("1099-INT - Marketplace Bank", [INT]),
+                       ("1099-NEC - Camp Pine", ["Form 1099-NEC / 1099-K / 1099-MISC"]),
+                       ("1098 - Hospital Credit Union", ["Form 1098 Mortgage interest"]),
+                       ("Donation - Mercy Hospital", ["Charity receipts"]),
+                       ("Property tax - 709 Oak 12", ["Property tax bills / receipts"]),
+                       ("1040 Elm St - property tax", ["Property tax bills / receipts"]),
+                       ("Property tax - Law 2026", ["Property tax bills / receipts"]), ("Bank 1 letter", ["IRS / state notices"]),
+                       ("K-1 - Oak Partners", ["Schedule K-1"])):
         eq(B.recognise(name, dl), want, f"file name {name!r}")
+
+    comb = B.load("structure/folders.json")["combined_forms"]["keywords"]
+    eq(B.recognise("Consolidated 1099 - Coinbase", dl, comb), [INT, DIV, BRK], "a broker's name adds nothing")
+    # every keyword, in every state, still finds its own document or one that shares the keyword
+    codes = sorted(os.path.basename(os.path.dirname(p)) for p in glob.glob(
+        os.path.join(HERE, "..", "state-modules", "*", "*", f"{YEAR}.json")))
+    every = B.merge(B.load(f"config/federal/{YEAR}.json"), B.load_modules(YEAR, codes)[0])[2]
+    lost = [k for d in every for k in d.get("match", []) if not set(B.recognise(k, every)) &
+            {x["doc"] for x in every if B.compact(k) in map(B.compact, x.get("match", []))}]
+    eq((len(codes) > 25, lost), (True, []), "keywords that no longer find their document")
+
+    # unclear names: what gets asked, and what doesn't
+    I, P, U = "02 Income/", "05 Home & Property/", "09 Unsorted/"
+    for files, payers, want in (
+            ({U + "scan001.pdf": 1, U + "IMG_2041.jpg": 1}, (), {U + "scan001.pdf": {"what"}, U + "IMG_2041.jpg": {"what"}}),
+            ({P + "Interest.pdf": 1}, (), {P + "Interest.pdf": {"what"}}),
+            ({I + "Interest.pdf": 1}, (), {}),
+            ({I + "W-2 and 1099-INT.pdf": 1}, (), {I + "W-2 and 1099-INT.pdf": {"what"}}),
+            ({I + "W-2.pdf": 1}, (), {}),
+            ({I + "W-2.pdf": 1}, (W2,), {I + "W-2.pdf": {"who"}}),
+            ({I + "W-2.pdf": 1, I + "W-2 - Acme.pdf": 2}, (), {I + "W-2.pdf": {"who"}}),
+            ({I + "W-2 - Acme.pdf": 1, I + "W-2 - Acme (1).pdf": 2}, (),
+             {I + "W-2 - Acme.pdf": {"version"}, I + "W-2 - Acme (1).pdf": {"version"}}),
+            ({I + "W-2 - Acme.pdf": 1, I + "W-2 - Acme (1).pdf": 1}, (), {}),
+            ({I + "W-2 - Acme v2.pdf": 1}, (), {I + "W-2 - Acme v2.pdf": {"version"}}),
+            ({acme: 1, acme_c: 2, I + "W-2c - Globex.pdf": 1}, (), {}),
+            ({"03 Investments/Consolidated 1099 - Fidelity.pdf": 1, I + "1099-INT - Chase.pdf": 1,
+              P + "1098 - Wells Fargo.pdf": 1, P + "Property tax 2026 - County.pdf": 1,
+              "07 Education & Childcare/1098-T - State U.pdf": 1}, (), {})):
+        eq(unclear(files, dl, payers), want, f"questions for {sorted(files)}")
+    eq((part3, part4, unk4), ({W2: "1 of 2"}, {}, []), "corrected W-2 and its original count as one; an answer counts")
+    eq([V["check3"]["Files Received"].cell(r, 1).value for r in (5, 6, 7)], [W2] * 3, "answered file listed under its form")
+    eq(V["check3"]["Files Received"]["E5"].value, "[Claude: replaced by W-2 - Acme - Alex - corrected.pdf]", "replaced note")
 
     # HSA Ledger
     led = progress(V["ledger"]["HSA Ledger"])

@@ -270,7 +270,8 @@ Data rows start at row 5. After a folder check, A3 (help style) says `Folder las
 - E: input cell (text), the person's own notes. Claude writes here only to flag a
   problem, always appended after any text already there, as `[Claude: ...]`:
   `[Claude: checklist suggests 03 Investments]` when C differs from that document's
-  Document Checklist folder (column G), and `[Claude: possible duplicate of <file>]`.
+  Document Checklist folder (column G), `[Claude: possible duplicate of <file>]`, and what
+  the person said about an unclear name (`document-folder` Step D.2).
 - F: who added the file, when the storage listing says (Google Drive: the file's
   owner or creator display name; OneDrive: the creator's display name). If the email
   matches a row on the Start Here Helpers list, use that row's name. Blank when the
@@ -283,8 +284,8 @@ No input fill on A-D and F (help style, bordered); E is an input cell. Widths A 
 C 28, D 12, E 40, F 18. Freeze at A5. With no files yet, leave one help-style row: "No files
 checked yet. Ask Claude to check your Tax folder."
 
-Built and refreshed from file names, folder paths, links and created dates only (see
-`document-folder`, Step D). Never open a document to fill any column. A link works
+Built and refreshed from file names, folder paths, links, created dates and the person's
+answers only (see `document-folder`, Step D). Never open a document to fill any column. A link works
 only for people who can open the folder; say so when the sheet is first filled in.
 
 ### `<year> Limits`

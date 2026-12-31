@@ -62,7 +62,7 @@ For a preparer with a client portal. Nothing connects to the portal from here: C
 prepares the list and the steps, and the person uploads.
 
 1. **Tidy names first.** Uploads usually lose their folders, so from the fresh folder
-   check flag: unrecognised names (`scan001.pdf`), the same name in two folders, and
+   check flag: names still unclear, the same name in two folders, and
    names with an amount, SSN or account number. Offer new names in the
    `<Form> - <Sender> - <Person>` pattern (`document-folder` Step C). With a yes,
    rename local files; for a cloud folder, give the names to change. Never rename

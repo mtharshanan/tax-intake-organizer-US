@@ -28,7 +28,7 @@ organizer and folder files) and `[Claude: ...]` notes become `[Assistant: ...]`.
 python3 dev/build_editions.py agensi
 ```
 
-This writes `dist/tax-intake-organizer-agensi-<version>.zip`. Its main folder,
+This writes `dist/tax-intake-organizer-agensi-US-<version>.zip`. Its main folder,
 `tax-intake-organizer/`, holds `SKILL.md`. `--check` runs the checks only;
 `dev/run_tests.py` runs them too. The checks follow Agensi's packaging rules
 (agensi.io/docs/packaging): text files only, no scripts, at most 200 files besides
@@ -74,7 +74,8 @@ To update it, rebuild the `.zip` and upload it as a new version of the same list
 > AL, WA capital gains, and people who moved or worked in more than one state.
 >
 > **Tax folder (optional).** Set up a folder in Google Drive, OneDrive, Dropbox, Box, iCloud
-> Drive or on your computer. Your assistant checks it against the checklist by file name.
+> Drive or on your computer. Your assistant checks it against the checklist by file name,
+> and asks when a name isn't clear or a form might be a corrected version.
 > Invite a family member to help, and send your preparer a one-page summary.
 >
 > **Expenses Review (optional, new).** If you ask for it, your assistant reads the bank, card
@@ -107,6 +108,17 @@ tax organizer, tax checklist, tax documents, self-employed, Schedule C, rental p
 - **Helping a parent:** "I'm helping my mom with her taxes. She has Social Security, a pension
   and a brokerage account. Set up a tax folder we can share and tell me what's still missing."
 - **Mid-season check:** "Check my tax folder. Which forms are late, and what do I do next?"
+
+### Changelog for 0.24.1
+
+> - Folder check: a form is no longer mistaken for something else because of the sender's name
+>   (a W-2 from a hospital was read as a medical receipt).
+
+### Changelog for 0.24.0
+
+> - Folder check: when a file name isn't clear, your assistant asks what the form is, who sent
+>   it and whether it's a corrected version, then remembers the answer. A corrected form and
+>   the one it replaces count as one.
 
 ### Changelog for 0.23.0 (the live listing was 0.19.0)
 

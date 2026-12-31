@@ -283,7 +283,7 @@ def main():
             continue
         if a.check:
             continue
-        out = a.out or os.path.join(ROOT, "dist", f"tax-intake-organizer-{edition}-{version()}.zip")
+        out = a.out or os.path.join(ROOT, "dist", f"tax-intake-organizer-{edition}{'-US' if edition == 'agensi' else ''}-{version()}.zip")
         os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
         with open(out, "wb") as f:
             f.write(zip_bytes(files))

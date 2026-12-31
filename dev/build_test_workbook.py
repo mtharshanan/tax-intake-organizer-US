@@ -148,21 +148,38 @@ def compact(t):
 
 
 def in_name(kw, name):
-    """Keyword in a file name, compared in compact form. A keyword with a digit that ends in
-    a letter (W-2G, 1099-B) must end at the end of a word, so "W-2 - Google" isn't a W-2G."""
+    """Keyword in a file name (document-folder.md Step D.2), compared in compact form. One with
+    a digit must stand alone, so "W-2 - Google" isn't a W-2G and "Oak 12" isn't a K-1."""
+    return name_match(kw, name) is not None
+
+
+def name_match(kw, name):
     k = compact(kw)
-    if not (re.search(r"\d", k) and k[-1].isalpha()):
-        return k in compact(name)
-    return re.search(r"[^a-z0-9&]*".join(map(re.escape, k)) + r"(?![a-z])", name.lower()) is not None
+    rx = r"[^a-z0-9&]*".join(map(re.escape, k))
+    if re.search(r"\d", k):
+        rx = (r"(?<![a-z])" if k[0].isalpha() else r"(?<![a-z0-9])") + rx + \
+            (r"(?![a-z])" if k[-1].isalpha() else r"(?!\d)")
+    return re.search(rx, name.lower())
 
 
 def recognise(name, docs, combined=None):
     """Names of the checklist documents a file name (or a typed form name) counts for."""
     out = next((list(names) for kw, names in (combined or {}).items() if in_name(kw, name)), [])
-    best = max(((len(compact(k)), -i, d["doc"]) for i, d in enumerate(docs) for k in d.get("match", [])
-                if in_name(k, name)), default=None)
-    if best and best[2] not in out:
-        out.append(best[2])
+    head, hits = name.split(" - ")[0], []
+    for i, d in enumerate(docs):
+        for k in d.get("match", []):
+            m = name_match(k, name)
+            if not m:
+                continue
+            c = compact(k)
+            plain = c.isdigit()  # 1098, 709: may be part of an address
+            form = (compact(head) == c or re.search(r"form\W*$", name[:m.start()].lower()) is not None) \
+                if plain else re.search(r"\d", c) is not None
+            if form or not out:
+                hits.append((form, not plain and m.start() < len(head), len(c), -i, d["doc"]) if not form
+                            else (True, True, len(c), -i, d["doc"]))
+    if hits and max(hits)[4] not in out:
+        out.append(max(hits)[4])
     return out
 
 

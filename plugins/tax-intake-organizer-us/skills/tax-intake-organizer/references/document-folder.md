@@ -160,11 +160,15 @@ extension, then:
 
 - If it contains a `combined_forms` keyword (e.g. `consolidated`), the file also counts
   for every document listed for that keyword.
-- Find every document `match` keyword whose compact form appears in the name. The
-  **longest** such keyword wins, and the file is that document. If none matches but a
-  combined keyword did, the file is the last document in that combined list.
-- A keyword with a digit that ends in a letter (`W-2G`, `1099-B`) counts only when that letter
-  ends a word in the name: `W-2 - Google` is a W-2, not a W-2G.
+- Find every document `match` keyword whose compact form appears in the name. One with a
+  digit must stand alone: no letter before it, no digit after it, and a last letter must
+  end a word. `W-2 - Google` is a W-2, not a W-2G; `Oak 12` isn't a K-1.
+- **A form number beats words**: use the longest keyword with a digit. `W-2 - Mercy Hospital`
+  is a W-2, not a medical receipt. A plain number (`1098`, `709`) beats words only after
+  "Form" or alone before the first ` - `; elsewhere it may be an address.
+- Otherwise a word that starts before the first ` - ` beats a plain number or a word after
+  it (`Donation - Mercy Hospital` is a donation); then the longest wins.
+- With a `combined_forms` keyword, ignore words: only a form number adds another document.
 - No match: **not recognised**.
 
 **Ask about unclear names** before sorting or updating anything. Never guess. `unclear_names`

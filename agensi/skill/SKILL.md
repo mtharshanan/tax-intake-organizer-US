@@ -190,7 +190,8 @@ sheets changed and which new questions to answer.
 
 ## What's new
 
-If asked what changed. 0.24.0: the folder check asks about unclear file names (what the form
+If asked what changed. 0.24.1: a form is no longer misread because of the sender's name
+(a W-2 from a hospital). 0.24.0: the folder check asks about unclear file names (what the form
 is, who sent it, whether it's a corrected version) and remembers the answers. 0.23.0: a forms tracker on the Document Checklist (when each form usually
 arrives, its status and the next step), last year's forms added by name, an HSA Ledger for
 medical receipts, and missing forms with dates in the preparer summary. It is still free and

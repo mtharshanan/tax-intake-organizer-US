@@ -447,8 +447,28 @@ def run(fail):
     dl = docs_for(base)
     for name, want in (("W-2 - Google", [W2]), ("W-2G - Casino", ["Form W-2G and gambling records"]),
                        ("1099-G - EDD", ["Form 1099-G"]), ("1099 - Goldman", []), ("1099INT Chase", [INT]),
-                       ("Form 1098 - Edison Bank", ["Form 1098 Mortgage interest"])):
+                       ("Form 1098 - Edison Bank", ["Form 1098 Mortgage interest"]),
+                       # a form number beats words in the sender's name; plain numbers may be addresses
+                       ("W-2 - Mercy Hospital", [W2]), ("W-2 - Coinbase", [W2]), ("Mercy Hospital W2 2026", [W2]),
+                       ("W-2 - Charity Navigator", [W2]), ("1099-INT - Marketplace Bank", [INT]),
+                       ("1099-NEC - Camp Pine", ["Form 1099-NEC / 1099-K / 1099-MISC"]),
+                       ("1098 - Hospital Credit Union", ["Form 1098 Mortgage interest"]),
+                       ("Donation - Mercy Hospital", ["Charity receipts"]),
+                       ("Property tax - 709 Oak 12", ["Property tax bills / receipts"]),
+                       ("1040 Elm St - property tax", ["Property tax bills / receipts"]),
+                       ("Property tax - Law 2026", ["Property tax bills / receipts"]), ("Bank 1 letter", ["IRS / state notices"]),
+                       ("K-1 - Oak Partners", ["Schedule K-1"])):
         eq(B.recognise(name, dl), want, f"file name {name!r}")
+
+    comb = B.load("structure/folders.json")["combined_forms"]["keywords"]
+    eq(B.recognise("Consolidated 1099 - Coinbase", dl, comb), [INT, DIV, BRK], "a broker's name adds nothing")
+    # every keyword, in every state, still finds its own document or one that shares the keyword
+    codes = sorted(os.path.basename(os.path.dirname(p)) for p in glob.glob(
+        os.path.join(HERE, "..", "state-modules", "*", "*", f"{YEAR}.json")))
+    every = B.merge(B.load(f"config/federal/{YEAR}.json"), B.load_modules(YEAR, codes)[0])[2]
+    lost = [k for d in every for k in d.get("match", []) if not set(B.recognise(k, every)) &
+            {x["doc"] for x in every if B.compact(k) in map(B.compact, x.get("match", []))}]
+    eq((len(codes) > 25, lost), (True, []), "keywords that no longer find their document")
 
     # unclear names: what gets asked, and what doesn't
     I, P, U = "02 Income/", "05 Home & Property/", "09 Unsorted/"

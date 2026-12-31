@@ -28,7 +28,7 @@ organizer and folder files) and `[Claude: ...]` notes become `[Assistant: ...]`.
 python3 dev/build_editions.py agensi
 ```
 
-This writes `dist/tax-intake-organizer-agensi-<version>.zip`. Its main folder,
+This writes `dist/tax-intake-organizer-agensi-US-<version>.zip`. Its main folder,
 `tax-intake-organizer/`, holds `SKILL.md`. `--check` runs the checks only;
 `dev/run_tests.py` runs them too. The checks follow Agensi's packaging rules
 (agensi.io/docs/packaging): text files only, no scripts, at most 200 files besides
@@ -108,6 +108,11 @@ tax organizer, tax checklist, tax documents, self-employed, Schedule C, rental p
 - **Helping a parent:** "I'm helping my mom with her taxes. She has Social Security, a pension
   and a brokerage account. Set up a tax folder we can share and tell me what's still missing."
 - **Mid-season check:** "Check my tax folder. Which forms are late, and what do I do next?"
+
+### Changelog for 0.24.1
+
+> - Folder check: a form is no longer mistaken for something else because of the sender's name
+>   (a W-2 from a hospital was read as a medical receipt).
 
 ### Changelog for 0.24.0
 

@@ -1,15 +1,12 @@
 # Tax Folder Setup and Document Crosscheck
 
-An optional step after the workbook is built. Claude creates a `Tax-<year>` folder with
-one subfolder per document category, puts the organizer and a short "how to use this
-folder" guide at the top of it, asks the person to drop
-their documents into the right subfolders, and then checks the folder against the
-Document Checklist.
+Optional, after the workbook is built: create a `Tax-<year>` folder with a subfolder per
+document category and the organizer and a guide at the top, have the person add their
+documents, then check the folder against the Document Checklist.
 
-The folder layout, start-file names, guide text and file-name keywords live in
+Layout, start-file names, guide text and keywords live in
 `structure/folders.json` and on each document in `structure/documents.json` (`folder`,
-`match`). Claude does the layout, folder creation and crosscheck itself with the rules
-below. The same crosscheck rules apply to every storage target; only how Claude lists
+`match`). The same crosscheck rules apply to every storage target; only how Claude lists
 the files differs.
 
 ## Folder layout
@@ -22,11 +19,9 @@ the files differs.
 - `01 Personal & Prior Year/` to `09 Unsorted/`: the document subfolders. `folders.json`
   `holds` says what goes in each.
 
-The workbook and the guide sit in the `Tax-<year>` root, not in a subfolder, so they're
-the first thing the person sees when they open the folder. Their "00 " prefix sorts them
-above the numbered subfolders in a name-sorted list. (Google Drive and OneDrive show
-folders before files, so there they appear just below the subfolders; point the person
-to them when you share the folder link.)
+The workbook and the guide sit in the `Tax-<year>` root, not in a subfolder, so the person
+sees them first. (Google Drive and OneDrive show folders before files, so there they
+appear just below the subfolders; point the person to them when you share the folder link.)
 
 Only the subfolders this household needs are created (plus Unsorted). Work out the plan
 like this:
@@ -48,22 +43,18 @@ like this:
    `  - <doc>` per needed document in that folder (drop the "Documents for this folder:"
    block when there are none).
 
-Folders made by version 0.2-0.5.0 may have a `00 Organizer` subfolder; the crosscheck
-ignores it, and Claude can offer to move the workbook up to the root.
+An old `00 Organizer` subfolder (before 0.5.1) is ignored; offer to move its workbook up.
 
 ## Privacy rules (always)
 
 - **Names only by default.** Match documents by file name and folder. Do not open, read,
   copy or preview any document the person uploads.
-- **Content check is opt-in.** Only if a file can't be recognised from its name, offer
-  to look inside. Ask first, in plain words: "I can open the unrecognised files to read
+- **Content check is opt-in.** Ask the person about an unclear name first (Step D.2).
+  Only if they can't say, offer to look inside: "I can open the unclear files to read
   the form number on the first page. I won't copy any numbers or names from them. OK?"
-  Only a clear yes counts.
-  - Reading a file means its content passes through Claude. Prefer asking the person to
-    rename the file. If they still want Claude to look, read only the first page of one
-    file at a time, look for a form number from the documents' `match` keywords (for
-    example "1099-DIV" or "1098-T"), report only the form type, and never repeat, store
-    or write down any amount, name, SSN or account number from it.
+  Only a clear yes counts. Then read only the first page of one file at a time, look for a
+  form number from the `match` keywords and a "Corrected" mark, report only those, and
+  never repeat, store or write down any amount, name, SSN or account number from it.
 - Never ask for, store, or put in a file name a full SSN, bank or brokerage account
   number, or password. The organizer keeps last-4 SSN only.
 - Don't share, move to trash, or change permissions on any file. Create folders and
@@ -139,6 +130,8 @@ Tell the person, briefly:
 - To name files by form and sender, for example `W-2 - Employer - You.pdf`,
   `1099-INT - Bank.pdf`, `1098 - Lender.pdf`. A consolidated brokerage 1099 can be
   named `Consolidated 1099 - Broker.pdf` and counts for 1099-INT, 1099-DIV and 1099-B.
+  A corrected form adds ` - corrected`: `W-2 - Employer - You - corrected.pdf`. Keep the
+  first one too.
 - Anything they're unsure about goes in `09 Unsorted`.
 - To tell you when they're done (or partway) and you'll check.
 
@@ -174,6 +167,41 @@ extension, then:
   ends a word in the name: `W-2 - Google` is a W-2, not a W-2G.
 - No match: **not recognised**.
 
+**Ask about unclear names** before sorting or updating anything. Never guess. `unclear_names`
+in `folders.json` has the word lists; its words match whole words only. A file is unclear when:
+
+- **What is it?** It isn't recognised (`scan001`, `IMG_2041`); or its only match is a
+  `vague_words` entry and it isn't in that document's folder (`Interest.pdf` in Home &
+  Property); or it matches form numbers of two different documents, neither inside the
+  other (`W-2 and 1099-INT`): one form, or several scanned together?
+- **Who is it from?** The name is only the form (`W-2.pdf`) and another file counts for the
+  same document, or `Last year:` lists payers for it.
+- **Which version?** It has a `maybe_corrected` word (`v2`, `updated`); or two files have
+  the same name once copy markers and version words are removed, but different sizes. A
+  `corrected` word is clear: don't ask, unless it could replace more than one file.
+
+Ask only what the name leaves open, at most five files a round (a run like `IMG_2041` to
+`IMG_2046` together). Use tap-to-select where the app has it, else a numbered list:
+
+1. "What is `scan001.pdf`?" Offer two or three still-missing documents that fit its folder,
+   then "Something else" and "Not sure".
+2. "Who sent it?", and "Yours or <spouse>'s?" only on a joint return.
+3. "Is it the original, a corrected version, another copy, or a separate form?" Ask this
+   too when question 1's answer is a form someone sends (W-2, 1099, 1098, K-1). For
+   corrected, ask which file it replaces.
+
+Their answer beats the file name. On "Skip" or "Not sure", leave the file as its name
+reads and go on. Then:
+
+- **Offer a clearer name**, `<Form> - <Sender> - <Person>`, plus ` - corrected` for a
+  corrected form. Rename only with a yes; if the storage refuses, give them the names.
+- **Remember it** in that file's Files Received Notes: `[Claude: you said <document>,
+  <sender>, <version>]`, or `[Claude: asked, not sure]`. On later checks use the note and
+  don't ask again unless the file was renamed or the person brings it up.
+- **Corrected form**: it counts, and the one it replaces stays. Add `[Claude: replaced by
+  <file>]` to the older file's row. The two count as one form and are never duplicates.
+- **Several forms in one file**: it counts for each, one Files Received row per document.
+
 **3. Sort the results.**
 
 - **Received / Missing**: a needed document is Received if at least one file counts for
@@ -185,7 +213,7 @@ extension, then:
   the root count as "top of Tax folder". Say where it should move.
 - **Possible duplicates**: files with the same extension, the same compact name after
   removing copy markers at the end of the name (` (1)`, ` - Copy`, ` copy 2`, `_copy`),
-  and the same size when sizes are known.
+  and the same size when sizes are known, or any file they said is another copy.
 - **Dated a different year**: for documents not in the `personal` folder, the file name
   contains 4-digit years (20xx) and none of them is the tax year or the year after.
 - **Not on this household's checklist**: a recognised document that isn't needed (a
@@ -198,7 +226,7 @@ and if Notes is blank write `Found <n> file(s) in Tax folder`. Never overwrite t
 person's own Notes. Status follows Have it? by itself; never write in it.
 
 A row whose Notes start with `Last year:` lists the payers to expect. Set Yes only when at
-least that many files count for it. With fewer, leave Have it? as it is and report "1 of 2
+least that many files count for it (a corrected form and the one it replaces are one). With fewer, leave Have it? as it is and report "1 of 2
 W-2s in" with the payers no file name mentions. If the person says a payer isn't coming, take
 it off that note.
 
@@ -244,8 +272,9 @@ those (`preparer-handoff`). Then lead with the count ("19 of 26 documents are in
 - **Not on the checklist**: the file suggests a Screening answer may be wrong (for
   example a 1099-R when they said no retirement withdrawals). Offer to update the answer
   and rebuild.
-- **Not recognised**: ask them to rename the file or tell you what it is. Offer the
-  opt-in content check described above.
+- **Corrected forms**: name each with the file it replaces, and say the preparer needs the
+  corrected one. If this year's return was already filed, say to tell the preparer now.
+- **Still unclear**: files they skipped or weren't sure of. Offer the opt-in content check.
 
 **Always end with the next step.** If needed documents are still missing, end with one
 line: "When the rest are in, say *share with my preparer*" (with the preparer's name if

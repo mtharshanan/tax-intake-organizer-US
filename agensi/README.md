@@ -74,7 +74,8 @@ To update it, rebuild the `.zip` and upload it as a new version of the same list
 > AL, WA capital gains, and people who moved or worked in more than one state.
 >
 > **Tax folder (optional).** Set up a folder in Google Drive, OneDrive, Dropbox, Box, iCloud
-> Drive or on your computer. Your assistant checks it against the checklist by file name.
+> Drive or on your computer. Your assistant checks it against the checklist by file name,
+> and asks when a name isn't clear or a form might be a corrected version.
 > Invite a family member to help, and send your preparer a one-page summary.
 >
 > **Expenses Review (optional, new).** If you ask for it, your assistant reads the bank, card
@@ -107,6 +108,12 @@ tax organizer, tax checklist, tax documents, self-employed, Schedule C, rental p
 - **Helping a parent:** "I'm helping my mom with her taxes. She has Social Security, a pension
   and a brokerage account. Set up a tax folder we can share and tell me what's still missing."
 - **Mid-season check:** "Check my tax folder. Which forms are late, and what do I do next?"
+
+### Changelog for 0.24.0
+
+> - Folder check: when a file name isn't clear, your assistant asks what the form is, who sent
+>   it and whether it's a corrected version, then remembers the answer. A corrected form and
+>   the one it replaces count as one.
 
 ### Changelog for 0.23.0 (the live listing was 0.19.0)
 

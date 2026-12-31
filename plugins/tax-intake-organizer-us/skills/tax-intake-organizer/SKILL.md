@@ -171,17 +171,18 @@ If yes, follow `references/document-folder`. In short:
 3. Ask them to add documents to the subfolders shown in the checklist's "Save in folder"
    column, named by form and sender, unsure ones in `09 Unsorted`.
 4. When they say so, crosscheck the folder's file names with the rules in
-   `references/document-folder` Step D and report as in Step E: received, late, waiting,
-   in the wrong folder, duplicates, wrong year, unrecognised. Tick off the checklist and
+   `references/document-folder` Step D. If a name is unclear, ask what it is, who sent it
+   and whether it's a corrected version; never guess. Report as in Step E: received, late,
+   waiting, in the wrong folder, duplicates, wrong year, corrected, still unclear. Tick off the checklist and
    refresh **Files Received**. Files in a `10 Bank Statements` subfolder are for the
    Expenses Review: count them there, not as unrecognised. File links open only for people
    who have access to the folder.
 
 **Privacy:** match by file and folder names only. Never open, copy, or read an
 uploaded document unless the person explicitly agrees after you ask, and then report
-only the form type. Files Received holds names, folder paths, links and created dates
-only, never anything read from a document. Never copy numbers, names, SSNs or account numbers out of a
-document. Don't delete, share, or change permissions on any file; ask before moving one.
+only the form type and whether it's marked corrected. Files Received holds names, folder
+paths, links, created dates and what the person tells you about a file, never anything read
+from a document. Never copy numbers, names, SSNs or account numbers out of a document. Don't delete, share, or change permissions on any file; ask before moving one.
 
 ## Step 6 — Share with a preparer (optional)
 

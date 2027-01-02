@@ -41,8 +41,8 @@ For helpers, upload list, invite email).
 - Everything in `build-workbook.md` sections 1 to 5 applies as written: sheet order,
   styles, defined names (`Q_`, `Y_`, `T_`, `DOC_NEEDED`, `DOC_HAVE`, `HELPERS`), data
   validation, conditional formatting and the sheet-link form.
-- Build an `.xlsx`, not a native Google Sheet. The person converts it with File > Save as
-  Google Sheets if they want.
+- Build an `.xlsx`, not a native Google Sheet. Never convert it, and never tell the person
+  to: in Google Drive it opens in Google Sheets and saves to the same file.
 - File name as in section 6, or, when it will go in a Tax folder, the
   `start_files.workbook` name from `structure/folders.json`.
 
@@ -83,18 +83,12 @@ start-file names, the guide text and the crosscheck rules.
 2. **Crosscheck** with `document-folder.md` Step D, parts 2 and 3, exactly.
 3. **Report** with Step E. Move, rename or delete nothing without asking; when you can't
    do it, give the steps ("Move `W-2 - Acme.pdf` from 09 Unsorted to 02 Income").
-4. **Update the organizer.** If you can write to the folder, update the organizer in
-   place as Step D part 4 says (follow "Working on the same organizer" in `helpers.md`
-   first). Otherwise ask the person to attach their current organizer (for a Google
-   Sheet: File > Download > Microsoft Excel), apply Step D part 4 to that copy (Have it?,
-   Notes, Files Received, `[Assistant: ...]` notes; links only when you have the file's
-   real link, otherwise the name without a link), and give it back with the same name.
-   Then give the replace steps: in Google Drive, right-click the `.xlsx` > File
-   information > Manage versions > Upload new version (keeps its link and sharing); a
-   converted Google Sheet can't take a new version, so offer the short list of rows to
-   mark "Yes" by hand instead; elsewhere, replace the old file. Before they replace it,
-   ask whether anyone else edited the organizer since they downloaded it; if so, start
-   again from the newest copy.
+4. **Update the organizer** as `build-workbook.md` section 8 says; check first whether one of
+   your tools can replace the contents of an existing file. Never create a second organizer
+   and delete the first. If you can't reach the folder at all, ask the person to attach
+   their current organizer, apply Step D part 4 to that copy (Have it?, Notes, Files
+   Received, `[Assistant: ...]` notes; links only when you have the file's real link,
+   otherwise the name without a link), and hand it back as section 8 part 4 says.
 
 ## Sharing with a preparer
 

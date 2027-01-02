@@ -1,6 +1,6 @@
 ---
 name: tax-intake-organizer
-description: Build a personalized tax organizer (an Excel intake workbook that also works as a Google Sheet) that collects everything a tax preparer needs from a US taxpayer, for federal and state returns, plus a document checklist. Also lays out a Tax folder, checks the documents in it by file name, and writes a one-page summary for the preparer. Use when someone asks for a tax organizer, tax intake form, tax checklist, "what do I need for my tax preparer/CPA", says "check my tax folder" or "share with my preparer".
+description: Build a personalized tax organizer (an Excel intake workbook that also opens in Google Sheets) that collects everything a tax preparer needs from a US taxpayer, for federal and state returns, plus a document checklist. Also lays out a Tax folder, checks the documents in it by file name, and writes a one-page summary for the preparer. Use when someone asks for a tax organizer, tax intake form, tax checklist, "what do I need for my tax preparer/CPA", says "check my tax folder" or "share with my preparer".
 ---
 
 # Tax Intake Organizer (Gemini)
@@ -103,9 +103,10 @@ Tell the person, briefly:
 - That the Document Checklist shows when each form usually arrives, what's late and the
   next step; Have it? = Requested stops a late reminder and N/A waives a form.
 - That values marked `verify` on the Limits sheet are best guesses to confirm.
-- Google Sheets users: open the file in Drive and choose **File > Save as Google
-  Sheets**, then use the new copy; the links between sheets work there. The tabs along
-  the bottom always work.
+- That the organizer is an Excel file and the only copy they need: "In Google Drive, just
+  open it: it opens in Google Sheets and saves to the same file. Please don't use File >
+  Save as Google Sheets, because that makes a second copy. If a sheet name doesn't jump
+  when you click it, use the tabs along the bottom."
 - That the organizer is not tax advice; their preparer makes the calls.
 - How it ends: when the documents are in, say **share with my preparer** (use the
   preparer's name if known) and you'll write a one-page summary and the steps to send
@@ -148,4 +149,5 @@ When the person attaches an organizer they already filled in and asks for a rebu
 `references/build-workbook.md` section 7: match old answers by
 their `Q_` name and typed cells by sheet layout, never by row position; keep waived forms,
 last year's forms and every HSA Ledger row, and tell them which sheets
-changed. Give the new file a new name; never ask them to delete the old one first.
+changed. Give the new file the same name, with the steps to upload it as a new
+version of the old one (`build-workbook.md` section 8), after they save a backup copy.

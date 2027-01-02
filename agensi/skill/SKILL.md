@@ -1,6 +1,6 @@
 ---
 name: tax-intake-organizer
-description: Build a personalized tax organizer (an Excel intake workbook that also works as a Google Sheet) that collects everything a tax preparer needs from a US taxpayer, for federal and state returns, plus a document checklist. Also lays out a Tax folder, checks the documents in it by file name, tracks which forms are still waiting or late, writes a one-page summary for the preparer, and helps family members gather documents. Use when someone asks for a tax organizer, tax intake form, tax checklist, "what do I need for my tax preparer/CPA", says "check my tax folder", "what forms am I still missing", "share with my preparer", "add a helper" or "open our tax folder".
+description: Build a personalized tax organizer (an Excel intake workbook that also opens in Google Sheets) that collects everything a tax preparer needs from a US taxpayer, for federal and state returns, plus a document checklist. Also lays out a Tax folder, checks the documents in it by file name, tracks which forms are still waiting or late, writes a one-page summary for the preparer, and helps family members gather documents. Use when someone asks for a tax organizer, tax intake form, tax checklist, "what do I need for my tax preparer/CPA", says "check my tax folder", "what forms am I still missing", "share with my preparer", "add a helper" or "open our tax folder".
 summary: Interviews a US taxpayer and builds a tailored Excel tax organizer, document checklist and forms tracker for their preparer, federal plus 29 states and DC.
 version: {{VERSION}}
 tags: [tax, taxes, tax-preparation, excel, checklist, self-employed, schedule-c, rental-property, 1099, hsa, personal-finance]
@@ -131,9 +131,10 @@ Tell the person, briefly:
 - That the Document Checklist shows when each form usually arrives, what's late and the
   next step; Have it? = Requested stops a late reminder and N/A waives a form.
 - That values marked `verify` on the Limits sheet are best guesses to confirm.
-- Google Sheets users: open the file in Drive and choose **File > Save as Google
-  Sheets**, then use the new copy; the links between sheets work there. The tabs along
-  the bottom always work.
+- That the organizer is an Excel file and the only copy they need: "In Google Drive, just
+  open it: it opens in Google Sheets and saves to the same file. Please don't use File >
+  Save as Google Sheets, because that makes a second copy. If a sheet name doesn't jump
+  when you click it, use the tabs along the bottom."
 - That the organizer is not tax advice; their preparer makes the calls.
 - How it ends: when the documents are in, say **share with my preparer** (use the
   preparer's name if known) and you'll write a one-page summary and help send
@@ -182,7 +183,7 @@ into the organizer only after the person confirms them.
 
 When the person has an organizer they already filled in and asks for a rebuild (changed
 answers or counts, an added state, a new version of this skill), follow
-`references/build-workbook.md` section 7: match old answers by
+`references/build-workbook.md` section 7 (the live file keeps its name and link): match old answers by
 their `Q_` name and typed cells by sheet layout, never by row position; keep waived forms,
 last year's forms and every HSA Ledger row, carry the checklist's "Have it?" and
 "Notes" by document name, keep any Questions from Preparer sheet, and tell them which
@@ -190,7 +191,8 @@ sheets changed and which new questions to answer.
 
 ## What's new
 
-If asked what changed. 0.24.1: a form is no longer misread because of the sender's name
+If asked what changed. 0.24.2: one live Excel file; no Google Sheet copy is needed, and
+updates go into the same file or are handed to you with short steps. 0.24.1: a form is no longer misread because of the sender's name
 (a W-2 from a hospital). 0.24.0: the folder check asks about unclear file names (what the form
 is, who sent it, whether it's a corrected version) and remembers the answers. 0.23.0: a forms tracker on the Document Checklist (when each form usually
 arrives, its status and the next step), last year's forms added by name, an HSA Ledger for

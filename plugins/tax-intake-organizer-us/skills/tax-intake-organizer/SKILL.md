@@ -116,7 +116,8 @@ as "Internal links" says (links to files on Files Received are plain web links),
 `fmt`, `status` and `source` as optional ("Value entries").
 
 **Rebuilding an organizer the person already filled in** (new plugin version, changed
-counts, an added state): follow `references/build-workbook` section 7. Match old
+counts, an added state): follow `references/build-workbook` section 7;
+the live file keeps its name and link. Match old
 answers and counts to questions by their `Q_` name, then question text, never by row position; carry typed
 cells only into sheets whose layout is unchanged, and tell the person which sheets
 changed and what was added; carry the checklist's "Have it?", "Notes" and last year's forms by document
@@ -139,8 +140,10 @@ Tell the person:
 - That the Document Checklist shows when each form usually arrives, what's late and the
   next step; Have it? = Requested stops a late reminder and N/A waives a form.
 - That values marked `verify` on the Limits sheet are best guesses to confirm.
-- If they use Google Sheets: the sheet links work after File > Save as Google Sheets;
-  the tabs at the bottom always work.
+- That the organizer is an Excel file and the only copy they need: "In Google Drive, just
+  open it: it opens in Google Sheets and saves to the same file. Please don't use File >
+  Save as Google Sheets, because that makes a second copy. If a sheet name doesn't jump
+  when you click it, use the tabs along the bottom."
 - That the organizer is not tax advice; their preparer makes the calls.
 - How it ends: "When your documents are in, say **share with my preparer**" (use the
   preparer's name if known: "share with Pat"). I'll write a one-page summary for them
@@ -216,7 +219,7 @@ only touches `config/federal/<year>.json`.
 
 ## Reference files
 
-- `references/build-workbook`: building, checking and rebuilding the workbook.
+- `references/build-workbook`: building, checking, rebuilding and updating the workbook.
 - `references/workbook-layout`: what each sheet collects and how formulas link.
 - `references/document-folder`: Tax folder setup, storage, privacy, crosscheck.
 - `references/helpers`: helpers, the invite email, joining a folder, shared editing.

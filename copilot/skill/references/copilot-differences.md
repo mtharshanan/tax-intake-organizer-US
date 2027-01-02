@@ -90,8 +90,7 @@ the start-file names, the guide text and the crosscheck rules. Then:
 3. **Report** with Step E. You can't move, rename or delete files; give the steps
    instead ("Move `W-2 - Acme.pdf` from 09 Unsorted to 02 Income").
 4. **Update the organizer, if they want.** Ask them to attach their current organizer:
-   the `.xlsx` (from OneDrive, or for a Google Sheet, File > Download > Microsoft
-   Excel). Apply Step D
+   the `.xlsx` itself (two copies: see `build-workbook.md` section 8). Apply Step D
    part 4 to that copy (Have it?, Notes, Files Received, `[Copilot: ...]` notes; links
    only when you have the file's web link, otherwise the file name without a link)
    and give back the updated `.xlsx` with the same name. Then give the replace steps:
@@ -99,9 +98,7 @@ the start-file names, the guide text and the crosscheck rules. Then:
      name and choose **Replace**. OneDrive keeps the old one in Version history, and the
      link and sharing stay the same.
    - Organizer kept as `.xlsx` in Google Drive: right-click it > File information >
-     Manage versions > Upload new version.
-   - Organizer converted to a Google Sheet: a Google Sheet can't take a new version.
-     Offer instead the short list of checklist rows to mark "Yes" by hand.
+     Manage versions > Upload new version. Don't drag it into the folder as a new file.
    - Or, if they'd rather not replace it: the short list of checklist rows to mark "Yes"
      by hand in Excel.
    - Elsewhere: replace the old file with the new one.

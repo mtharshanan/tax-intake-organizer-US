@@ -112,11 +112,7 @@ alone; never overwrite.
    organizer stays an Excel file and the guide stays a plain text file. On OneDrive,
    send the file content encoded as the connector asks (the organizer is well under its
    size limit). Never replace an existing file without asking.
-4. Drive only: if the person prefers a Google Sheet, save the organizer with conversion
-   on and tell them conditional colors and some data validation may look different.
-   Either way, the Start Here and Screening sheet names jump to their tabs only in Excel
-   or a converted Google Sheet, not in an Excel file opened directly in Google Sheets
-   (`build-workbook`, "Internal links"); the Files Received entries work in both.
+   If the saved file shows up as a Google Sheet anyway, tell the person before going on.
 
 Give the person a link to the new folder and tell them to open the READ ME FIRST guide
 and the START HERE workbook at the top of it.
@@ -255,11 +251,10 @@ sheet gets links, tell the person: "The links in Files Received open each file f
 anyone who already has access to your Tax folder. Your preparer can use them once you
 share the folder with them; nobody else can."
 
-For a cloud folder, open the workbook, update it, and upload it back as a new
-version of the same file. Others may have the folder too (a preparer or helpers): note
-the workbook's modified time when opening it, check it again just before uploading,
-and if it changed, open the newer copy and redo the update on it. Never upload over
-a newer version (`helpers`, "Working on the same organizer").
+Save the changes as `build-workbook` section 8 says: into the same file, or, when your tools
+can only create files, as a short list or an updated file for the person to upload. Never
+save a second organizer. Others may have it open too (`helpers`, "Working on the same
+organizer").
 
 ## Step E: Report
 

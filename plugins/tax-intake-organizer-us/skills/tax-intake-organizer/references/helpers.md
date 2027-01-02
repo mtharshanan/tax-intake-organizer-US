@@ -163,17 +163,15 @@ for the owner instead, and still write `00 For your preparer.txt` and the note.
 Two people can open the organizer at the same time. Before Claude writes to it (folder
 check, rebuild, answering questions):
 
-- **Cloud folder**: note the workbook's modified time when opening it. Just before
-  uploading the new version, read the modified time again. If it changed, someone else
-  saved in between: open the new copy, redo the change on the fresh copy, then upload.
-  Never upload over a newer version.
+- **Cloud folder**: follow `build-workbook` section 8: the same file, a check for a newer
+  version just before writing, and never a second copy.
 - **Local or synced folder**: a hidden lock file next to the workbook (same name with a
   tilde-dollar prefix) means it's open in Excel. Ask the person to close it (or check with whoever has it open) before
   writing.
 - Tell the person who last changed the organizer if the storage listing shows it and
   it wasn't them: "Jane updated the organizer this morning; I'm working from her
   version."
-- A **rebuild** replaces the workbook, so before one, remind the person that helpers
+- A **rebuild** replaces the workbook's contents, so before one, remind the person that helpers
   should close the organizer, and say who has edited it since the last check.
 
 ## Privacy

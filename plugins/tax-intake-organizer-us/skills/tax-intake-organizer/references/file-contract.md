@@ -65,6 +65,13 @@ Contract version: **1** (tax year 2026 onward).
   uses (T4 and T4A slips in `02 Income`, T5, T3 and T5008 in `03 Investments`, rent
   receipts and rentals in `05 Home & Property`, RRSP, FHSA and donation receipts in
   `06 Deductions & Health`, T2202 and childcare in `07 Education & Childcare`).
+- **One live workbook** (addition within contract version 1, 2027-01). Each workbook in
+  this contract is an `.xlsx` file and the only live copy. It is edited in place and
+  updated by replacing the contents of the same file, so its link, sharing and history
+  stay. It is never converted to a Google Sheet, and never replaced by a new file with the
+  original deleted. If a tool can't replace the contents, the person uploads the new
+  version themselves. A converted copy is not live; no one deletes it without the person's
+  clear yes. A `(before rebuild)` copy of the organizer is a backup; readers skip it.
 
 ## 2. Organizer workbook (read by the preparer plugin)
 
@@ -73,7 +80,7 @@ organizer can move cells freely:
 
 | Name | Meaning |
 |---|---|
-| `Q_<id>` | Screening answer: `Yes`, `No`, `Not sure` or blank. Ids are in the organizer's `structure/screening.json` (US: `Q_w2`, `Q_crypto`, `Q_foreign`; Canada: `Q_employment`, `Q_rrsp`, `Q_foreign`). State and province ids carry a prefix (`Q_ca_renter`, `Q_on_rent_tax`). |
+| `Q_<id>` | Screening answer: `Yes`, `No`, `Not sure` or blank. Ids are in the organizer's `structure/screening.json` (US: `Q_w2`, `Q_crypto`, `Q_foreign`; Canada: `Q_employment`, `Q_rrsp`, `Q_foreign`). State and province ids carry a prefix (`Q_ca_renter`, `Q_on_rent`). |
 | `T_<table>_<col#>` | Total of a currency column in a table that has a total row. |
 | `Y_<key>` | A year value from the Limits sheet. |
 
@@ -91,7 +98,8 @@ US organizer 0.23 adds `Expected by` (text), `Status` (`Not needed`, `Waiting`, 
 `Late — follow up`, `Waived / not coming`, or `Answer screening`), `Next step` and `Source`
 (`Screening` or `Last year`) after it. This is an addition within contract version 1:
 `Have it?` still holds the client's own answer (`N/A` = waived), and Status is a formula that
-depends on today's date, so recalculate before reading it.
+depends on today's date, so recalculate before reading it. Read these four columns only
+when present: older US organizers and the Canadian organizer don't have them.
 Readers find the header row and each column by header text, not position. `Needed?` is
 a formula: read the saved value (`Needed`, `Not needed`, `Answer screening`); if it is
 empty, recalculate first. `Save in folder` gives each document's subfolder, including
@@ -120,7 +128,7 @@ has none. Readers may ignore it.
 
 ## 3. `00 TO-DO from your preparer.xlsx`
 
-Written and replaced only by the preparer plugin. One sheet, `To-Do`:
+Written and updated only by the preparer plugin. One sheet, `To-Do`:
 
 | Column | Notes |
 |---|---|

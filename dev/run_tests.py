@@ -18,6 +18,8 @@ What it does:
     Screening agree on what's not included, and every Files count is 0.
  4. Runs dev/test_tracker.py: forms tracker, last year's forms, folder check, HSA Ledger
     and rebuilding older organizers (skipped with --no-recalc).
+ 5. Runs dev/test_one_workbook.py: one live .xlsx, never converted or replaced by a copy
+    (skipped with --no-recalc).
 LibreOffice runs side by side, up to four at a time.
 Exit code 1 on any failure.
 """
@@ -355,6 +357,8 @@ def main():
     if not a.no_recalc:
         import test_tracker
         test_tracker.run(fail)
+        import test_one_workbook
+        test_one_workbook.run(fail)
     print()
     if FAILS:
         print(f"{len(FAILS)} problem(s)")

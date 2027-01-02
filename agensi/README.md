@@ -109,6 +109,14 @@ tax organizer, tax checklist, tax documents, self-employed, Schedule C, rental p
   and a brokerage account. Set up a tax folder we can share and tell me what's still missing."
 - **Mid-season check:** "Check my tax folder. Which forms are late, and what do I do next?"
 
+### Changelog for 0.24.2
+
+> - One live organizer: the Excel file opens in Google Sheets from Google Drive without
+>   converting it. Updates go into the same file, so its link and sharing stay. If your
+>   assistant can't update a file in Drive, it gives you a short list or an updated file to
+>   upload as a new version, and never makes a second copy.
+> - A rebuild keeps the same file and saves a backup copy first.
+
 ### Changelog for 0.24.1
 
 > - Folder check: a form is no longer mistaken for something else because of the sender's name

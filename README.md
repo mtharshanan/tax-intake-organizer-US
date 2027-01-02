@@ -197,8 +197,9 @@ The plugin is in `plugins/tax-intake-organizer-us/`, Tax Expenses Review in
 
 Claude asks three or four short rounds of questions (basics, income, then home, family
 and savings, then your preparer) and builds the workbook with its built-in
-spreadsheet skill. Nothing to install. Sheet links jump to the right tab in Excel, and in
-Google Sheets once the file is saved as a Google Sheet (File > Save as Google Sheets).
+spreadsheet skill. Nothing to install. The workbook is an Excel file. In
+Google Drive it opens in Google Sheets and saves to the same file, so there is no need to
+convert it. Sheet links jump in Excel; in Google Sheets, use the tabs along the bottom.
 
 ### Rebuild after a change
 

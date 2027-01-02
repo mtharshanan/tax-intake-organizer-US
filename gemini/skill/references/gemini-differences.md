@@ -29,8 +29,8 @@ make for the person (organizer, READ ME, For your preparer, For helpers, upload 
   styles, defined names (`Q_`, `Y_`, `T_`, `DOC_NEEDED`, `DOC_HAVE`, `HELPERS`), data
   validation, conditional formatting, and the sheet-link form
   `Hyperlink(ref=..., location="'<tab>'!A1", display=<tab>)`.
-- Build an `.xlsx`, not a native Google Sheet. The person converts it with File > Save as
-  Google Sheets if they want; the sheet links work after that.
+- Build an `.xlsx`, not a native Google Sheet. Never convert it, and never tell the person
+  to: in Google Drive it opens in Google Sheets and saves to the same file.
 - File name as in section 6, or, when it will go in a Tax folder, the
   `start_files.workbook` name from `structure/folders.json`.
 
@@ -82,15 +82,14 @@ the start-file names, the guide text and the crosscheck rules. Then:
 3. **Report** with Step E. You can't move, rename or delete files; give the steps
    instead ("Move `W-2 - Acme.pdf` from 09 Unsorted to 02 Income").
 4. **Update the organizer, if they want.** Ask them to attach their current organizer:
-   the `.xlsx`, or, for a Google Sheet, File > Download > Microsoft Excel. Apply Step D
+   the `.xlsx` itself (two copies: see `build-workbook.md` section 8). Apply Step D
    part 4 to that copy (Have it?, Notes, Files Received, `[Gemini: ...]` notes; links
    only when you have the file's Drive link, otherwise the file name without a link)
    and give back the updated `.xlsx` with the same name. Then give the replace steps:
-   - Organizer kept as `.xlsx` in Google Drive: right-click it > File information >
-     Manage versions > Upload new version. This keeps the same link and sharing.
-   - Organizer converted to a Google Sheet: a Google Sheet can't take a new version.
-     Offer instead the short list of checklist rows to mark "Yes" by hand, or a new file
-     for them to Save as Google Sheets again (the old one's link will change).
+   - For about 10 cells or fewer, offer the short list of cells to change by hand instead.
+   - Organizer in Google Drive: right-click it > File information > Manage versions >
+     Upload new version. This keeps the same link and sharing. Don't drag it into the
+     folder as a new file; that can make a second copy.
    - Elsewhere: replace the old file with the new one.
    Before they replace it, ask whether anyone else (a helper) edited the organizer since
    they downloaded it; if so, start again from the newest copy so nobody's entries are

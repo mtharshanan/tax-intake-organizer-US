@@ -121,6 +121,10 @@ Transactions, Categories, Lists.
   Transactions with fixed ranges sized by `rows`.
 - Leave out Exclude lines in every Summary total by category, not by sign.
 - Save it as `file_name` ("2026 Expenses Review.xlsx") in the statements subfolder.
+  It stays an `.xlsx`: never convert it to a Google Sheet. For a later change, replace the
+  contents of that same file, after checking for a newer version; if your tools can only
+  create files, list the changes or give the updated file to upload as a new version.
+  Never save a second copy and delete the first.
   Check for a newer copy before saving over an earlier build, as for the organizer.
 - Recalculate until there are no formula errors, and check the Summary's Part 3 is 0.
 

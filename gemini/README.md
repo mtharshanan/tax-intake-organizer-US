@@ -1,8 +1,7 @@
 # Tax Intake Organizer for Gemini
 
 The same tax organizer as the Claude plugin, packaged as a skill for the Gemini app.
-It interviews the person, builds the organizer workbook (`.xlsx`, which converts to a
-Google Sheet), lays out a Tax folder, checks the documents in it by file name, and writes
+It interviews the person, builds the organizer workbook (`.xlsx`, which also opens in Google Sheets), lays out a Tax folder, checks the documents in it by file name, and writes
 the one-page summary for the preparer.
 
 **Status:** tested 2026-12-06 in the Gemini app on the web: the `.zip` uploaded, Gemini

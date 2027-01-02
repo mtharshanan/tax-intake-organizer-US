@@ -104,8 +104,9 @@ Tell the person, briefly:
   next step; Have it? = Requested stops a late reminder and N/A waives a form.
 - That values marked `verify` on the Limits sheet are best guesses to confirm.
 - Open it in Excel (desktop or Excel for the web from OneDrive); the links between
-  sheets work there. The tabs along the bottom always work. If they'd rather use Google
-  Sheets, they upload it to Google Drive and choose **File > Save as Google Sheets**.
+  sheets work there. The tabs along the bottom always work. If they keep it in
+  Google Drive, they open it there as it is, without converting it; only the sheet links
+  don't jump.
 - That the organizer is not tax advice; their preparer makes the calls.
 - How it ends: when the documents are in, say **share with my preparer** (use the
   preparer's name if known) and you'll write a one-page summary and the steps to send
@@ -148,4 +149,5 @@ When the person attaches an organizer they already filled in and asks for a rebu
 `references/build-workbook.md` section 7: match old answers by
 their `Q_` name and typed cells by sheet layout, never by row position; keep waived forms,
 last year's forms and every HSA Ledger row, and tell them which sheets
-changed. Give the new file a new name; never ask them to delete the old one first.
+changed. Give the new file the same name, with the steps to upload it as a new
+version of the old one (`build-workbook.md` section 8), after they save a backup copy.
